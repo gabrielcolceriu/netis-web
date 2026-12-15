@@ -1,0 +1,37 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Camp from '../components/Camp.astro';
+import { FIRMA, TEL, TEL_HREF, PROGRAM } from '../data/site';
+---
+<Legal titlu="Termeni și condiții" h1="Termeni și condiții" descriere="Condițiile de folosire a site-ului netis.ro și informații despre ofertele NETIS.">
+<h2>1. Cine suntem</h2>
+<p>Site-ul netis.ro aparține firmei <Camp v={FIRMA.nume} ce="denumirea firmei" />, CUI <Camp v={FIRMA.cui} ce="CUI" />, nr. Registrul Comerțului <Camp v={FIRMA.regCom} ce="nr. Reg. Com." />, cu sediul în <Camp v={FIRMA.sediu} ce="sediul" />, furnizor de rețele și servicii de comunicații electronice autorizat ANCOM (<Camp v={FIRMA.autorizatieAncom} ce="autorizația ANCOM" />).</p>
+<p>Ne găsești la <a href={TEL_HREF}>{TEL}</a>, {PROGRAM}.</p>
+
+<h2>2. Ce găsești pe site</h2>
+<p>Site-ul prezintă serviciile NETIS: internet prin fibră optică, televiziune digitală și telefonie mobilă, zonele în care avem rețea și modul în care ne poți contacta. Informațiile de pe site au caracter informativ. Serviciul se furnizează doar pe baza unui contract semnat, care cuprinde toate condițiile.</p>
+
+<h2>3. Prețuri și oferte</h2>
+<ul>
+  <li>Prețurile afișate sunt în lei, pe lună, și <strong>includ TVA</strong>.</li>
+  <li>Abonamentele NETIS <strong>nu au perioadă contractuală minimă</strong>.</li>
+  <li>Orice abonament de internet include televiziunea, cu toate canalele din grila publicată.</li>
+  <li>Echipamentul de conectare e un terminal ONT GPON sau o conectare pe Ethernet, în funcție de locație. NETIS nu oferă router.</li>
+  <li>Disponibilitatea la o adresă se confirmă de echipa NETIS. Pagina de acoperire arată ce știm, dar nu ține loc de confirmare.</li>
+</ul>
+
+<h2>4. Verificarea acoperirii și cererile de pe site</h2>
+<p>Când completezi un formular (verificarea adresei, cererea de ofertă, portarea), ne trimiți o cerere, nu încheiem un contract. Te contactăm pentru confirmare. Cum folosim datele din formular: vezi <a href="/confidentialitate/">Politica de confidențialitate</a>.</p>
+
+<h2>5. Folosirea site-ului</h2>
+<p>Textele, fotografiile proprii, logo-ul și marca NETIS nu pot fi copiate sau folosite comercial fără acordul nostru. Fotografiile de stoc folosite pe site au licență care permite folosirea lor. Nu e permisă folosirea site-ului în moduri care îl pot afecta (trafic automat abuziv, încercări de acces neautorizat).</p>
+
+<h2>6. Răspundere</h2>
+<p>Facem tot ce putem ca informațiile să fie corecte și la zi. Dacă găsești o greșeală, spune-ne și o corectăm. Condițiile care ne obligă sunt cele din contract și din documentele lui.</p>
+
+<h2>7. Reclamații și litigii</h2>
+<p>Reclamațiile privind serviciile se fac la NETIS, la telefon sau în scris; procedura de soluționare e descrisă în <a href="/suport/#reclamatii">Suport → Reclamații</a>. Dacă nu ești mulțumit de răspuns, te poți adresa ANCOM (<a href="https://www.ancom.ro" rel="noopener">ancom.ro</a>) sau ANPC (<a href="https://anpc.ro" rel="noopener">anpc.ro</a>), inclusiv pentru soluționarea alternativă a litigiilor. Litigiile se soluționează pe cale amiabilă sau, dacă nu e posibil, de instanțele competente din România.</p>
+
+<h2>8. Modificări</h2>
+<p>Putem actualiza acești termeni. Data ultimei actualizări e afișată sus.</p>
+</Legal>

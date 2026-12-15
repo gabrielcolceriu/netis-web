@@ -22,3 +22,15 @@ export const AVANTAJE = [
   { icon: ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), titlu: 'Echipă tehnică locală', text: 'Instalăm și reparăm cu oameni din zonă.' },
   { icon: ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'), titlu: 'Suport aproape de tine', text: 'Suni și vorbești cu echipa NETIS.' },
 ];
+
+// Datele juridice ale firmei: se stabilesc înainte de lansare (Gabriel, 15.12.2026). Cât sunt null,
+// paginile afișează „Nevalidat” în locul lor.
+export const FIRMA = {
+  nume: null as string | null,
+  cui: null as string | null,
+  regCom: null as string | null,
+  sediu: null as string | null,
+  autorizatieAncom: null as string | null,
+  email: null as string | null,
+};
+export const LEGAL_ACTUALIZAT = '15.12.2026';

@@ -1,0 +1,36 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Camp from '../components/Camp.astro';
+import { FIRMA, TEL, TEL_HREF } from '../data/site';
+---
+<Legal titlu="Confidențialitate" h1="Politica de confidențialitate" descriere="Cum folosește NETIS datele personale trimise prin site și ce drepturi ai.">
+<h2>1. Operatorul datelor</h2>
+<p><Camp v={FIRMA.nume} ce="denumirea firmei" />, CUI <Camp v={FIRMA.cui} ce="CUI" />, sediul în <Camp v={FIRMA.sediu} ce="sediul" />. Pentru orice întrebare despre datele tale: <a href={TEL_HREF}>{TEL}</a> sau <Camp v={FIRMA.email} ce="adresa de e-mail" />.</p>
+
+<h2>2. Ce date strângem prin site</h2>
+<ul>
+  <li><strong>Verificarea acoperirii:</strong> localitatea, strada, numărul și, dacă vrei să te sunăm, telefonul.</li>
+  <li><strong>Cererea de ofertă sau de contact:</strong> numele, telefonul, adresa și mesajul tău.</li>
+  <li><strong>Portarea numărului:</strong> numărul de telefon pe care vrei să-l muți și datele necesare cererii.</li>
+</ul>
+<p>Site-ul nu folosește conturi de utilizator, nu face profiluri de marketing și nu are publicitate.</p>
+
+<h2>3. De ce și pe ce temei</h2>
+<ul>
+  <li>ca să-ți răspundem la cerere și să pregătim contractul, dacă îl vrei (art. 6 alin. (1) lit. b din Regulamentul (UE) 2016/679, GDPR);</li>
+  <li>ca să protejăm formularele de abuzuri și roboți (interesul nostru legitim, art. 6 alin. (1) lit. f);</li>
+  <li>ca să respectăm obligațiile legale ale unui furnizor de comunicații electronice, când devii client (art. 6 alin. (1) lit. c).</li>
+</ul>
+
+<h2>4. Cât timp păstrăm datele</h2>
+<p>Cererile care nu devin contract se șterg după <span class="nv">termen de stabilit</span>. Datele clienților se păstrează pe durata contractului și apoi cât cere legea.</p>
+
+<h2>5. Cui le dăm</h2>
+<p>Nu vindem datele. Le văd doar angajații NETIS care se ocupă de cerere și furnizorii care ne ajută tehnic, cu contract și doar cât e nevoie: găzduirea site-ului și protecția formularelor (Cloudflare). Pentru portare, datele merg la operatorul de la care pleci, cum cere procedura ANCOM.</p>
+
+<h2>6. Drepturile tale</h2>
+<p>Ai dreptul să afli ce date avem despre tine, să le corectezi, să ceri ștergerea lor, să restricționezi sau să te opui prelucrării și să primești datele într-un format portabil. Ne scrii sau ne suni și îți răspundem în cel mult o lună. Poți face plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" rel="noopener">dataprotection.ro</a>).</p>
+
+<h2>7. Cookie-uri</h2>
+<p>Vezi <a href="/cookie-uri/">Politica de cookie-uri</a>.</p>
+</Legal>

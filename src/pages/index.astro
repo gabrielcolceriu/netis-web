@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { peCategorii, exemple } from '../data/canale';
 import Avantaje from '../components/Avantaje.astro';
 ---
 <Layout titlu={'NETIS · Conectat la tot. Liber să alegi.'} descriere={'Internet prin fibră, televiziune și telefonie mobilă în Lunca Cetățuii și împrejurimi.'} activ={''}>
@@ -113,10 +114,9 @@ import Avantaje from '../components/Avantaje.astro';
     <h2 id="h-tv">Grila completă, căutabilă, mereu la zi.</h2>
     <p class="lead">Grila de pe site e citită direct din lista de canale configurată în rețea. Când se schimbă un canal, se schimbă și pe site, după aprobare.</p>
     <div class="table-scroll"><table class="cmp" aria-describedby="h-tv"><thead><tr><th scope="col">Categorie</th><th scope="col">Exemplu</th></tr></thead><tbody>
-      <tr><th scope="row">Generaliste</th><td>de completat din <code>v2_astra_canal</code> <span class="nv">Nevalidat</span></td></tr>
-      <tr><th scope="row">Știri</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
-      <tr><th scope="row">Copii</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
-      <tr><th scope="row">Sport</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
+      {['generaliste', 'stiri', 'copii', 'sport', 'documentare'].map((k) => (
+        <tr><th scope="row">{peCategorii.find((x) => x.cheie === k)?.titlu}</th><td>{exemple(k).join(', ')}</td></tr>
+      ))}
     </tbody></table></div>
     <p style="margin-top:var(--s5)"><a class="btn btn-blue" href="/grila/">Deschide grila de programe</a></p>
   </div>
@@ -150,7 +150,7 @@ import Avantaje from '../components/Avantaje.astro';
     <h2 id="h-local">Acasă în Lunca Cetățuii.</h2>
     <p class="lead">Lucrăm în localitățile din jurul Iașului. Fiecare localitate are pagina ei, cu acoperirea și contactul local.</p>
     <div class="places">
-      <a href="/lunca-cetatuii/">Lunca Cetățuii</a><a href="#">Horpaz</a><a href="#">Valea Adâncă</a><a href="#">Ciurbești</a><a href="#">Ciurea</a><a href="#">Chihan</a><a href="#">Mogoșești</a>
+      <a href="/lunca-cetatuii/">Lunca Cetățuii</a><a href="/acoperire/">Horpaz</a><a href="/acoperire/">Valea Adâncă</a><a href="/acoperire/">Ciurbești</a><a href="/acoperire/">Ciurea</a><a href="/acoperire/">Chihan</a><a href="/acoperire/">Mogoșești</a>
     </div>
     <p style="font-size:var(--t-xs);color:var(--muted)">Localitățile vin din adresele clienților actuali. Publicarea lor ca „acoperire” <span class="nv">de validat</span></p>
   </div>

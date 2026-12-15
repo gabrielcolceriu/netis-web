@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PLATA_TEXT } from '../data/site';
 import { peCategorii, exemple } from '../data/canale';
 import Avantaje from '../components/Avantaje.astro';
 ---
@@ -195,7 +196,7 @@ import Avantaje from '../components/Avantaje.astro';
     <details><summary>Îmi pot păstra numărul de mobil?</summary><div class="ans">Da, portarea numărului e un drept garantat de ANCOM. Ne ocupăm noi de cerere. Termenul și costurile <span class="nv">Nevalidat</span></div></details>
     <details><summary>Ce se întâmplă dacă se oprește internetul?</summary><div class="ans">Anunți deranjamentul la telefon sau din site. Intră direct la echipa tehnică în SpeedNet, iar tu primești confirmarea.</div></details>
     <details><summary>Am nevoie de router propriu?</summary><div class="ans">Routerul nu e inclus. NETIS montează terminalul de fibră (ONT GPON) sau te conectează pe Ethernet, după locație. La ele poți lega orice router Wi-Fi.</div></details>
-    <details><summary>Cum plătesc factura?</summary><div class="ans">Modalitățile de plată <span class="nv">Nevalidat</span></div></details>
+    <details><summary>Cum plătesc factura?</summary><div class="ans">{PLATA_TEXT}</div></details>
   </div>
 </div></section>
 

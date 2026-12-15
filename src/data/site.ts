@@ -34,3 +34,7 @@ export const FIRMA = {
   email: null as string | null,
 };
 export const LEGAL_ACTUALIZAT = '15.12.2026';
+
+// Plata facturii (Gabriel, 15.12.2026).
+export const PLATA = ['numerar', 'ordin de plată', 'card'];
+export const PLATA_TEXT = 'Poți plăti factura în numerar, prin ordin de plată sau cu cardul.';

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PLATA_TEXT } from '../data/site';
 ---
 <Layout titlu={'Suport și asistență · NETIS'} descriere={'Asistență tehnică NETIS: deranjamente, plata facturii, documente.'} activ={''}>
 <section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
@@ -7,7 +8,7 @@ import Layout from '../layouts/Layout.astro';
 </div></section>
 <section class="sec-tight"><div class="wrap"><div class="contact-grid">
   <div class="box"><p class="eyebrow">Deranjament</p><b>Nu merge ceva?</b><p style="color:var(--muted)">Anunță-l. Ajunge direct la echipa tehnică.</p><a class="btn-link" href="#deranjament">Formular deranjament</a></div>
-  <div class="box" id="plata"><p class="eyebrow">Factura</p><b>Plata facturii</b><p style="color:var(--muted)">Modalitățile de plată <span class="nv">Nevalidat</span></p></div>
+  <div class="box" id="plata"><p class="eyebrow">Factura</p><b>Plata facturii</b><p style="color:var(--muted)">{PLATA_TEXT}</p></div>
   <div class="box"><p class="eyebrow">Viteză</p><b>Test de viteză</b><p style="color:var(--muted)">Testul oficial ANCOM, cu calculatorul pe cablu.</p><a class="btn-link" href="https://www.netograf.ro" rel="noopener">Deschide Netograf</a></div>
 </div></div></section>
 <section class="sec tint" id="deranjament"><div class="wrap grid-2" style="align-items:start">
@@ -24,7 +25,7 @@ import Layout from '../layouts/Layout.astro';
   </form>
 </div></section>
 <section class="sec" id="intrebari"><div class="wrap faq-wrap"><div><p class="eyebrow">Întrebări frecvente</p><h2>Răspunsuri rapide</h2></div>
-<div class="faq"><details open><summary>Cum plătesc factura?</summary><div class="ans">Modalitățile de plată <span class="nv">Nevalidat</span></div></details><details><summary>Cum schimb abonamentul?</summary><div class="ans">Suni la 0720 550 883.</div></details><details><summary>Există perioadă minimă de contract?</summary><div class="ans">Nu. Abonamentele NETIS nu au perioadă minimă.</div></details><details><summary>Unde găsesc contractul și documentele?</summary><div class="ans">În secțiunea Documente de mai jos.</div></details></div>
+<div class="faq"><details open><summary>Cum plătesc factura?</summary><div class="ans">{PLATA_TEXT}</div></details><details><summary>Cum schimb abonamentul?</summary><div class="ans">Suni la 0720 550 883.</div></details><details><summary>Există perioadă minimă de contract?</summary><div class="ans">Nu. Abonamentele NETIS nu au perioadă minimă.</div></details><details><summary>Unde găsesc contractul și documentele?</summary><div class="ans">În secțiunea Documente de mai jos.</div></details></div>
 </div></section>
 <section class="sec-tight tint" id="documente"><div class="wrap"><h2>Documente</h2><div class="nv-block">Contractul-cadru, condițiile generale, tarifele, procedura de reclamații și informațiile ANCOM se publică după validarea juridică.</div><h3 id="reclamatii" style="margin-top:var(--s6)">Reclamații</h3><p>Procedura de soluționare a reclamațiilor și termenele <span class="nv">Nevalidat</span></p></div></section>
 </Layout>

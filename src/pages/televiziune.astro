@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Planuri from '../components/Planuri.astro';
+import { INTERNET, TV } from '../data/abonamente';
 import Avantaje from '../components/Avantaje.astro';
 ---
 <Layout titlu={'Televiziune digitală · NETIS'} descriere={'Televiziune digitală NETIS: 174 de canale, dintre care 118 HD.'} activ={'Televiziune'}>
@@ -14,11 +16,7 @@ import Avantaje from '../components/Avantaje.astro';
 </div></div></section>
 <section class="sec tint" aria-labelledby="h-tvab"><div class="wrap">
   <div class="sec-head"><div><p class="eyebrow">Abonamente</p><h2 id="h-tvab">Abonamente TV</h2></div><p>Televiziunea e inclusă în orice abonament de internet. Dacă vrei doar TV, există abonamentul de mai jos.</p></div>
-  <div class="plans" style="max-width:420px"><article class="plan featured"><span class="badge badge-new tag">Cel mai ales</span>
-  <h3>GPON TV 30</h3><p class="price">30 <small>lei/lună</small></p>
-  <ul><li>Doar televiziune, fără internet</li><li>174 de canale, dintre care 118 HD</li><li>Merge pe orice televizor cu tuner digital (DVB-C) sau pe alt receptor digital</li><li>Fără perioadă minimă de contract</li></ul>
-  <a class="btn btn-primary" href="/grila/">Vreau acest abonament</a>
-  <p class="terms">Fără perioadă minimă de contract. Nu e nevoie de decodor dacă televizorul are tuner digital. TVA inclus.</p></article></div>
+  <Planuri lista={[TV]} stil="max-width:420px" />
 </div></section>
 <section class="sec" aria-labelledby="h-tvcat"><div class="wrap">
   <div class="sec-head"><div><p class="eyebrow">Ce găsești în grilă</p><h2 id="h-tvcat">Pe categorii</h2></div><p>Categoriile sunt propuse de noi după numerotarea canalelor <span class="nv">Nevalidat</span>.</p></div>

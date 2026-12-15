@@ -38,3 +38,7 @@ export const LEGAL_ACTUALIZAT = '15.12.2026';
 // Plata facturii (Gabriel, 15.12.2026).
 export const PLATA = ['numerar', 'ordin de plată', 'card'];
 export const PLATA_TEXT = 'Poți plăti factura în numerar, prin ordin de plată sau cu cardul.';
+
+// Biroul NETIS = biroul SpeedNet (Gabriel, 16.12.2026).
+export const ADRESA = 'Strada Gării, Bloc 77A, Scara A, parter, Lunca Cetățuii, județul Iași';
+export const ADRESA_HARTA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Strada Gării 77A, Lunca Cetățuii, Iași');

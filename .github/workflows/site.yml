@@ -1,7 +1,7 @@
 name: Site
 
 # Construiește și verifică site-ul la fiecare PR și push. Push pe main urcă PREVIZUALIZAREA
-# (branch Pages „e2”, cu parolă și noindex). Producția (netis.ro) NU se urcă de aici până la lansare.
+# (branch Pages „e2”, fără parolă, noindex). Producția (netis.ro) NU se urcă de aici până la lansare.
 on:
   pull_request:
   push:
@@ -45,25 +45,11 @@ jobs:
         with:
           name: dist
           path: dist
-      # Parola previzualizării: doar hash-ul ei, din secretul repo-ului; fișierul nu intră în Git.
-      - name: Protecția cu parolă
+      # Fără parolă (Gabriel, 15.12.2026); rămâne ascunsă de motoarele de căutare.
+      - name: Antetul noindex
         if: env.ARE_CHEIE == 'true'
-        env:
-          H: ${{ secrets.PREVIEW_HASH }}
         run: |
-          test -n "$H"
-          mkdir -p functions
-          cat > functions/_middleware.js <<JS
-          const H='$H';
-          async function sha(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-          export async function onRequest(ctx){
-            const a=ctx.request.headers.get('Authorization')||'';
-            let ok=false;
-            if(a.startsWith('Basic ')){try{ok=(await sha(atob(a.slice(6))))===H}catch(e){}}
-            if(!ok)return new Response('Previzualizare protejata NETIS 2.0',{status:401,headers:{'WWW-Authenticate':'Basic realm="NETIS 2.0", charset="UTF-8"','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
-            const r=await ctx.next();const n=new Response(r.body,r);n.headers.set('X-Robots-Tag','noindex, nofollow');n.headers.set('Cache-Control','private, no-store');return n;
-          }
-          JS
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
       - name: Urcă pe Cloudflare Pages (branch e2)
         if: env.ARE_CHEIE == 'true'
         env:

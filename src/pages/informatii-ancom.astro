@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Camp from '../components/Camp.astro';
+import { FIRMA } from '../data/site';
+---
+<Legal titlu="Informații ANCOM" h1="Informații ANCOM" descriere="Informații pentru utilizatori despre serviciile de comunicații electronice NETIS și drepturile lor.">
+<h2>Furnizorul</h2>
+<p><Camp v={FIRMA.nume} ce="denumirea firmei" /> furnizează rețele și servicii de comunicații electronice în baza regimului de autorizare generală ANCOM (<Camp v={FIRMA.autorizatieAncom} ce="autorizația ANCOM" />).</p>
+
+<h2>Documente pentru clienți</h2>
+<p>Contractul-cadru, condițiile generale, tarifele și procedura de soluționare a reclamațiilor se publică în <a href="/suport/#documente">Suport → Documente</a>. <span class="nv">Documentele se generează după stabilirea firmei</span></p>
+
+<h2>Măsoară-ți viteza</h2>
+<p>Viteza conexiunii o poți măsura cu <a href="https://www.netograf.ro" rel="noopener">Netograf</a>, aplicația oficială ANCOM.</p>
+
+<h2>Portarea numărului</h2>
+<p>Îți poți păstra numărul de telefon când treci la NETIS. Cererea se depune la NETIS, nu la ANCOM; o portare normală se finalizează în cel mult 3 zile lucrătoare de la depunerea cererii, conform ANCOM. Detalii: <a href="/portare/">Portarea numărului</a> și <a href="https://www.portabilitate.ro" rel="noopener">portabilitate.ro</a> (site-ul de informare ANCOM).</p>
+
+<h2>Reclamații</h2>
+<p>Te adresezi întâi la NETIS. Dacă nu primești o soluție, poți face reclamație la ANCOM, prin formularul de pe <a href="https://www.ancom.ro" rel="noopener">ancom.ro</a>.</p>
+</Legal>

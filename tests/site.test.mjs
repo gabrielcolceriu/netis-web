@@ -15,8 +15,8 @@ const pagini = [];
 })(DIST);
 const html = (p) => readFileSync(p, 'utf8');
 
-test('există toate cele 15 pagini', () => {
-  assert.equal(pagini.length, 15);
+test('există toate cele 19 pagini', () => {
+  assert.equal(pagini.length, 19);
 });
 
 test('zero linkuri interne moarte (href și src)', () => {
@@ -63,4 +63,15 @@ test('cele patru avantaje sunt la vedere pe prima pagină și pe paginile de ser
 
 test('până la lansare: noindex pe toate paginile', () => {
   for (const p of pagini) assert.match(html(p), /<meta name="robots" content="noindex, nofollow">/, p);
+});
+
+test('grila are toate canalele din SpeedNet, iar prima pagină nu mai are „de completat”', () => {
+  const nr = JSON.parse(readFileSync(new URL('../src/data/canale.json', import.meta.url))).canale.length;
+  assert.equal((html(join(DIST, 'grila/index.html')).match(/<li data-n=/g) || []).length, nr);
+  assert.doesNotMatch(html(join(DIST, 'index.html')), /de completat/);
+});
+
+test('niciun link gol (href="#") și paginile legale există', () => {
+  for (const p of pagini) assert.doesNotMatch(html(p), /href="#"/, p);
+  for (const pg of ['termeni', 'confidentialitate', 'cookie-uri', 'informatii-ancom']) assert.ok(existsSync(join(DIST, pg, 'index.html')), pg);
 });

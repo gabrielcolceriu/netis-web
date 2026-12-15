@@ -1,0 +1,702 @@
+{
+"actualizat": "2026-12-15",
+"sursa": "SpeedNet (v2_astra_canal)",
+"canale": [
+{
+"nr": 2,
+"nume": "TVR 1 HD"
+},
+{
+"nr": 4,
+"nume": "TVR 2 HD"
+},
+{
+"nr": 5,
+"nume": "PRO TV"
+},
+{
+"nr": 6,
+"nume": "PRO TV HD"
+},
+{
+"nr": 7,
+"nume": "Antena 1"
+},
+{
+"nr": 8,
+"nume": "Antena 1 HD"
+},
+{
+"nr": 10,
+"nume": "Kanal D HD"
+},
+{
+"nr": 12,
+"nume": "Prima TV HD"
+},
+{
+"nr": 13,
+"nume": "Antena Stars"
+},
+{
+"nr": 14,
+"nume": "Antena Stars HD"
+},
+{
+"nr": 16,
+"nume": "Happy HD"
+},
+{
+"nr": 18,
+"nume": "Acasa HD"
+},
+{
+"nr": 20,
+"nume": "Acasa Gold HD"
+},
+{
+"nr": 21,
+"nume": "Kanal D2 HD"
+},
+{
+"nr": 22,
+"nume": "National TV"
+},
+{
+"nr": 23,
+"nume": "N24 Plus"
+},
+{
+"nr": 25,
+"nume": "Nasul TV"
+},
+{
+"nr": 26,
+"nume": "Tele Moldova Plus"
+},
+{
+"nr": 27,
+"nume": "Tele M Iasi HD"
+},
+{
+"nr": 28,
+"nume": "Iasi TV Life HD"
+},
+{
+"nr": 29,
+"nume": "Bit TV"
+},
+{
+"nr": 30,
+"nume": "TVR Iasi"
+},
+{
+"nr": 31,
+"nume": "TVR 3"
+},
+{
+"nr": 32,
+"nume": "TVR Cultural"
+},
+{
+"nr": 33,
+"nume": "TVR Moldova"
+},
+{
+"nr": 34,
+"nume": "Moldova TV HD"
+},
+{
+"nr": 36,
+"nume": "Inedit TV HD"
+},
+{
+"nr": 37,
+"nume": "Bucovina TV"
+},
+{
+"nr": 38,
+"nume": "NCN"
+},
+{
+"nr": 40,
+"nume": "Metropola TV HD"
+},
+{
+"nr": 42,
+"nume": "Intermedia TV"
+},
+{
+"nr": 43,
+"nume": "NEst TV"
+},
+{
+"nr": 45,
+"nume": "Plus TV Bacau"
+},
+{
+"nr": 48,
+"nume": "TVR Cluj"
+},
+{
+"nr": 49,
+"nume": "TVR Timisoara"
+},
+{
+"nr": 52,
+"nume": "Dotto TV HD"
+},
+{
+"nr": 53,
+"nume": "Columna TV"
+},
+{
+"nr": 54,
+"nume": "8 TV HD"
+},
+{
+"nr": 55,
+"nume": "Valea Prahovei HD"
+},
+{
+"nr": 56,
+"nume": "MDI TV"
+},
+{
+"nr": 59,
+"nume": "Quantum TV HD"
+},
+{
+"nr": 60,
+"nume": "TVR Info HD"
+},
+{
+"nr": 61,
+"nume": "Job TV HD"
+},
+{
+"nr": 62,
+"nume": "B1 TV HD"
+},
+{
+"nr": 63,
+"nume": "Euronews RO HD"
+},
+{
+"nr": 65,
+"nume": "Digi 24 HD"
+},
+{
+"nr": 66,
+"nume": "Prima News HD"
+},
+{
+"nr": 69,
+"nume": "Antena 3 HD"
+},
+{
+"nr": 70,
+"nume": "Realitatea Plus HD"
+},
+{
+"nr": 71,
+"nume": "Romania TV HD"
+},
+{
+"nr": 73,
+"nume": "Aleph News HD"
+},
+{
+"nr": 74,
+"nume": "Aleph Business HD"
+},
+{
+"nr": 79,
+"nume": "TVR International"
+},
+{
+"nr": 81,
+"nume": "France 24 EN HD"
+},
+{
+"nr": 82,
+"nume": "CNN HD"
+},
+{
+"nr": 83,
+"nume": "BBC News HD"
+},
+{
+"nr": 84,
+"nume": "Deutche Welle HD"
+},
+{
+"nr": 85,
+"nume": "Al Jazeera HD"
+},
+{
+"nr": 86,
+"nume": "NHK World Japan HD"
+},
+{
+"nr": 87,
+"nume": "Bloomberg TV"
+},
+{
+"nr": 88,
+"nume": "CNBC"
+},
+{
+"nr": 90,
+"nume": "TV 5 Monde HD"
+},
+{
+"nr": 92,
+"nume": "France 24 FR HD"
+},
+{
+"nr": 93,
+"nume": "Rai 1 HD"
+},
+{
+"nr": 94,
+"nume": "Rai 2 HD"
+},
+{
+"nr": 95,
+"nume": "Rai 3 HD"
+},
+{
+"nr": 100,
+"nume": "TVR Sport HD"
+},
+{
+"nr": 101,
+"nume": "PRO Arena HD"
+},
+{
+"nr": 102,
+"nume": "Eurosport 1 HD"
+},
+{
+"nr": 103,
+"nume": "Eurosport 2 HD"
+},
+{
+"nr": 105,
+"nume": "Prima Sport 1 HD"
+},
+{
+"nr": 106,
+"nume": "Prima Sport 2 HD"
+},
+{
+"nr": 107,
+"nume": "Prima Sport 3 HD"
+},
+{
+"nr": 108,
+"nume": "Prima Sport 4 HD"
+},
+{
+"nr": 109,
+"nume": "Prima Sport 5 HD"
+},
+{
+"nr": 110,
+"nume": "Prima Sport 4K"
+},
+{
+"nr": 111,
+"nume": "Sport Extra HD"
+},
+{
+"nr": 112,
+"nume": "Fishing & Hunting HD"
+},
+{
+"nr": 120,
+"nume": "Disney Channel"
+},
+{
+"nr": 121,
+"nume": "Disney Junior"
+},
+{
+"nr": 122,
+"nume": "Cartoon Network HD"
+},
+{
+"nr": 123,
+"nume": "Cartoonito HD"
+},
+{
+"nr": 124,
+"nume": "Minimax"
+},
+{
+"nr": 126,
+"nume": "Nick Junior"
+},
+{
+"nr": 128,
+"nume": "Duck HD"
+},
+{
+"nr": 129,
+"nume": "Tralala HD"
+},
+{
+"nr": 130,
+"nume": "Tralala DSN HD"
+},
+{
+"nr": 131,
+"nume": "Jim Jam"
+},
+{
+"nr": 139,
+"nume": "DaVinci HD"
+},
+{
+"nr": 140,
+"nume": "Discovery Channel HD"
+},
+{
+"nr": 141,
+"nume": "NatGeo Chan HD"
+},
+{
+"nr": 142,
+"nume": "Nat Geo Wild HD"
+},
+{
+"nr": 143,
+"nume": "Animal Planet HD"
+},
+{
+"nr": 144,
+"nume": "BBC Earth HD"
+},
+{
+"nr": 145,
+"nume": "History Channel HD"
+},
+{
+"nr": 146,
+"nume": "Viasat History HD"
+},
+{
+"nr": 147,
+"nume": "Viasat History HD"
+},
+{
+"nr": 148,
+"nume": "Viasat Explore HD"
+},
+{
+"nr": 149,
+"nume": "Discovery ID HD"
+},
+{
+"nr": 150,
+"nume": "Crime&Investigation"
+},
+{
+"nr": 151,
+"nume": "Travel Mix 4K"
+},
+{
+"nr": 153,
+"nume": "Exploris HD"
+},
+{
+"nr": 154,
+"nume": "Travel Channel HD"
+},
+{
+"nr": 160,
+"nume": "Food Network HD"
+},
+{
+"nr": 161,
+"nume": "TV Paprika HD"
+},
+{
+"nr": 162,
+"nume": "HGTV HD"
+},
+{
+"nr": 163,
+"nume": "E! Entertainment HD"
+},
+{
+"nr": 164,
+"nume": "TLC HD"
+},
+{
+"nr": 165,
+"nume": "Fashion TV HD"
+},
+{
+"nr": 166,
+"nume": "Sens TV HD"
+},
+{
+"nr": 167,
+"nume": "Medika TV"
+},
+{
+"nr": 168,
+"nume": "Agro TV"
+},
+{
+"nr": 170,
+"nume": "RTL Television"
+},
+{
+"nr": 171,
+"nume": "Super RTL"
+},
+{
+"nr": 172,
+"nume": "ZOOM TV HD"
+},
+{
+"nr": 173,
+"nume": "Shop On TV HD"
+},
+{
+"nr": 180,
+"nume": "Film Cafe HD"
+},
+{
+"nr": 181,
+"nume": "Warner TV HD"
+},
+{
+"nr": 182,
+"nume": "AMC HD"
+},
+{
+"nr": 183,
+"nume": "Diva HD"
+},
+{
+"nr": 184,
+"nume": "Epic Drama HD"
+},
+{
+"nr": 185,
+"nume": "BBC First HD"
+},
+{
+"nr": 186,
+"nume": "AXN HD"
+},
+{
+"nr": 187,
+"nume": "AXN White"
+},
+{
+"nr": 188,
+"nume": "AXN Black"
+},
+{
+"nr": 190,
+"nume": "Viasat Kino HD"
+},
+{
+"nr": 191,
+"nume": "Comedy Central HD"
+},
+{
+"nr": 192,
+"nume": "Prima Comedy HD"
+},
+{
+"nr": 193,
+"nume": "Pro Cinema HD"
+},
+{
+"nr": 194,
+"nume": "Cinemaraton HD"
+},
+{
+"nr": 195,
+"nume": "Cinemaraton Plus HD"
+},
+{
+"nr": 196,
+"nume": "Nostalgia TV"
+},
+{
+"nr": 197,
+"nume": "Cine WOW"
+},
+{
+"nr": 198,
+"nume": "Bollywood Film"
+},
+{
+"nr": 200,
+"nume": "Bollywood Clasic HD"
+},
+{
+"nr": 201,
+"nume": "HBO HD"
+},
+{
+"nr": 202,
+"nume": "HBO 2 HD"
+},
+{
+"nr": 203,
+"nume": "HBO 3 HD"
+},
+{
+"nr": 204,
+"nume": "Cinemax HD"
+},
+{
+"nr": 205,
+"nume": "Cinemax 2 HD"
+},
+{
+"nr": 210,
+"nume": "Trinitas HD"
+},
+{
+"nr": 211,
+"nume": "Speranta TV HD"
+},
+{
+"nr": 212,
+"nume": "Alfa Omega"
+},
+{
+"nr": 213,
+"nume": "Credo TV"
+},
+{
+"nr": 214,
+"nume": "Maria TV"
+},
+{
+"nr": 215,
+"nume": "Angelus TV HD"
+},
+{
+"nr": 220,
+"nume": "Kiss TV HD"
+},
+{
+"nr": 221,
+"nume": "Atomic HD"
+},
+{
+"nr": 222,
+"nume": "Atomic Academy HD"
+},
+{
+"nr": 223,
+"nume": "UTV HD"
+},
+{
+"nr": 224,
+"nume": "ZU TV HD"
+},
+{
+"nr": 225,
+"nume": "Magic TV HD"
+},
+{
+"nr": 226,
+"nume": "Disco Mix HD"
+},
+{
+"nr": 227,
+"nume": "Mooz Dance HD"
+},
+{
+"nr": 228,
+"nume": "BOOM TV HD"
+},
+{
+"nr": 229,
+"nume": "Rock TV HD"
+},
+{
+"nr": 230,
+"nume": "MTV"
+},
+{
+"nr": 231,
+"nume": "Mad World"
+},
+{
+"nr": 232,
+"nume": "Mooz RO"
+},
+{
+"nr": 233,
+"nume": "Music Channel"
+},
+{
+"nr": 234,
+"nume": "Mooz Hits"
+},
+{
+"nr": 235,
+"nume": "H!t Music"
+},
+{
+"nr": 240,
+"nume": "Mezzo"
+},
+{
+"nr": 241,
+"nume": "Etno TV HD"
+},
+{
+"nr": 242,
+"nume": "Favorit TV"
+},
+{
+"nr": 243,
+"nume": "Traditional TV HD"
+},
+{
+"nr": 244,
+"nume": "Hora TV HD"
+},
+{
+"nr": 245,
+"nume": "Emi TV HD"
+},
+{
+"nr": 247,
+"nume": "Taraf TV HD"
+},
+{
+"nr": 248,
+"nume": "Party Mix HD"
+},
+{
+"nr": 249,
+"nume": "Tezaur TV"
+},
+{
+"nr": 250,
+"nume": "TV AS"
+},
+{
+"nr": 251,
+"nume": "Orizont TV"
+},
+{
+"nr": 252,
+"nume": "Rapsodia TV"
+}
+]
+}

@@ -1,0 +1,184 @@
+/* NETIS 2.0 — prototip E1. Tokenuri și componente comune ambelor concepte. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:106.95%;ascent-override:90.58%;descent-override:22.55%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:99.10%;ascent-override:107.57%;descent-override:30.27%;line-gap-override:0%}
+
+:root{
+  /* marca (aprobate 15.12.2026) */
+  --green:#00EB88; --blue:#4550AB; --navy:#0B1736; --bg:#F4F7FC; --white:#FFFFFF;
+  /* nuanțe complementare, verificate la contrast */
+  --navy-800:#132452; --navy-700:#1C2F63; --blue-600:#3A4494; --blue-300:#8C96E6; --blue-100:#E6E9F8;
+  --green-700:#006B3E; --green-100:#DDFBEE;
+  --ink:#0B1736; --muted:#5A6378; --muted-dark:#AEB7CC; --line:#DDE3EF; --line-dark:#24376E;
+  --error:#B42335; --error-100:#FBE7EA; --warning:#9A5B00; --warning-100:#FFF3DC; --success:#006B3E; --success-100:#DDFBEE;
+  /* tipografie */
+  --f-display:"Manrope","Manrope Fallback",system-ui,sans-serif; --f-text:"Inter","Inter Fallback",system-ui,sans-serif;
+  --t-xs:.8125rem; --t-sm:.9375rem; --t-md:1.0625rem; --t-lg:1.25rem; --t-xl:1.5rem;
+  --t-2xl:clamp(1.75rem,1.2rem + 1.6vw,2.25rem); --t-3xl:clamp(2.1rem,1.3rem + 2.6vw,3.25rem); --t-4xl:clamp(2.5rem,1.4rem + 3.9vw,4.5rem);
+  /* spațiere (bază 4 px) */
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem; --s9:6rem; --s10:8rem;
+  --r-sm:6px; --r-md:12px; --r-lg:20px; --r-xl:28px;
+  --max:1240px; --gutter:clamp(1.25rem,4vw,2.5rem);
+  --shadow:0 1px 2px rgba(11,23,54,.06),0 8px 24px rgba(11,23,54,.08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--f-text);font-size:var(--t-md);line-height:1.6;color:var(--ink);background:var(--white);text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+a:hover{color:var(--blue-600)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.dark :focus-visible,.on-dark :focus-visible{outline-color:var(--green)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s4)}
+h1{font-size:var(--t-4xl);font-weight:800}
+h2{font-size:var(--t-3xl);font-weight:800}
+h3{font-size:var(--t-xl);font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 var(--s4)}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:var(--s3) var(--s4);z-index:100}
+.skip:focus{left:var(--s4);top:var(--s4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{font-family:var(--f-display);font-weight:700;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--green-700);margin:0 0 var(--s3)}
+.on-dark .eyebrow{color:var(--green)}
+.lead{font-size:var(--t-lg);color:var(--muted);max-width:60ch}
+.on-dark .lead{color:var(--muted-dark)}
+
+/* bara de prototip */
+.proto{background:#FFF3DC;color:#5A3800;font-size:var(--t-xs);text-align:center;padding:6px var(--gutter);border-bottom:1px solid #F0D9A8}
+.proto strong{font-weight:700}
+
+/* marcaj „nevalidat” */
+.nv{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--warning);color:var(--warning);background:var(--warning-100);border-radius:999px;padding:1px 10px;font-size:var(--t-xs);font-weight:600;line-height:1.6;white-space:nowrap;vertical-align:middle}
+.nv::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.on-dark .nv{background:rgba(255,243,220,.12);color:#FFD27A;border-color:#FFD27A}
+.nv-block{border:1.5px dashed var(--warning);border-radius:var(--r-md);padding:var(--s4);background:var(--warning-100);color:#5A3800;font-size:var(--t-sm)}
+
+/* butoane */
+.btn{--b:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:999px;border:2px solid transparent;font-family:var(--f-display);font-weight:700;font-size:var(--t-sm);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--green);color:var(--navy)}
+.btn-primary:hover{background:#00D179;color:var(--navy)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-600);color:#fff}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.on-dark .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.on-dark .btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn-link{min-height:auto;padding:0;border:0;background:none;color:var(--blue);font-family:var(--f-display);font-weight:700;text-decoration:none}
+.btn-link::after{content:"→";transition:transform .15s}
+.btn-link:hover::after{transform:translateX(3px)}
+.on-dark .btn-link{color:var(--green)}
+.btn[aria-busy=true]{opacity:.75;pointer-events:none}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* formulare */
+.field{display:grid;gap:6px;margin-bottom:var(--s4)}
+.field label{font-weight:600;font-size:var(--t-sm)}
+.field .hint{font-size:var(--t-xs);color:var(--muted)}
+.input,.select{width:100%;min-height:48px;padding:0 var(--s4);border:1.5px solid #B8C2D6;border-radius:var(--r-sm);background:#fff;font:inherit;color:var(--ink)}
+.input:hover,.select:hover{border-color:var(--muted)}
+.input:focus,.select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(69,80,171,.25)}
+.field.has-error .input{border-color:var(--error)}
+.field .err{color:var(--error);font-size:var(--t-xs);font-weight:600}
+
+/* badge-uri și alerte */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:var(--t-xs);font-weight:700;font-family:var(--f-display);letter-spacing:.02em}
+.badge-new{background:var(--green);color:var(--navy)}
+.badge-blue{background:var(--blue-100);color:var(--blue-600)}
+.badge-dark{background:var(--navy);color:#fff}
+.alert{display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r-md);border-left:4px solid;font-size:var(--t-sm)}
+.alert-success{background:var(--success-100);border-color:var(--success);color:#00391F}
+.alert-error{background:var(--error-100);border-color:var(--error);color:#5C0F19}
+.alert-info{background:var(--blue-100);border-color:var(--blue);color:#1E2560}
+.alert-warning{background:var(--warning-100);border-color:var(--warning);color:#4A2C00}
+
+/* acordeon */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s5) 0;font-family:var(--f-display);font-weight:700;font-size:var(--t-lg)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1736' stroke-width='2.2'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{padding:0 0 var(--s5);color:var(--muted);max-width:70ch}
+.on-dark .faq,.on-dark .faq details{border-color:var(--line-dark)}
+.on-dark .faq .ans{color:var(--muted-dark)}
+
+/* breadcrumbs */
+.crumbs{font-size:var(--t-xs);color:var(--muted);margin:0 0 var(--s4)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-right:6px;color:#9AA4BA}
+.crumbs a{color:inherit}
+.on-dark .crumbs{color:var(--muted-dark)}
+
+/* tabele de comparație */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--t-sm)}
+.cmp th,.cmp td{padding:var(--s4);text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:var(--f-display);font-size:var(--t-md);position:sticky;top:0;background:#fff}
+.cmp tbody th{font-weight:600;color:var(--muted);width:30%}
+.cmp .yes{color:var(--green-700);font-weight:700}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* carduri de abonament (comune; fiecare concept le nuanțează) */
+.plans{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s6);border:1.5px solid var(--line);border-radius:var(--r-lg);background:#fff}
+.plan.featured{border-color:var(--navy);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-13px;left:var(--s6)}
+.plan h3{margin:0}
+.plan .price{font-family:var(--f-display);font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.03em}
+.plan .price small{font-size:var(--t-sm);font-weight:600;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);font-size:var(--t-sm)}
+.plan li{display:flex;gap:var(--s2)}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--green-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006B3E' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan .terms{font-size:var(--t-xs);color:var(--muted);margin-top:auto}
+
+/* imagine cu raport fix + loc pentru fotografie reală */
+.ph{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--navy-800)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.shoot{display:grid;place-content:center;gap:var(--s2);text-align:center;padding:var(--s6);border-radius:var(--r-lg);background:repeating-linear-gradient(135deg,#E9EEF8 0 14px,#F4F7FC 14px 28px);border:1.5px dashed #9AA4BA;color:var(--muted);min-height:220px}
+.shoot strong{font-family:var(--f-display);color:var(--navy);font-size:var(--t-md)}
+.shoot span{font-size:var(--t-xs);max-width:32ch;margin:0 auto}
+.on-dark .shoot{background:repeating-linear-gradient(135deg,#132452 0 14px,#0F1D45 14px 28px);border-color:#3A4C82;color:var(--muted-dark)}
+.on-dark .shoot strong{color:#fff}
+
+/* navigare mobilă */
+.menu-toggle{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;color:inherit;border-radius:var(--r-sm)}
+.menu-toggle svg{width:26px;height:26px}
+.drawer{display:none}
+@media (max-width:1080px){
+  .menu-toggle{display:inline-grid;place-content:center}
+  .nav-main,.nav-cta-desk{display:none!important}
+  .drawer.open{display:block;position:fixed;inset:0;z-index:60;background:var(--white);color:var(--navy);overflow-y:auto;padding:var(--s5) var(--gutter) var(--s8)}
+  .drawer .d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s5)}
+  .drawer nav a{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--line);color:var(--navy);text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:var(--t-lg)}
+  .drawer nav a::after{content:"→";color:var(--blue)}
+  .drawer .d-sec{margin-top:var(--s6);display:grid;gap:var(--s3)}
+  .drawer .d-sec a{color:var(--muted);text-decoration:none;font-weight:600}
+}
+
+/* subsol (comun) */
+.foot{background:#060E24;color:var(--muted-dark);padding:var(--s9) 0 var(--s6);font-size:var(--t-sm)}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{color:var(--green);text-decoration:underline}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:var(--s6);padding-bottom:var(--s7);border-bottom:1px solid var(--line-dark)}
+.foot h4{color:#fff;font-size:var(--t-sm);letter-spacing:.06em;text-transform:uppercase;margin:0 0 var(--s4)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.foot .brand img{height:30px;width:auto;margin-bottom:var(--s4)}
+.foot .contact-big{font-family:var(--f-display);font-weight:800;font-size:var(--t-xl);color:#fff}
+.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4);padding-top:var(--s5);font-size:var(--t-xs)}
+.foot-legal .links{display:flex;flex-wrap:wrap;gap:var(--s4)}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot .brand{grid-column:1/-1}}
+@media (max-width:480px){.foot-top{grid-template-columns:1fr}}
+
+/* utilitare */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+@media (max-width:900px){.grid-2{grid-template-columns:1fr;gap:var(--s6)}}
+.stack>*+*{margin-top:var(--s4)}
+.center{text-align:center}
+.mt0{margin-top:0}.mb0{margin-bottom:0}

@@ -1,0 +1,66 @@
+// Verifică site-ul construit (dist/): rulează după `npm run build`.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DIST = new URL('../dist/', import.meta.url).pathname;
+const pagini = [];
+(function umbla(d) {
+  for (const f of readdirSync(d)) {
+    const p = join(d, f);
+    if (statSync(p).isDirectory()) umbla(p);
+    else if (f.endsWith('.html')) pagini.push(p);
+  }
+})(DIST);
+const html = (p) => readFileSync(p, 'utf8');
+
+test('există toate cele 15 pagini', () => {
+  assert.equal(pagini.length, 15);
+});
+
+test('zero linkuri interne moarte (href și src)', () => {
+  const moarte = [];
+  for (const p of pagini) {
+    for (const [, url] of html(p).matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const f = join(DIST, url.endsWith('/') ? url + 'index.html' : url);
+      if (!existsSync(f)) moarte.push(`${p.replace(DIST, '')} → ${url}`);
+    }
+    for (const [, set] of html(p).matchAll(/srcset="([^"]+)"/g)) {
+      for (const u of set.split(',').map((s) => s.trim().split(' ')[0])) {
+        if (u.startsWith('/') && !existsSync(join(DIST, u))) moarte.push(`${p.replace(DIST, '')} → ${u}`);
+      }
+    }
+  }
+  assert.deepEqual(moarte, []);
+});
+
+test('nu au rămas linkuri din prototip (pagini/*.html, ../)', () => {
+  for (const p of pagini) assert.doesNotMatch(html(p), /href="[^"]*(pagini\/|\.\.\/)/, p);
+});
+
+test('fiecare pagină are titlu, descriere și un singur h1', () => {
+  for (const p of pagini) {
+    const s = html(p);
+    assert.match(s, /<title>[^<]+<\/title>/, p);
+    assert.match(s, /<meta name="description" content="[^"]+"/, p);
+    assert.equal((s.match(/<h1[\s>]/g) || []).length, 1, p);
+  }
+});
+
+test('sloganul e în subsolul fiecărei pagini', () => {
+  for (const p of pagini) assert.match(html(p), /class="slogan">Conectat la tot\. Liber să alegi\.</, p);
+});
+
+test('cele patru avantaje sunt la vedere pe prima pagină și pe paginile de servicii', () => {
+  for (const pg of ['index.html', 'internet/index.html', 'televiziune/index.html', 'mobil/index.html', 'pachete/index.html']) {
+    const s = html(join(DIST, pg));
+    for (const a of ['Fără perioadă minimă', 'Televiziune inclusă', 'Echipă tehnică locală', 'Suport aproape de tine']) {
+      assert.ok(s.includes(`<b>${a}</b>`), `${pg}: lipsește „${a}”`);
+    }
+  }
+});
+
+test('până la lansare: noindex pe toate paginile', () => {
+  for (const p of pagini) assert.match(html(p), /<meta name="robots" content="noindex, nofollow">/, p);
+});

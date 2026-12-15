@@ -1,0 +1,34 @@
+---
+import '../styles/base.css';
+import '../styles/a.css';
+import Header from '../components/Header.astro';
+import Drawer from '../components/Drawer.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { titlu: string; descriere: string; activ?: string }
+const { titlu, descriere, activ = '' } = Astro.props;
+// Până la lansare: noindex și banda de prototip. La lansare se construiește cu PUBLIC_LANSARE=1.
+const lansat = import.meta.env.PUBLIC_LANSARE === '1';
+const fonturi = ['manrope-latin', 'manrope-latin-ext', 'inter-latin', 'inter-latin-ext'];
+---
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{!lansat && <meta name="robots" content="noindex, nofollow">}
+<title>{titlu}</title>
+<meta name="description" content={descriere}>
+<link rel="icon" href="/assets/logo-netis-semn.svg" type="image/svg+xml">
+{fonturi.map((f) => <link rel="preload" href={`/assets/fonts/${f}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />)}
+</head>
+<body class="a">
+<a class="skip" href="#continut">Sari la conținut</a>
+{!lansat && <div class="proto"><strong>Previzualizare NETIS 2.0</strong>: nu e site-ul public. Elementele marcate „Nevalidat” așteaptă confirmarea NETIS.</div>}
+<Header activ={activ} />
+<main id="continut"><slot /></main>
+<Drawer />
+<Footer />
+<script src="../scripts/site.js"></script>
+</body>
+</html>

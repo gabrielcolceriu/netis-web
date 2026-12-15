@@ -6,7 +6,6 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - denumirea, CUI, nr. Registrul Comerțului, sediul, autorizația ANCOM, adresa de e-mail
 
 ## Comercial
-- modalitățile de plată a facturii (Suport, meniu, întrebări)
 - termenul de instalare după confirmarea adresei
 - oferta de telefonie mobilă: rețeaua, minute, SMS, date, roaming UE, preț, contract
 - portarea: actele necesare, eventualele costuri

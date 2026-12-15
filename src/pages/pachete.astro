@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Planuri from '../components/Planuri.astro';
+import { INTERNET, TV } from '../data/abonamente';
 import Avantaje from '../components/Avantaje.astro';
 ---
 <Layout titlu={'Pachete internet și televiziune · NETIS'} descriere={'Pachete NETIS: internet prin fibră și televiziune, la un singur furnizor.'} activ={'Pachete'}>
@@ -8,19 +10,7 @@ import Avantaje from '../components/Avantaje.astro';
 </div></section>
 <Avantaje />
 <section class="sec tint"><div class="wrap">
-  <div class="plans"><article class="plan featured"><span class="badge badge-new tag">Cel mai ales</span>
-  <h3>GPON Internet 60</h3><p class="price">60 <small>lei/lună</small></p>
-  <ul><li>Internet: download până la 600 Mbps, upload până la 50 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
-  <a class="btn btn-primary" href="/contact/?subiect=internet">Vreau acest abonament</a>
-  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article><article class="plan">
-  <h3>GPON Internet 70</h3><p class="price">70 <small>lei/lună</small></p>
-  <ul><li>Internet: download până la 1 Gbps, upload până la 100 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
-  <a class="btn btn-ghost" href="/contact/?subiect=internet">Vreau acest abonament</a>
-  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article><article class="plan">
-  <h3>GPON Internet 100</h3><p class="price">100 <small>lei/lună</small></p>
-  <ul><li>Internet: download până la 1 Gbps, upload până la 500 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
-  <a class="btn btn-ghost" href="/contact/?subiect=internet">Vreau acest abonament</a>
-  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article></div>
+  <Planuri lista={INTERNET} />
 </div></section>
 <section class="sec"><div class="wrap">
   <h2>Compară pachetele</h2>

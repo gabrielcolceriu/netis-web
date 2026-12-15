@@ -1,0 +1,14 @@
+---
+import type { Abonament } from '../data/abonamente';
+interface Props { lista: Abonament[]; stil?: string }
+const { lista, stil } = Astro.props;
+---
+<div class="plans" style={stil}>{lista.map((a) => (
+  <article class={a.recomandat ? 'plan featured' : 'plan'}>
+    {a.recomandat && <span class="badge badge-new tag">Cel mai ales</span>}
+    <h3>{a.nume}</h3><p class="price">{a.pret} <small>lei/lună</small></p>
+    <ul>{a.caracteristici.map((c) => <li set:html={c} />)}</ul>
+    <a class={a.recomandat || lista.length === 1 ? 'btn btn-primary' : 'btn btn-ghost'} href={`/contact/?subiect=${a.subiect}`}>Vreau acest abonament</a>
+    <p class="terms">{a.nota} TVA inclus.</p>
+  </article>
+))}</div>

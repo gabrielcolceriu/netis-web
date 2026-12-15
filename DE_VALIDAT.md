@@ -9,7 +9,6 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - oferta de telefonie mobilă: rețeaua, minute, SMS, date, roaming UE, preț, contract
 - portarea: actele necesare, eventualele costuri
 - oferta business și SLA-ul
-- WhatsApp pe 0720 550 883: e activ?
 - adresa punctului de lucru (Contact, hartă)
 - cât timp păstrăm cererile de pe site care nu devin contract (Confidențialitate)
 

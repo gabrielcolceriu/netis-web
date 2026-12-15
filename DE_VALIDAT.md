@@ -15,7 +15,6 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - cât timp păstrăm cererile de pe site care nu devin contract (Confidențialitate)
 
 ## Cifre și texte
-- „Peste 400 de adrese” în Lunca Cetățuii: se poate publica?
 - categoriile din grila TV (propuse după numerotare)
 - istoria NETIS: anul înființării, rețeaua (Despre)
 - Santa: de care localitate ține?

@@ -1,7 +1,0 @@
-name: Proba runner
-on: workflow_dispatch
-jobs:
-  proba:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "runner pornit"

@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout titlu={'Suport și asistență · NETIS'} descriere={'Asistență tehnică NETIS: deranjamente, plata facturii, documente.'} activ={''}>
+<section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
+  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Suport</li></ol></nav><p class="eyebrow">Suport</p><h1 id="h1">Te ajutăm <em>repede.</em></h1><p class="lead">Deranjamente, factură, documente. Alege ce ai nevoie sau sună direct la 0720 550 883.</p><div class="ctas"><a class="btn btn-primary" href="tel:+40720550883">Sună la 0720 550 883</a><a class="btn btn-ghost" href="#deranjament">Anunță un deranjament</a></div></div>
+</div></section>
+<section class="sec-tight"><div class="wrap"><div class="contact-grid">
+  <div class="box"><p class="eyebrow">Deranjament</p><b>Nu merge ceva?</b><p style="color:var(--muted)">Anunță-l. Ajunge direct la echipa tehnică.</p><a class="btn-link" href="#deranjament">Formular deranjament</a></div>
+  <div class="box" id="plata"><p class="eyebrow">Factura</p><b>Plata facturii</b><p style="color:var(--muted)">Modalitățile de plată <span class="nv">Nevalidat</span></p><a class="btn-link" href="#">Detalii plată</a></div>
+  <div class="box"><p class="eyebrow">Viteză</p><b>Test de viteză</b><p style="color:var(--muted)">Testul oficial ANCOM, cu calculatorul pe cablu.</p><a class="btn-link" href="https://www.netograf.ro" rel="noopener">Deschide Netograf</a></div>
+</div></div></section>
+<section class="sec tint" id="deranjament"><div class="wrap grid-2" style="align-items:start">
+  <div class="prose"><h2 style="margin-top:0">Înainte să anunți</h2><ol><li>Repornește terminalul de fibră (ONT) și routerul: le scoți din priză 30 de secunde.</li><li>Verifică dacă becul PON/LOS de pe terminal e roșu. Dacă e roșu, spune-ne la telefon.</li><li>Încearcă alt dispozitiv, ca să vezi dacă problema e la telefon sau la internet.</li></ol></div>
+  <form class="box form2" novalidate>
+    <h3 class="full">Anunță un deranjament</h3>
+    <div class="field"><label for="d-nume">Nume</label><input class="input" id="d-nume" autocomplete="name"></div>
+    <div class="field"><label for="d-tel">Telefon</label><input class="input" id="d-tel" type="tel" autocomplete="tel"></div>
+    <div class="field full"><label for="d-adr">Adresa instalării</label><input class="input" id="d-adr" autocomplete="street-address"></div>
+    <div class="field full"><label for="d-tip">Ce nu merge</label><select class="select" id="d-tip"><option>Internet</option><option>Televiziune</option><option>Internet și televiziune</option><option>Mobil</option></select></div>
+    <div class="field full"><label for="d-desc">Descriere (opțional)</label><textarea class="input" id="d-desc" rows="3" style="padding:12px;min-height:96px"></textarea></div>
+    <div class="full"><button class="btn btn-primary" type="button">Trimite</button></div>
+    <p class="full" style="font-size:var(--t-xs);color:var(--muted)">Cererea se salvează în SpeedNet și primești un număr de înregistrare.</p>
+  </form>
+</div></section>
+<section class="sec" id="intrebari"><div class="wrap faq-wrap"><div><p class="eyebrow">Întrebări frecvente</p><h2>Răspunsuri rapide</h2></div>
+<div class="faq"><details open><summary>Cum plătesc factura?</summary><div class="ans">Modalitățile de plată <span class="nv">Nevalidat</span></div></details><details><summary>Cum schimb abonamentul?</summary><div class="ans">Suni la 0720 550 883.</div></details><details><summary>Există perioadă minimă de contract?</summary><div class="ans">Nu. Abonamentele NETIS nu au perioadă minimă.</div></details><details><summary>Unde găsesc contractul și documentele?</summary><div class="ans">În secțiunea Documente de mai jos.</div></details></div>
+</div></section>
+<section class="sec-tight tint" id="documente"><div class="wrap"><h2>Documente</h2><div class="nv-block">Contractul-cadru, condițiile generale, tarifele, procedura de reclamații și informațiile ANCOM se publică după validarea juridică.</div><h3 id="reclamatii" style="margin-top:var(--s6)">Reclamații</h3><p>Procedura de soluționare a reclamațiilor și termenele <span class="nv">Nevalidat</span></p></div></section>
+</Layout>

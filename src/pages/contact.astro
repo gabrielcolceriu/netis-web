@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout titlu={'Contact · NETIS'} descriere={'Contactează NETIS: telefon, WhatsApp, formular.'} activ={''}>
+<section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
+  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Contact</li></ol></nav><p class="eyebrow">Contact</p><h1 id="h1">Vorbește <em>cu un om.</em></h1><p class="lead">Suni, scrii pe WhatsApp sau lași un mesaj. Îți răspunde cineva din echipa NETIS.</p></div>
+</div></section>
+<section class="sec-tight"><div class="wrap"><div class="contact-grid">
+  <div class="box"><p class="eyebrow">Telefon</p><b><a href="tel:+40720550883" style="color:inherit;text-decoration:none">0720 550 883</a></b><p style="color:var(--muted)">Luni–Vineri, 08:00–17:00</p></div>
+  <div class="box"><p class="eyebrow">WhatsApp</p><b>0720 550 883</b><p style="color:var(--muted)"><a href="https://wa.me/40720550883">Scrie-ne</a> <span class="nv">Nevalidat</span></p></div>
+  <div class="box"><p class="eyebrow">Sediu</p><b>Lunca Cetățuii</b><p style="color:var(--muted)">Adresa completă <span class="nv">Nevalidat</span></p></div>
+</div></div></section>
+<section class="sec tint"><div class="wrap grid-2" style="align-items:start">
+  <form class="box form2" novalidate>
+    <h2 class="full" style="font-size:var(--t-xl)">Trimite-ne un mesaj</h2>
+    <div class="field"><label for="c-nume">Nume</label><input class="input" id="c-nume" autocomplete="name"></div>
+    <div class="field"><label for="c-tel">Telefon</label><input class="input" id="c-tel" type="tel" autocomplete="tel"></div>
+    <div class="field full"><label for="c-sub">Despre ce e vorba</label><select class="select" id="c-sub"><option>Abonament nou</option><option>Telefonie mobilă</option><option>Portare</option><option>Firmă / business</option><option>Altceva</option></select></div>
+    <div class="field full"><label for="c-msg">Mesaj</label><textarea class="input" id="c-msg" rows="4" style="padding:12px;min-height:120px"></textarea></div>
+    <label class="check full"><input type="checkbox"> Sunt de acord să fiu contactat în legătură cu această cerere. <a href="#">Informare date personale</a></label>
+    <div class="full" style="margin-top:var(--s4)"><button class="btn btn-primary" type="button">Trimite mesajul</button></div>
+    <div class="full alert alert-success" style="margin-top:var(--s4)">Exemplu de confirmare: „Am înregistrat cererea nr. W-2026-0001. Te sunăm în cel mai scurt timp.” Apare doar după ce SpeedNet confirmă salvarea.</div>
+  </form>
+  <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Hartă cu sediul NETIS"><strong>Hartă cu sediul NETIS</strong><span>Hartă statică (fără cookie-uri) cu punctul de lucru, după confirmarea adresei</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div>
+</div></section>
+</Layout>

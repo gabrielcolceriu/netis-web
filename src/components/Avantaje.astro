@@ -1,0 +1,6 @@
+---
+import { AVANTAJE } from '../data/site';
+---
+<section class="avantaje" aria-label="Avantaje NETIS"><div class="wrap"><ul>
+  {AVANTAJE.map((a) => <li><span class="ic" set:html={a.icon} /><b>{a.titlu}</b><span>{a.text}</span></li>)}
+</ul></div></section>

@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Avantaje from '../components/Avantaje.astro';
+---
+<Layout titlu={'NETIS · Conectat la tot. Liber să alegi.'} descriere={'Internet prin fibră, televiziune și telefonie mobilă în Lunca Cetățuii și împrejurimi.'} activ={''}>
+<section class="hero on-dark" aria-labelledby="h-hero">
+  <img src="/assets/foto/hero-lumina-1200.webp" srcset="/assets/foto/hero-lumina-640.webp 640w, /assets/foto/hero-lumina-1200.webp 1200w, /assets/foto/hero-lumina-2400.webp 1300w" sizes="100vw" alt="Mâini care țin un telefon pe un fundal întunecat, cu o rază de lumină" width="1200" height="800" fetchpriority="high" class="">
+  <div class="wrap">
+    <p class="eyebrow">Internet · Televiziune · Telefonie mobilă</p>
+    <h1 id="h-hero">Conectat la tot. <em>Liber să alegi.</em></h1>
+    <p class="lead">Fibră optică până în casă, televiziune digitală și telefonie mobilă. Alegi ce servicii vrei și rămâi pentru că îți convine, nu pentru că te ține un contract.</p>
+    <div class="ctas"><a class="btn btn-primary" href="/acoperire/">Verifică acoperirea la adresa ta</a><a class="btn btn-ghost" href="/pachete/">Vezi abonamentele</a></div>
+    <div class="hero-meta">
+      <div><b>Lunca Cetățuii</b><span>și localitățile din jur <span class="nv">Nevalidat</span></span></div>
+      <div><b>GPON</b><span>fibră până în casă</span></div>
+      <div><b>0720 550 883</b><span>suport direct, L–V 08:00–17:00</span></div>
+    </div>
+  </div>
+</section>
+
+<Avantaje />
+
+<div class="mobile-band"><div class="wrap"><p>Nou la NETIS: telefonie mobilă. Îți poți păstra numărul.</p><a class="btn" href="/mobil/">Află cum funcționează</a></div></div>
+
+<section class="sec" aria-labelledby="h-svc"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Servicii</p><h2 id="h-svc">Tot ce ține casa conectată, într-un singur loc.</h2></div><p>Alegi doar internet, doar televiziune sau le pui împreună. Telefonia mobilă se adaugă oricând. Pentru toate ai o singură factură și un singur număr de suport <span class="nv">Nevalidat</span>.</p></div>
+  <div class="services">
+    <a class="svc big" href="/internet/"><img src="/assets/foto/familie-canapea-1200.webp" srcset="/assets/foto/familie-canapea-640.webp 640w, /assets/foto/familie-canapea-1200.webp 1200w, /assets/foto/familie-canapea-2400.webp 1300w" sizes="(max-width:900px) 100vw, 58vw" alt="Familie pe canapea, în sufragerie" width="1200" height="800" loading="lazy" decoding="async" class=""><div class="in"><h3>Internet prin fibră</h3><p>Conexiune stabilă pentru toată familia: lucru de acasă, școală online, streaming și jocuri în același timp.</p><span class="btn-link">Despre internet</span></div></a>
+    <a class="svc" href="/televiziune/"><img src="/assets/foto/tv-sufragerie-1200.webp" srcset="/assets/foto/tv-sufragerie-640.webp 640w, /assets/foto/tv-sufragerie-1200.webp 1200w, /assets/foto/tv-sufragerie-2400.webp 1300w" sizes="(max-width:900px) 100vw, 42vw" alt="Sufragerie luminoasă cu televizor pe perete" width="1200" height="800" loading="lazy" decoding="async" class=""><div class="in"><h3>Televiziune digitală</h3><p>174 de canale în grilă, dintre care 118 HD.</p><span class="btn-link">Vezi grila</span></div></a>
+    <a class="svc" href="/mobil/"><img src="/assets/foto/mobil-strada-1200.webp" srcset="/assets/foto/mobil-strada-640.webp 640w, /assets/foto/mobil-strada-1200.webp 1200w, /assets/foto/mobil-strada-2400.webp 1300w" sizes="(max-width:900px) 100vw, 42vw" alt="Bărbat care folosește telefonul mobil pe stradă" width="1200" height="800" loading="lazy" decoding="async" class=""><div class="in"><h3>Telefonie mobilă <span class="badge badge-new">Nou</span></h3><p>Abonament mobil de la același furnizor, cu portare.</p><span class="btn-link">Despre mobil</span></div></a>
+  </div>
+  <p class="mt0" style="margin-top:var(--s4);font-size:var(--t-xs);color:var(--muted)">Numărul de canale e citit din grila tehnică actuală (15.12.2026) <span class="nv">de confirmat comercial</span></p>
+</div></section>
+
+<section class="sec tint" aria-labelledby="h-plans"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Abonamente</p><h2 id="h-plans">Alege abonamentul potrivit casei tale.</h2></div><p>Fiecare abonament de internet include și televiziunea, cu toate cele 174 de canale. Fără perioadă minimă de contract.</p></div>
+  <div class="tabs" role="tablist" aria-label="Tip abonament" data-tabs>
+    <button role="tab" aria-selected="true" aria-controls="p-int" id="t-int">Internet + TV</button>
+    <button role="tab" aria-selected="false" aria-controls="p-tv" id="t-tv">Doar televiziune</button>
+  </div>
+  <div id="p-int" role="tabpanel" aria-labelledby="t-int"><div class="plans"><article class="plan featured"><span class="badge badge-new tag">Cel mai ales</span>
+  <h3>GPON Internet 60</h3><p class="price">60 <small>lei/lună</small></p>
+  <ul><li>Internet: download până la 600 Mbps, upload până la 50 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
+  <a class="btn btn-primary" href="/contact/?subiect=internet">Vreau acest abonament</a>
+  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article><article class="plan">
+  <h3>GPON Internet 70</h3><p class="price">70 <small>lei/lună</small></p>
+  <ul><li>Internet: download până la 1 Gbps, upload până la 100 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
+  <a class="btn btn-ghost" href="/contact/?subiect=internet">Vreau acest abonament</a>
+  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article><article class="plan">
+  <h3>GPON Internet 100</h3><p class="price">100 <small>lei/lună</small></p>
+  <ul><li>Internet: download până la 1 Gbps, upload până la 500 Mbps</li><li><b>Televiziune inclusă: 174 de canale, 118 HD</b></li><li>Fibră optică (GPON)</li><li>Terminal ONT GPON sau conectare pe Ethernet, după locație</li><li>Fără perioadă minimă de contract</li></ul>
+  <a class="btn btn-ghost" href="/contact/?subiect=internet">Vreau acest abonament</a>
+  <p class="terms">Fără perioadă minimă de contract. Routerul nu e inclus. TVA inclus.</p></article></div></div>
+  <div id="p-tv" role="tabpanel" aria-labelledby="t-tv" hidden><div class="plans"><article class="plan featured"><span class="badge badge-new tag">Cel mai ales</span>
+  <h3>GPON TV 30</h3><p class="price">30 <small>lei/lună</small></p>
+  <ul><li>Doar televiziune, fără internet</li><li>174 de canale, dintre care 118 HD</li><li>Merge pe orice televizor cu tuner digital (DVB-C) sau pe alt receptor digital</li><li>Fără perioadă minimă de contract</li></ul>
+  <a class="btn btn-primary" href="/grila/">Vreau acest abonament</a>
+  <p class="terms">Fără perioadă minimă de contract. Nu e nevoie de decodor dacă televizorul are tuner digital. TVA inclus.</p></article></div></div>
+</div></section>
+
+<section class="sec on-dark dark mobile" aria-labelledby="h-mob"><div class="wrap grid-2">
+  <div class="ph"><img src="/assets/foto/mobil-mana-1200.webp" srcset="/assets/foto/mobil-mana-640.webp 640w, /assets/foto/mobil-mana-1200.webp 1200w, /assets/foto/mobil-mana-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Telefon mobil ținut în mână" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
+  <div>
+    <p class="eyebrow">Telefonie mobilă</p>
+    <h2 id="h-mob">Mobilul vine acum <em>de la NETIS.</em></h2>
+    <p class="lead">Ai internetul, televiziunea și telefonul la aceeași firmă, cu oameni pe care îi știi.</p>
+    <ol class="steps">
+      <li><div><b>Alegi abonamentul</b><span>Minute, SMS și date mobile <span class="nv">Nevalidat</span></span></div></li>
+      <li><div><b>Îți păstrezi numărul</b><span>Ne ocupăm noi de portare, gratuit <span class="nv">Nevalidat</span></span></div></li>
+      <li><div><b>Primești cartela</b><span>Activare și suport de la NETIS</span></div></li>
+    </ol>
+    <a class="btn btn-primary" href="/mobil/">Vreau ofertă pentru mobil</a>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-cov"><div class="wrap">
+  <div class="coverage on-dark">
+    <div>
+      <p class="eyebrow">Acoperire</p>
+      <h2 id="h-cov">Ajunge fibra NETIS la tine?</h2>
+      <p class="lead">Scrie localitatea și strada. Îți spunem cinstit ce știm despre adresa ta.</p>
+      <ul class="levels">
+        <li><i style="background:var(--green)"></i>Adresă confirmată: se poate instala</li>
+        <li><i style="background:#8C96E6"></i>Strada e în rețea: confirmăm adresa telefonic</li>
+        <li><i style="background:#FFD27A"></i>Localitatea e în zonă: verificăm la fața locului</li>
+        <li><i style="background:#AEB7CC"></i>Nu știm încă: lasă-ne datele și revenim</li>
+      </ul>
+    </div>
+    <form data-demo-check novalidate>
+      <div class="field"><label for="loc">Localitate</label><select class="select" id="loc"><option>Lunca Cetățuii</option><option>Horpaz</option><option>Valea Adâncă</option><option>Ciurbești</option><option>Ciurea</option><option>Chihan</option><option>Mogoșești</option></select></div>
+      <div class="field"><label for="str">Strada</label><input class="input" id="str" placeholder="ex.: Strada Principală" autocomplete="address-line1"></div>
+      <div class="field"><label for="nr">Număr</label><input class="input" id="nr" inputmode="numeric" autocomplete="address-line2"></div>
+      <div class="field"><label for="tel">Telefon (opțional)</label><input class="input" id="tel" type="tel" autocomplete="tel"><span class="hint">Doar ca să te sunăm cu răspunsul.</span></div>
+      <div class="full"><button class="btn btn-primary" type="submit" style="width:100%">Verifică adresa</button></div>
+      <div class="full" data-out hidden style="margin-top:var(--s4)"><div class="alert alert-info" role="status">Exemplu de răspuns pentru nivelul 2: strada e în rețeaua NETIS. Te sunăm ca să confirmăm adresa exactă.</div></div>
+      <p class="full hint" style="color:var(--muted-dark);font-size:var(--t-xs);margin-top:var(--s3)">Lista localităților e luată din adresele clienților actuali. Acoperirea publică <span class="nv">de validat</span></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="sec-tight" aria-labelledby="h-why"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">De ce NETIS</p><h2 id="h-why">Libertate, tehnologie și oameni aproape.</h2></div><p>Pe astea trei construim tot ce facem.</p></div>
+  <div class="why why-3">
+    <div><p class="n">01</p><h3>Liber să alegi</h3><p>Fără perioadă minimă. Iei doar internet, doar televiziune sau totul împreună, și schimbi oricând.</p></div>
+    <div><p class="n">02</p><h3>Tehnologie până în casă</h3><p>Rețea GPON proprie, fibră până la tine. Până la 1000 Mbps download și 500 Mbps upload.</p></div>
+    <div><p class="n">03</p><h3>Aproape de tine</h3><p>Echipa tehnică e din zonă. Suni la 0720 550 883 și vorbești direct cu cei care te ajută <span class="nv">Nevalidat</span>.</p></div>
+  </div>
+</div></section>
+
+<section class="sec tint" aria-labelledby="h-tv"><div class="wrap grid-2">
+  <div>
+    <p class="eyebrow">Televiziune</p>
+    <h2 id="h-tv">Grila completă, căutabilă, mereu la zi.</h2>
+    <p class="lead">Grila de pe site e citită direct din lista de canale configurată în rețea. Când se schimbă un canal, se schimbă și pe site, după aprobare.</p>
+    <div class="table-scroll"><table class="cmp" aria-describedby="h-tv"><thead><tr><th scope="col">Categorie</th><th scope="col">Exemplu</th></tr></thead><tbody>
+      <tr><th scope="row">Generaliste</th><td>de completat din <code>v2_astra_canal</code> <span class="nv">Nevalidat</span></td></tr>
+      <tr><th scope="row">Știri</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
+      <tr><th scope="row">Copii</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
+      <tr><th scope="row">Sport</th><td>de completat <span class="nv">Nevalidat</span></td></tr>
+    </tbody></table></div>
+    <p style="margin-top:var(--s5)"><a class="btn btn-blue" href="/grila/">Deschide grila de programe</a></p>
+  </div>
+  <div class="ph" style="aspect-ratio:4/3"><img src="/assets/foto/tv-canapea-1200.webp" srcset="/assets/foto/tv-canapea-640.webp 640w, /assets/foto/tv-canapea-1200.webp 1200w, /assets/foto/tv-canapea-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Tânăr pe canapea, în fața televizorului" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-use"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Pentru fiecare zi</p><h2 id="h-use">O conexiune pentru tot ce faceți acasă.</h2></div><p>Recomandările de viteză pe utilizare sunt orientative și se validează împreună cu echipa tehnică.</p></div>
+  <div class="mosaic">
+    <img src="/assets/foto/lucru-acasa-1200.webp" srcset="/assets/foto/lucru-acasa-640.webp 640w, /assets/foto/lucru-acasa-1200.webp 1200w, /assets/foto/lucru-acasa-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Femeie care lucrează la laptop acasă" width="1200" height="800" loading="lazy" decoding="async" class="">
+    <img src="/assets/foto/gaming-maini-1200.webp" srcset="/assets/foto/gaming-maini-640.webp 640w, /assets/foto/gaming-maini-1200.webp 1200w, /assets/foto/gaming-maini-2400.webp 1300w" sizes="25vw" alt="Două persoane care joacă un joc video de fotbal" width="1200" height="800" loading="lazy" decoding="async" class="">
+    <img src="/assets/foto/familie-joaca-1200.webp" srcset="/assets/foto/familie-joaca-640.webp 640w, /assets/foto/familie-joaca-1200.webp 1200w, /assets/foto/familie-joaca-2400.webp 1300w" sizes="25vw" alt="Părinți care se joacă cu fetița lor" width="1200" height="800" loading="lazy" decoding="async" class="">
+    <img src="/assets/foto/lucru-acasa-2-1200.webp" srcset="/assets/foto/lucru-acasa-2-640.webp 640w, /assets/foto/lucru-acasa-2-1200.webp 1200w, /assets/foto/lucru-acasa-2-2400.webp 1300w" sizes="25vw" alt="Tânăr care scrie la birou, lângă laptop" width="1200" height="800" loading="lazy" decoding="async" class="">
+    <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Tehnician NETIS la o instalare"><strong>Tehnician NETIS la o instalare</strong><span>Fotografie reală cu echipa, cu acord scris</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div>
+  </div>
+</div></section>
+
+<section class="sec dark on-dark" aria-labelledby="h-infra"><div class="wrap grid-2">
+  <div class="ph" style="aspect-ratio:4/3"><img src="/assets/foto/retea-cablu-1200.webp" srcset="/assets/foto/retea-cablu-640.webp 640w, /assets/foto/retea-cablu-1200.webp 1200w, /assets/foto/retea-cablu-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Cablu de rețea cu mufă, în prim-plan" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
+  <div>
+    <p class="eyebrow">Infrastructură</p>
+    <h2 id="h-infra">Rețeaua noastră, nu închiriată.</h2>
+    <p class="lead">Fibra optică ajunge până în casă prin echipamente GPON. Rețeaua e monitorizată permanent, iar deranjamentele intră direct la echipa tehnică.</p>
+    <p class="nv-block" style="background:rgba(255,243,220,.08);color:#FFD27A;border-color:#FFD27A">De validat: lungimea rețelei, numărul de puncte de distribuție, anul pornirii, programul echipei de intervenții.</p>
+  </div>
+</div></section>
+
+<section class="sec-tight" aria-labelledby="h-local"><div class="wrap grid-2">
+  <div>
+    <p class="eyebrow">Comunitate</p>
+    <h2 id="h-local">Acasă în Lunca Cetățuii.</h2>
+    <p class="lead">Lucrăm în localitățile din jurul Iașului. Fiecare localitate are pagina ei, cu acoperirea și contactul local.</p>
+    <div class="places">
+      <a href="/lunca-cetatuii/">Lunca Cetățuii</a><a href="#">Horpaz</a><a href="#">Valea Adâncă</a><a href="#">Ciurbești</a><a href="#">Ciurea</a><a href="#">Chihan</a><a href="#">Mogoșești</a>
+    </div>
+    <p style="font-size:var(--t-xs);color:var(--muted)">Localitățile vin din adresele clienților actuali. Publicarea lor ca „acoperire” <span class="nv">de validat</span></p>
+  </div>
+  <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Imagine din Lunca Cetățuii"><strong>Imagine din Lunca Cetățuii</strong><span>Fotografie proprie: strada principală sau o imagine recognoscibilă din comună</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div>
+</div></section>
+
+<section class="sec tint" aria-labelledby="h-biz"><div class="wrap grid-2">
+  <div class="ph" style="aspect-ratio:4/3"><img src="/assets/foto/birou-firma-1200.webp" srcset="/assets/foto/birou-firma-640.webp 640w, /assets/foto/birou-firma-1200.webp 1200w, /assets/foto/birou-firma-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Mâini pe tastatura unui laptop, la birou" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
+  <div>
+    <p class="eyebrow">Business</p>
+    <h2 id="h-biz">Internet pentru firme mici și mijlocii.</h2>
+    <p class="lead">Pentru magazine, ateliere și birouri din zonă: conexiune prin fibră, IP fix și intervenție rapidă.</p>
+    <p><span class="nv">Oferta business și SLA-ul sunt de validat</span></p>
+    <a class="btn btn-blue" href="/business/">Cere ofertă pentru firmă</a>
+  </div>
+</div></section>
+
+<section class="sec-tight" aria-labelledby="h-rev"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Păreri</p><h2 id="h-rev">Ce spun clienții.</h2></div><p>Nu publicăm păreri inventate. Secțiunea rămâne ascunsă până avem recenzii reale, cu acordul clienților, sau ratingul public din Google.</p></div>
+  <div class="nv-block">Loc pentru recenzii reale (Google Business Profile sau citate cu acord scris). Ascunsă la lansare dacă nu avem date.</div>
+</div></section>
+
+<section class="sec tint" aria-labelledby="h-blog"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Ghiduri</p><h2 id="h-blog">Sfaturi pentru o casă bine conectată.</h2></div><p>Articole practice: Wi-Fi, viteze, portare, TV. Scrise de echipa NETIS <span class="nv">Nevalidat</span>.</p></div>
+  <div class="journal">
+    <a class="lead-post" href="/articol/" style="text-decoration:none;color:inherit">
+      <div class="ph"><img src="/assets/foto/cablu-galben-1200.webp" srcset="/assets/foto/cablu-galben-640.webp 640w, /assets/foto/cablu-galben-1200.webp 1200w, /assets/foto/cablu-galben-2400.webp 1300w" sizes="(max-width:900px) 100vw, 56vw" alt="Cabluri de rețea galbene cu mufe" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
+      <p class="meta">Ghid · 6 min</p><h3>Cât internet îți trebuie, de fapt? Ghid pe utilizări</h3><p style="color:var(--muted)">Lucru de acasă, streaming 4K, jocuri online: cum alegi viteza fără să plătești pentru ce nu folosești.</p>
+    </a>
+    <div class="post-list">
+      <a href="/articol/"><div class="ph"><img src="/assets/foto/mobil-oras-1200.webp" srcset="/assets/foto/mobil-oras-640.webp 640w, /assets/foto/mobil-oras-1200.webp 1200w, /assets/foto/mobil-oras-2400.webp 1300w" sizes="120px" alt="Telefon mobil ținut în mână, pe stradă" width="1200" height="800" loading="lazy" decoding="async" class=""></div><div><p class="meta">Mobil</p><h4>Cum îți muți numărul la NETIS</h4></div></a>
+      <a href="/articol/"><div class="ph"><img src="/assets/foto/cablu-alb-1200.webp" srcset="/assets/foto/cablu-alb-640.webp 640w, /assets/foto/cablu-alb-1200.webp 1200w, /assets/foto/cablu-alb-2400.webp 1300w" sizes="120px" alt="Cablu de rețea alb strâns pe un fundal turcoaz" width="1200" height="800" loading="lazy" decoding="async" class=""></div><div><p class="meta">Wi-Fi</p><h4>Unde pui routerul ca să ai semnal în toată casa</h4></div></a>
+      <a href="/articol/"><div class="ph"><img src="/assets/foto/gaming-luminos-1200.webp" srcset="/assets/foto/gaming-luminos-640.webp 640w, /assets/foto/gaming-luminos-1200.webp 1200w, /assets/foto/gaming-luminos-2400.webp 1300w" sizes="120px" alt="Femeie care ține un controller de jocuri" width="1200" height="800" loading="lazy" decoding="async" class=""></div><div><p class="meta">Jocuri</p><h4>Ping, latență și de ce contează pentru jocuri</h4></div></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-faq"><div class="wrap faq-wrap">
+  <div><p class="eyebrow">Întrebări frecvente</p><h2 id="h-faq">Răspunsuri scurte, înainte să suni.</h2><p class="lead">Nu găsești ce cauți? Sună la <a href="tel:+40720550883">0720 550 883</a>.</p></div>
+  <div class="faq">
+    <details open><summary>Cât durează instalarea?</summary><div class="ans">Termenul de instalare îl confirmă echipa NETIS după verificarea adresei. <span class="nv">Nevalidat</span></div></details>
+    <details><summary>Îmi pot păstra numărul de mobil?</summary><div class="ans">Da, portarea numărului e un drept garantat de ANCOM. Ne ocupăm noi de cerere. Termenul și costurile <span class="nv">Nevalidat</span></div></details>
+    <details><summary>Ce se întâmplă dacă se oprește internetul?</summary><div class="ans">Anunți deranjamentul la telefon sau din site. Intră direct la echipa tehnică în SpeedNet, iar tu primești confirmarea.</div></details>
+    <details><summary>Am nevoie de router propriu?</summary><div class="ans">Routerul nu e inclus. NETIS montează terminalul de fibră (ONT GPON) sau te conectează pe Ethernet, după locație. La ele poți lega orice router Wi-Fi.</div></details>
+    <details><summary>Cum plătesc factura?</summary><div class="ans">Modalitățile de plată <span class="nv">Nevalidat</span></div></details>
+  </div>
+</div></section>
+
+<section class="sec dark on-dark final" aria-labelledby="h-final"><div class="wrap">
+  <h2 id="h-final">Hai să vedem dacă ajungem la tine.</h2>
+  <div class="ctas"><a class="btn btn-primary" href="/acoperire/">Verifică acoperirea</a><a class="btn btn-ghost" href="tel:+40720550883">Sună la 0720 550 883</a><a class="btn-link" href="https://wa.me/40720550883">Scrie-ne pe WhatsApp <span class="nv">Nevalidat</span></a></div>
+</div></section>
+</Layout>

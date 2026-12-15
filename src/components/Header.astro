@@ -1,0 +1,14 @@
+---
+import { NAV, SLOGAN, TEL, TEL_HREF, PROGRAM } from '../data/site';
+const { activ = '' } = Astro.props;
+---
+<div class="util"><div class="wrap">
+  <nav aria-label="Segment"><a href="/" aria-current={activ !== 'Business' ? 'page' : undefined}>Persoane fizice</a><a href="/business/" aria-current={activ === 'Business' ? 'page' : undefined}>Business</a></nav>
+  <div class="right"><a href="/suport/">Suport</a><a href="/suport/#plata">Plata facturii</a><a href="tel:+40720550883">0720 550 883</a></div>
+</div></div>
+<header class="head"><div class="wrap">
+  <a class="logo" href="/" aria-label="NETIS, pagina principală"><img src="/assets/logo-netis-alb.svg" alt="netis.ro" width="120" height="30"></a>
+  <nav class="nav-main" aria-label="Principal">{NAV.map((n) => <a href={n.href} aria-current={n.eticheta === activ ? 'page' : undefined}>{n.eticheta}{n.nou && <span class="badge badge-new">Nou</span>}</a>)}</nav>
+  <a class="btn btn-primary nav-cta-desk" href="/acoperire/">Verifică adresa</a>
+  <button class="menu-toggle" data-open aria-label="Deschide meniul" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>

@@ -1,0 +1,72 @@
+name: Site
+
+# Construiește și verifică site-ul la fiecare PR și push. Push pe main urcă PREVIZUALIZAREA
+# (branch Pages „e2”, cu parolă și noindex). Producția (netis.ro) NU se urcă de aici până la lansare.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - run: npm ci
+      - run: npx astro check
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  previzualizare:
+    needs: verifica
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: previzualizare
+    # Fără secretele Cloudflare (încă nepuse în repo) jobul nu face nimic, în loc să pice.
+    env:
+      ARE_CHEIE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        if: env.ARE_CHEIE == 'true'
+        with:
+          name: dist
+          path: dist
+      # Parola previzualizării: doar hash-ul ei, din secretul repo-ului; fișierul nu intră în Git.
+      - name: Protecția cu parolă
+        if: env.ARE_CHEIE == 'true'
+        env:
+          H: ${{ secrets.PREVIEW_HASH }}
+        run: |
+          test -n "$H"
+          mkdir -p functions
+          cat > functions/_middleware.js <<JS
+          const H='$H';
+          async function sha(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+          export async function onRequest(ctx){
+            const a=ctx.request.headers.get('Authorization')||'';
+            let ok=false;
+            if(a.startsWith('Basic ')){try{ok=(await sha(atob(a.slice(6))))===H}catch(e){}}
+            if(!ok)return new Response('Previzualizare protejata NETIS 2.0',{status:401,headers:{'WWW-Authenticate':'Basic realm="NETIS 2.0", charset="UTF-8"','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
+            const r=await ctx.next();const n=new Response(r.body,r);n.headers.set('X-Robots-Tag','noindex, nofollow');n.headers.set('Cache-Control','private, no-store');return n;
+          }
+          JS
+      - name: Urcă pe Cloudflare Pages (branch e2)
+        if: env.ARE_CHEIE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx -y wrangler@3 pages deploy dist --project-name netis --branch e2 --commit-hash ${{ github.sha }} --commit-dirty=true

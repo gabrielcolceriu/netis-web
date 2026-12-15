@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout titlu={'Verifică acoperirea · NETIS'} descriere={'Verifică dacă rețeaua NETIS ajunge la adresa ta.'} activ={'Acoperire'}>
+<section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
+  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Acoperire</li></ol></nav><p class="eyebrow">Acoperire</p><h1 id="h1">Ajunge fibra NETIS <em>la tine?</em></h1><p class="lead">Îți spunem cinstit ce știm despre adresa ta, pe patru niveluri. Nu promitem instalarea înainte să fim siguri.</p></div>
+</div></section>
+<section class="sec"><div class="wrap grid-2" style="align-items:start">
+  <form class="box" data-demo-check novalidate>
+    <h2 style="font-size:var(--t-xl)">Verifică adresa</h2>
+    <div class="field"><label for="a-loc">Localitate</label><select class="select" id="a-loc"><option>Lunca Cetățuii</option><option>Horpaz</option><option>Valea Adâncă</option><option>Ciurbești</option><option>Ciurea</option><option>Chihan</option><option>Mogoșești</option></select></div>
+    <div class="field"><label for="a-str">Strada</label><input class="input" id="a-str" autocomplete="address-line1"></div>
+    <div class="field"><label for="a-nr">Număr</label><input class="input" id="a-nr" autocomplete="address-line2"></div>
+    <div class="field"><label for="a-tel">Telefon (opțional)</label><input class="input" id="a-tel" type="tel" autocomplete="tel"><span class="hint">Doar dacă vrei să te sunăm cu răspunsul.</span></div>
+    <label class="check"><input type="checkbox"> Am citit <a href="#">informarea privind datele personale</a>.</label>
+    <button class="btn btn-primary" type="submit" style="width:100%;margin-top:var(--s4)">Verifică adresa</button>
+    <div data-out hidden style="margin-top:var(--s4)"><div class="alert alert-info" role="status">Exemplu de răspuns pentru nivelul 2: strada e în rețea. Te sunăm ca să confirmăm adresa exactă.</div></div>
+  </form>
+  <div class="prose">
+    <h2 style="margin-top:0">Ce înseamnă răspunsul</h2>
+    <ol class="timeline">
+      <li><b>Adresă confirmată</b><span>Am mai instalat la această adresă și se poate instala.</span></li>
+      <li><b>Strada e în rețea</b><span>Avem clienți pe stradă. Confirmăm adresa exactă la telefon.</span></li>
+      <li><b>Localitatea e în zonă</b><span>Verificăm la fața locului dacă ajungem pe strada ta.</span></li>
+      <li><b>Nu știm încă</b><span>Lasă-ne datele. Îți răspundem și notăm cererea pentru extinderea rețelei.</span></li>
+    </ol>
+    <h3>Localități</h3>
+    <div class="places"><a href="/lunca-cetatuii/">Lunca Cetățuii</a><a href="/acoperire/">Horpaz</a><a href="/acoperire/">Valea Adâncă</a><a href="/acoperire/">Ciurbești</a><a href="/acoperire/">Ciurea</a><a href="/acoperire/">Chihan</a><a href="/acoperire/">Mogoșești</a></div>
+    <p style="font-size:var(--t-xs);color:var(--muted)">Lunca Cetățuii include cartierele Baba Necula, Dumbrava, Astoria și Tineretului. Lista vine din adresele clienților actuali.</p>
+  </div>
+</div></section>
+</Layout>

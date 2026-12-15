@@ -48,7 +48,8 @@ jobs:
       # Fără parolă (Gabriel, 15.12.2026); rămâne ascunsă de motoarele de căutare.
       - name: Antetul noindex
         if: env.ARE_CHEIE == 'true'
-        run: printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
       - name: Urcă pe Cloudflare Pages (branch e2)
         if: env.ARE_CHEIE == 'true'
         env:

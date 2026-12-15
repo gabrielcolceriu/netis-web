@@ -1,7 +1,9 @@
 // Verifică site-ul construit (dist/): rulează după `npm run build`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
@@ -74,4 +76,11 @@ test('grila are toate canalele din SpeedNet, iar prima pagină nu mai are „de 
 test('niciun link gol (href="#") și paginile legale există', () => {
   for (const p of pagini) assert.doesNotMatch(html(p), /href="#"/, p);
   for (const pg of ['termeni', 'confidentialitate', 'cookie-uri', 'informatii-ancom']) assert.ok(existsSync(join(DIST, pg, 'index.html')), pg);
+});
+
+test('la lansare, secțiunea de recenzii fără date nu apare', () => {
+  const d = mkdtempSync(join(tmpdir(), 'netis-lansare-'));
+  execFileSync('npx', ['astro', 'build', '--outDir', d], { env: { ...process.env, PUBLIC_LANSARE: '1' }, stdio: 'ignore' });
+  assert.doesNotMatch(readFileSync(join(d, 'index.html'), 'utf8'), /h-rev/);
+  assert.match(html(join(DIST, 'index.html')), /h-rev/);
 });

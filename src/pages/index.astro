@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const lansat = import.meta.env.PUBLIC_LANSARE === '1';
 import Planuri from '../components/Planuri.astro';
 import { INTERNET, TV } from '../data/abonamente';
 import { PLATA_TEXT } from '../data/site';
@@ -155,10 +156,11 @@ import Avantaje from '../components/Avantaje.astro';
   </div>
 </div></section>
 
-<section class="sec-tight" aria-labelledby="h-rev"><div class="wrap">
+{!lansat && (<section class="sec-tight" aria-labelledby="h-rev"><div class="wrap">
   <div class="sec-head"><div><p class="eyebrow">Păreri</p><h2 id="h-rev">Ce spun clienții.</h2></div><p>Nu publicăm păreri inventate. Secțiunea rămâne ascunsă până avem recenzii reale, cu acordul clienților, sau ratingul public din Google.</p></div>
   <div class="nv-block">Loc pentru recenzii reale (Google Business Profile sau citate cu acord scris). Ascunsă la lansare dacă nu avem date.</div>
 </div></section>
+)}
 
 <section class="sec tint" aria-labelledby="h-blog"><div class="wrap">
   <div class="sec-head"><div><p class="eyebrow">Ghiduri</p><h2 id="h-blog">Sfaturi pentru o casă bine conectată.</h2></div><p>Articole practice: Wi-Fi, viteze, portare, TV.</p></div>

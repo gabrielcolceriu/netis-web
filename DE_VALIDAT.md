@@ -10,7 +10,6 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - portarea: actele necesare, eventualele costuri
 
 ## Cifre și texte
-- Santa: de care localitate ține?
 
 ## Fotografii (ședință foto proprie, cu acord scris)
 - echipa la o instalare, mașina NETIS, Lunca Cetățuii, sediul

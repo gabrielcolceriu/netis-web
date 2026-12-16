@@ -19,7 +19,7 @@ export const INTERNET: Abonament[] = [
   caracteristici: [
     `Internet: download până la ${viteza(a.down)}, upload până la ${viteza(a.up)}`,
     `<b>Televiziune inclusă: ${NR_CANALE} de canale, ${NR_HD} HD</b>`,
-    'Fibră optică (GPON)', ECHIPAMENT, 'Fără perioadă minimă de contract',
+    'Fibră optică (GPON)', 'IP public fix inclus', ECHIPAMENT, 'Fără perioadă minimă de contract',
   ],
   nota: 'Fără perioadă minimă de contract. Routerul nu e inclus.',
 }));

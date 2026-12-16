@@ -8,7 +8,6 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 ## Comercial
 - oferta de telefonie mobilă: rețeaua, minute, SMS, date, roaming UE, preț, contract
 - portarea: actele necesare, eventualele costuri
-- oferta business și SLA-ul
 
 ## Cifre și texte
 - Santa: de care localitate ține?

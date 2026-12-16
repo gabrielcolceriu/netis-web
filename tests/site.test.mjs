@@ -17,8 +17,8 @@ const pagini = [];
 })(DIST);
 const html = (p) => readFileSync(p, 'utf8');
 
-test('există toate cele 19 pagini', () => {
-  assert.equal(pagini.length, 19);
+test('există toate cele 18 pagini', () => {
+  assert.equal(pagini.length, 18);
 });
 
 test('zero linkuri interne moarte (href și src)', () => {

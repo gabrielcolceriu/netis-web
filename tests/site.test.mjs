@@ -84,3 +84,15 @@ test('la lansare, secțiunea de recenzii fără date nu apare', () => {
   assert.doesNotMatch(readFileSync(join(d, 'index.html'), 'utf8'), /h-rev/);
   assert.match(html(join(DIST, 'index.html')), /h-rev/);
 });
+
+test('mobil: abonamentul cost control de 20 lei cu TVA (16,53 + TVA) e pe pagină', () => {
+  const s = html(join(DIST, 'mobil/index.html'));
+  assert.match(s, /<h3>Mobil Cost Control<\/h3><p class="price">20 <small>lei\/lună<\/small>/);
+  assert.match(s, /16,53 lei \+ TVA/);
+  assert.match(s, /nu trece niciodată de 20 lei/);
+  assert.doesNotMatch(s, /Abonamentele mobile așteaptă oferta validată/);
+});
+
+test('pe site nu apare nicio firmă, doar brandul NETIS (Gabriel, 17.12.2026)', () => {
+  for (const p of pagini) assert.doesNotMatch(html(p), /[Dd]enumire(a)? firm|\bCUI\b|Reg(istrul)?\.? Com|MECFOOD|ENDEX|TELESPEED|NETON|KAPSHA/, p);
+});

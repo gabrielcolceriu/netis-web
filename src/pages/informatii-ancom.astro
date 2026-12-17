@@ -1,11 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import Camp from '../components/Camp.astro';
-import { FIRMA } from '../data/site';
+
 ---
 <Legal titlu="Informații ANCOM" h1="Informații ANCOM" descriere="Informații pentru utilizatori despre serviciile de comunicații electronice NETIS și drepturile lor.">
 <h2>Furnizorul</h2>
-<p><Camp v={FIRMA.nume} ce="denumirea firmei" /> furnizează rețele și servicii de comunicații electronice în baza regimului de autorizare generală ANCOM (<Camp v={FIRMA.autorizatieAncom} ce="autorizația ANCOM" />).</p>
+<p>NETIS furnizează rețele și servicii de comunicații electronice în baza regimului de autorizare generală ANCOM.</p>
 
 <h2>Documente pentru clienți</h2>
 <p>Contractul-cadru, condițiile generale, tarifele și procedura de soluționare a reclamațiilor se publică în <a href="/suport/#documente">Suport → Documente</a>. <span class="nv">Documentele se generează după stabilirea firmei</span></p>

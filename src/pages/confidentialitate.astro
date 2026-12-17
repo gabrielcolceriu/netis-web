@@ -1,11 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import Camp from '../components/Camp.astro';
-import { FIRMA, TEL, TEL_HREF } from '../data/site';
+import { ADRESA, TEL, TEL_HREF } from '../data/site';
 ---
 <Legal titlu="Confidențialitate" h1="Politica de confidențialitate" descriere="Cum folosește NETIS datele personale trimise prin site și ce drepturi ai.">
 <h2>1. Operatorul datelor</h2>
-<p><Camp v={FIRMA.nume} ce="denumirea firmei" />, CUI <Camp v={FIRMA.cui} ce="CUI" />, sediul în <Camp v={FIRMA.sediu} ce="sediul" />. Pentru orice întrebare despre datele tale: <a href={TEL_HREF}>{TEL}</a> sau <Camp v={FIRMA.email} ce="adresa de e-mail" />.</p>
+<p>Datele tale sunt prelucrate de NETIS. Pentru orice întrebare despre ele: <a href={TEL_HREF}>{TEL}</a> sau la biroul NETIS, {ADRESA}.</p>
 
 <h2>2. Ce date strângem prin site</h2>
 <ul>

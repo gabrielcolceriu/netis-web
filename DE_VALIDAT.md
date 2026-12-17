@@ -2,11 +2,11 @@
 
 Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nevalidat”. Nimic nu se inventează: până la răspuns, rămâne marcat.
 
-## Firma (o singură dată, apoi se completează peste tot din `src/data/site.ts` → `FIRMA`)
-- denumirea, CUI, nr. Registrul Comerțului, sediul, autorizația ANCOM, adresa de e-mail
+## Firma
+- pe site NU apare nicio firmă, doar brandul NETIS (Gabriel, 17.12.2026)
 
 ## Comercial
-- oferta de telefonie mobilă: rețeaua, minute, SMS, date, roaming UE, preț, contract
+- telefonie mobilă: Mobil Cost Control, 20 lei cu TVA (16,53 + TVA), factura nu trece de 20 lei (Gabriel, 17.12.2026). Lipsesc: rețeaua, minute, SMS, date, roaming UE, contract
 - portarea: actele necesare, eventualele costuri
 
 ## Formulare (Contact, Deranjament, Verifică adresa)
@@ -20,4 +20,4 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 
 ## Juridic
 - paginile Termeni, Confidențialitate, Cookie-uri, Informații ANCOM sunt ciorne: de citit de un jurist
-- documentele contractuale (contract-cadru, condiții generale, tarife, procedura de reclamații) se generează după stabilirea firmei
+- documentele contractuale (contract-cadru, condiții generale, tarife, procedura de reclamații) se generează separat; pe site doar brandul NETIS

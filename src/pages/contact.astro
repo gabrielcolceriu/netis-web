@@ -4,7 +4,7 @@ import { ADRESA, ADRESA_HARTA, PROGRAM } from '../data/site';
 ---
 <Layout titlu={'Contact · NETIS'} descriere={'Contactează NETIS: telefon, WhatsApp, formular.'} activ={''}>
 <section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
-  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Contact</li></ol></nav><p class="eyebrow">Contact</p><h1 id="h1">Vorbește <em>cu un om.</em></h1><p class="lead">Suni, scrii pe WhatsApp sau lași un mesaj. Îți răspunde cineva din echipa NETIS.</p></div>
+  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Contact</li></ol></nav><p class="eyebrow">Contact</p><h1 id="h1">Vorbește <em>cu un om.</em></h1><p class="lead">Suni, scrii pe WhatsApp sau lași un mesaj. Îți răspunde cineva din echipa NETIS, nu un robot și nu un call-center din alt oraș.</p></div>
 </div></section>
 <section class="sec-tight"><div class="wrap"><div class="contact-grid">
   <div class="box"><p class="eyebrow">Telefon</p><b><a href="tel:+40720550883" style="color:inherit;text-decoration:none">0720 550 883</a></b><p style="color:var(--muted)">Luni–Vineri, 08:00–17:00</p></div>
@@ -22,6 +22,14 @@ import { ADRESA, ADRESA_HARTA, PROGRAM } from '../data/site';
     <div class="full" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Trimite mesajul</button></div>
     <div class="full" data-out hidden style="margin-top:var(--s4)"><div class="alert" role="status" aria-live="polite"></div></div>
   </form>
-  <div class="box"><p class="eyebrow">Biroul NETIS</p><b>Unde ne găsești</b><p style="color:var(--muted)">{ADRESA}</p><p style="color:var(--muted)">{PROGRAM}</p><a class="btn btn-ghost" href={ADRESA_HARTA} rel="noopener">Deschide în hartă</a></div>
+  <div style="display:grid;gap:var(--s4)"><div class="box"><p class="eyebrow">După ce trimiți</p><b>Ce urmează</b><ol style="padding-left:1.2em;display:grid;gap:var(--s2);color:var(--muted)"><li>Mesajul ajunge la biroul NETIS.</li><li>Te sunăm înapoi în programul de lucru, la numărul lăsat de tine.</li><li>Dacă e vorba de un abonament nou, verificăm întâi dacă rețeaua ajunge la adresa ta și abia apoi stabilim instalarea.</li></ol></div>
+  <div class="box"><p class="eyebrow">Ceva nu merge?</p><b>Pentru deranjamente</b><p style="color:var(--muted)">Dacă nu merge internetul sau televiziunea, folosește <a href="/suport/#deranjament">formularul de deranjament</a> sau sună direct. Cererea ajunge la echipa tehnică. Înainte, încearcă să repornești terminalul și routerul.</p></div>
+  <div class="box"><p class="eyebrow">Biroul NETIS</p><b>Unde ne găsești</b><p style="color:var(--muted)">{ADRESA}</p><p style="color:var(--muted)">{PROGRAM}</p><p style="color:var(--muted)">La birou semnezi contractul, depui cererea de portare și primești cartela SIM. Adu actul de identitate.</p><a class="btn btn-ghost" href={ADRESA_HARTA} rel="noopener">Deschide în hartă</a></div></div>
 </div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Te ajutăm cu</p><h2>Pentru ce ne poți contacta</h2></div></div>
+<div class="feats">
+  <div><h3>Abonament nou</h3><p>Îți spunem dacă rețeaua ajunge la tine, ce abonament ți se potrivește și când putem veni la instalare. <a href="/acoperire/">Verifică acoperirea</a>.</p></div>
+  <div><h3>Telefonie mobilă și portare</h3><p>Abonamentul Mobil Cost Control, 20 lei pe lună. Ne ocupăm noi de portarea numărului tău, gratuit. <a href="/portare/">Cum funcționează</a>.</p></div>
+  <div><h3>Factură și contract</h3><p>Întrebări despre factură, schimbarea abonamentului, mutarea la altă adresă sau datele din contract. <a href="/suport/#intrebari">Întrebări frecvente</a>.</p></div>
+</div></div></section>
 </Layout>

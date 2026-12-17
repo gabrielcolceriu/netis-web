@@ -14,7 +14,8 @@ test('lista de străzi are exact cele 11 localități (Gabriel, 17.12.2026)', ()
   assert.deepEqual(Object.keys(STRAZI).sort(), [...LOCALITATI].sort());
 });
 
-test('cartierele Baba Necula, Astoria și Tineretului intră la Lunca Cetățuii', () => {
+test('cartierele Baba Necula, Astoria, Tineretului și Chihan intră la Lunca Cetățuii', () => {
+  assert.equal(verifica(STRAZI, 'Lunca Cetățuii', 'Amzei').rezultat, 'in-retea');
   assert.equal(verifica(STRAZI, 'Lunca Cetățuii', 'Strada Trifoiului').rezultat, 'in-retea');
   assert.equal(verifica(STRAZI, 'Lunca Cetățuii', 'Lalelelor').rezultat, 'in-retea');
 });

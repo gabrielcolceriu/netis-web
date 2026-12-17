@@ -8,30 +8,29 @@ const viteza = (m: number) => (m >= 1000 ? `${String(m / 1000).replace('.', ',')
 const upload = (m: number | null) => (m ? `upload până la ${viteza(m)}` : 'upload <span class="nv">Nevalidat</span>');
 
 export interface Abonament {
-  nume: string; pret: number; recomandat?: boolean; curand?: boolean; caracteristici: string[]; nota: string; subiect: string;
+  nume: string; pret: number; recomandat?: boolean; caracteristici: string[]; nota: string; subiect: string;
   download?: string; upload?: string;
 }
 
-// Abonamentele noi (Gabriel, 17.12.2026). 2,5 și 10 Gbps cer XGS-PON, în pregătire: „În curând”, fără comandă.
-const ab = (a: { nume: string; pret: number; down: number; up: number | null; recomandat?: boolean; curand?: boolean }): Abonament => ({
-  nume: a.nume, pret: a.pret, recomandat: a.recomandat, curand: a.curand, subiect: 'internet',
+// Abonamentele (Gabriel, 17.12.2026): toate de comandat. Upload-urile alese de noi la cererea lui („rezonabile”).
+const ab = (a: { nume: string; pret: number; down: number; up: number | null; recomandat?: boolean }): Abonament => ({
+  nume: a.nume, pret: a.pret, recomandat: a.recomandat, subiect: 'internet',
   download: viteza(a.down), upload: a.up ? viteza(a.up) : '<span class="nv">Nevalidat</span>',
   caracteristici: [
     `Internet: download până la ${viteza(a.down)}, ${upload(a.up)}`,
     `<b>Televiziune inclusă: ${NR_CANALE} de canale, ${NR_HD} HD</b>`,
-    ...(a.curand ? ['Fibră optică, rețea de nouă generație'] : ['Fibră optică (GPON)', ECHIPAMENT]),
+    ...(a.down > 1000 ? ['Fibră optică, rețea de nouă generație', 'Terminal de fibră potrivit vitezei, montat de noi'] : ['Fibră optică (GPON)', ECHIPAMENT]),
     'IP public fix inclus', 'Fără perioadă minimă de contract',
   ],
-  nota: a.curand ? 'Disponibil în curând: îți spunem când pornește în zona ta.' : 'Routerul nu e inclus.',
+  nota: 'Routerul nu e inclus.',
 });
 
 export const INTERNET: Abonament[] = [
   ab({ nume: 'GPON Internet 60', pret: 60, down: 600, up: 50, recomandat: true }),
-  ab({ nume: 'GPON Internet 80', pret: 80, down: 1000, up: null }),
-  ab({ nume: 'Internet 100', pret: 100, down: 2500, up: null, curand: true }),
-  ab({ nume: 'Internet 150', pret: 150, down: 10000, up: null, curand: true }),
+  ab({ nume: 'GPON Internet 80', pret: 80, down: 1000, up: 200 }),
+  ab({ nume: 'Internet 100', pret: 100, down: 2500, up: 500 }),
+  ab({ nume: 'Internet 150', pret: 150, down: 10000, up: 1000 }),
 ];
-export const INTERNET_ACUM = INTERNET.filter((a) => !a.curand);
 
 export const TV: Abonament = {
   nume: 'GPON TV 30', pret: 30, subiect: 'tv',

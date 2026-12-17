@@ -1,0 +1,10 @@
+# Fotografii înlocuite (17.12.2026)
+
+Toate CC0 (StockSnap, prin Openverse). Restul pozelor: speednet/netis-2.0/docs/IMAGE_MANIFEST.md.
+
+| Fișier | Sursa | Licență |
+|---|---|---|
+| `familie-canapea` | [Family Playing](https://stocksnap.io/photo/family-playing-CKT87YHJH0) | CC0 |
+| `familie-joaca` | [Bed Family](https://stocksnap.io/photo/bed-family-IZDU79XQIE) | CC0 |
+| `mobil-strada` | [Man Phone](https://stocksnap.io/photo/man-phone-KNSJXBFYFZ) | CC0 |
+| `tv-canapea` | [Remote Control](https://stocksnap.io/photo/remote-control-XXNJAOGTCN) | CC0 |

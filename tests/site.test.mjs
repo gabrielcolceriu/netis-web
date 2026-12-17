@@ -175,3 +175,11 @@ test('site validat (Gabriel, 17.12.2026: „validează așa”): niciun marcaj, 
   assert.match(l, /pe \d+ de străzi din Lunca Cetățuii/);
   assert.match(html(join(DIST, 'suport/index.html')), /în cel mult 30 de zile/);
 });
+
+test('„fără perioadă minimă” nu se repetă: o dată în avantaje și câte o bifă la fiecare abonament', () => {
+  for (const [pg, abonamente] of [['internet/index.html', 4], ['index.html', 5], ['pachete/index.html', 4]]) {
+    const s = html(join(DIST, pg)).replace(/<table[\s\S]*?<\/table>/g, '');
+    const n = (s.match(/[Ff]ără perioadă minimă/g) || []).length;
+    assert.equal(n, 1 + abonamente, `${pg}: ${n}`);
+  }
+});

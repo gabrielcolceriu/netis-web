@@ -1,4 +1,5 @@
 ---
+import { LOCALITATI, EXTINDERE } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout titlu={'Verifică acoperirea · NETIS'} descriere={'Verifică dacă rețeaua NETIS ajunge la adresa ta.'} activ={'Acoperire'}>
@@ -8,7 +9,7 @@ import Layout from '../layouts/Layout.astro';
 <section class="sec"><div class="wrap grid-2" style="align-items:start">
   <form class="box" data-acoperire novalidate><input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <h2 style="font-size:var(--t-xl)">Verifică adresa</h2>
-    <div class="field"><label for="a-loc">Localitate</label><select class="select" id="a-loc" name="localitate"><option>Lunca Cetățuii</option><option>Horpaz</option><option>Valea Adâncă</option><option>Ciurbești</option><option>Ciurea</option><option>Chihan</option><option>Mogoșești (inclusiv Santa)</option></select></div>
+    <div class="field"><label for="a-loc">Localitate</label><select class="select" id="a-loc" name="localitate">{LOCALITATI.map((l) => <option>{l}</option>)}</select></div>
     <div class="field"><label for="a-str">Strada</label><input class="input" id="a-str" name="strada" autocomplete="address-line1"></div>
     <div class="field"><label for="a-nr">Număr</label><input class="input" id="a-nr" name="numar" autocomplete="address-line2"></div>
     <div class="field"><label for="a-tel">Telefon (opțional)</label><input class="input" id="a-tel" name="telefon" type="tel" autocomplete="tel"><span class="hint">Doar dacă vrei să te sunăm cu răspunsul.</span></div>
@@ -25,8 +26,8 @@ import Layout from '../layouts/Layout.astro';
       <li><b>Nu știm încă</b><span>Lasă-ne datele. Îți răspundem și notăm cererea pentru extinderea rețelei.</span></li>
     </ol>
     <h3>Localități</h3>
-    <div class="places"><a href="/lunca-cetatuii/">Lunca Cetățuii</a><a href="/acoperire/">Horpaz</a><a href="/acoperire/">Valea Adâncă</a><a href="/acoperire/">Ciurbești</a><a href="/acoperire/">Ciurea</a><a href="/acoperire/">Chihan</a><a href="/acoperire/">Mogoșești</a></div>
-    <p style="font-size:var(--t-xs);color:var(--muted)">Lunca Cetățuii include cartierele Baba Necula, Dumbrava, Astoria și Tineretului; Mogoșești include zona Santa. Lista vine din adresele clienților actuali.</p>
+    <div class="places">{LOCALITATI.map((l) => <a href={l === 'Lunca Cetățuii' ? '/lunca-cetatuii/' : '/acoperire/'}>{l}</a>)}</div>
+    <p style="font-size:var(--t-xs);color:var(--muted)">{EXTINDERE} Lunca Cetățuii include cartierele Baba Necula, Astoria și Tineretului.</p>
   </div>
 </div></section>
 </Layout>

@@ -10,4 +10,3 @@ Toate CC0 (StockSnap, prin Openverse). Restul pozelor: speednet/netis-2.0/docs/I
 | `tv-canapea` | [Remote Control](https://stocksnap.io/photo/remote-control-XXNJAOGTCN) | CC0 |
 | `tehnician` | [Electrician Electricity](https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY) | CC0 |
 | `echipa` | [Business Team](https://stocksnap.io/photo/business-team-W6PNBNYHM6) | CC0 |
-| `hlincea-clopotnita` | [Turnul clopotniță, Cezar Suceveanu](https://commons.wikimedia.org/wiki/File:Turnul_clopotni%C5%A3%C4%83_al_M%C4%83n%C4%83stirii_Hlincea3.jpg) | CC BY 3.0 (autor menționat sub poză) |

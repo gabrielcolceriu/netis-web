@@ -1,7 +1,6 @@
 ---
-import { LOCALITATI, EXTINDERE } from '../data/site';
+import { LOCALITATI, EXTINDERE, PROGRAM } from '../data/site';
 import Layout from '../layouts/Layout.astro';
-const lansat = import.meta.env.PUBLIC_LANSARE === '1';
 import Planuri from '../components/Planuri.astro';
 import { INTERNET, TV } from '../data/abonamente';
 import { PLATA_TEXT } from '../data/site';
@@ -119,7 +118,7 @@ import Avantaje from '../components/Avantaje.astro';
     <img src="/assets/foto/gaming-maini-1200.webp" srcset="/assets/foto/gaming-maini-640.webp 640w, /assets/foto/gaming-maini-1200.webp 1200w, /assets/foto/gaming-maini-2400.webp 1300w" sizes="25vw" alt="Două persoane care joacă un joc video de fotbal" width="1200" height="800" loading="lazy" decoding="async" class="">
     <img src="/assets/foto/familie-joaca-1200.webp" srcset="/assets/foto/familie-joaca-640.webp 640w, /assets/foto/familie-joaca-1200.webp 1200w, /assets/foto/familie-joaca-2400.webp 1300w" sizes="25vw" alt="Părinți care se joacă cu copiii acasă" width="1200" height="800" loading="lazy" decoding="async" class="">
     <img src="/assets/foto/lucru-acasa-2-1200.webp" srcset="/assets/foto/lucru-acasa-2-640.webp 640w, /assets/foto/lucru-acasa-2-1200.webp 1200w, /assets/foto/lucru-acasa-2-2400.webp 1300w" sizes="25vw" alt="Tânăr care scrie la birou, lângă laptop" width="1200" height="800" loading="lazy" decoding="async" class="">
-    <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Tehnician NETIS la o instalare"><strong>Tehnician NETIS la o instalare</strong><span>Fotografie reală cu echipa, cu acord scris</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div>
+    <img src="/assets/foto/tehnician-1200.webp" srcset="/assets/foto/tehnician-640.webp 640w, /assets/foto/tehnician-1200.webp 1200w, /assets/foto/tehnician-2400.webp 1300w" sizes="(max-width:900px) 100vw, 33vw" alt="Tehnician care montează o priză de rețea" width="1200" height="800" loading="lazy" decoding="async">
   </div>
 </div></section>
 
@@ -129,7 +128,7 @@ import Avantaje from '../components/Avantaje.astro';
     <p class="eyebrow">Infrastructură</p>
     <h2 id="h-infra">Rețeaua noastră, nu închiriată.</h2>
     <p class="lead">Fibra optică ajunge până în casă prin echipamente GPON. Rețeaua e monitorizată permanent, iar deranjamentele intră direct la echipa tehnică.</p>
-    <p class="nv-block" style="background:rgba(255,243,220,.08);color:#FFD27A;border-color:#FFD27A">De validat: lungimea rețelei, numărul de puncte de distribuție, anul pornirii, programul echipei de intervenții.</p>
+    <ul style="margin-top:var(--s5);display:grid;gap:var(--s2);padding-left:1.2em;color:#fff"><li>Peste 1.100 de abonați activi</li><li>{LOCALITATI.length} localități conectate</li><li>Peste 15 ani în zonă</li><li>Echipă de intervenții {PROGRAM}</li></ul>
   </div>
 </div></section>
 
@@ -142,14 +141,10 @@ import Avantaje from '../components/Avantaje.astro';
       {LOCALITATI.map((l) => <a href={l === 'Lunca Cetățuii' ? '/lunca-cetatuii/' : '/acoperire/'}>{l}</a>)}
     </div>
   </div>
-  <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Imagine din Lunca Cetățuii"><strong>Imagine din Lunca Cetățuii</strong><span>Fotografie proprie: strada principală sau o imagine recognoscibilă din comună</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div>
+  <div class="ph" style="aspect-ratio:4/3"><img src="/assets/foto/sat-acoperisuri-1200.webp" srcset="/assets/foto/sat-acoperisuri-640.webp 640w, /assets/foto/sat-acoperisuri-1200.webp 1200w, /assets/foto/sat-acoperisuri-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Case cu acoperișuri roșii, văzute de sus" width="1200" height="800" loading="lazy" decoding="async"></div>
 </div></section>
 
-{!lansat && (<section class="sec-tight" aria-labelledby="h-rev"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Păreri</p><h2 id="h-rev">Ce spun clienții.</h2></div><p>Nu publicăm păreri inventate. Secțiunea rămâne ascunsă până avem recenzii reale, cu acordul clienților, sau ratingul public din Google.</p></div>
-  <div class="nv-block">Loc pentru recenzii reale (Google Business Profile sau citate cu acord scris). Ascunsă la lansare dacă nu avem date.</div>
-</div></section>
-)}
+
 
 <section class="sec tint" aria-labelledby="h-blog"><div class="wrap">
   <div class="sec-head"><div><p class="eyebrow">Ghiduri</p><h2 id="h-blog">Sfaturi pentru o casă bine conectată.</h2></div><p>Articole practice: Wi-Fi, viteze, portare, TV.</p></div>

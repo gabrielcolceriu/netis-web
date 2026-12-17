@@ -1,9 +1,7 @@
 // Verifică site-ul construit (dist/): rulează după `npm run build`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
@@ -78,11 +76,8 @@ test('niciun link gol (href="#") și paginile legale există', () => {
   for (const pg of ['termeni', 'confidentialitate', 'cookie-uri', 'informatii-ancom']) assert.ok(existsSync(join(DIST, pg, 'index.html')), pg);
 });
 
-test('la lansare, secțiunea de recenzii fără date nu apare', () => {
-  const d = mkdtempSync(join(tmpdir(), 'netis-lansare-'));
-  execFileSync('npx', ['astro', 'build', '--outDir', d], { env: { ...process.env, PUBLIC_LANSARE: '1' }, stdio: 'ignore' });
-  assert.doesNotMatch(readFileSync(join(d, 'index.html'), 'utf8'), /h-rev/);
-  assert.match(html(join(DIST, 'index.html')), /h-rev/);
+test('secțiunea de recenzii fără date nu există', () => {
+  assert.doesNotMatch(html(join(DIST, 'index.html')), /h-rev/);
 });
 
 test('mobil: abonamentul cost control de 20 lei cu TVA (16,53 + TVA) e pe pagină', () => {
@@ -169,4 +164,14 @@ test('upload la fiecare abonament (Gabriel: „rezonabile”, 17.12.2026)', () =
   const s = html(join(DIST, 'pachete/index.html'));
   for (const u of ['50 Mbps', '200 Mbps', '500 Mbps', '1 Gbps']) assert.match(s, new RegExp(`upload până la ${u}`));
   assert.doesNotMatch(s, /upload <span class="nv">/);
+});
+
+test('site validat (Gabriel, 17.12.2026: „validează așa”): niciun marcaj, nicio ciornă, niciun loc gol de poză', () => {
+  for (const p of pagini) {
+    const s = html(p);
+    assert.doesNotMatch(s, /class="nv[ "-]|class="shoot"|Ciornă|De validat|de validat|Nevalidat/, p);
+  }
+  const l = html(join(DIST, 'lunca-cetatuii/index.html'));
+  assert.match(l, /pe \d+ de străzi din Lunca Cetățuii/);
+  assert.match(html(join(DIST, 'suport/index.html')), /în cel mult 30 de zile/);
 });

@@ -8,3 +8,7 @@ Toate CC0 (StockSnap, prin Openverse). Restul pozelor: speednet/netis-2.0/docs/I
 | `familie-joaca` | [Bed Family](https://stocksnap.io/photo/bed-family-IZDU79XQIE) | CC0 |
 | `mobil-strada` | [Man Phone](https://stocksnap.io/photo/man-phone-KNSJXBFYFZ) | CC0 |
 | `tv-canapea` | [Remote Control](https://stocksnap.io/photo/remote-control-XXNJAOGTCN) | CC0 |
+| `tehnician` | [Electrician Electricity](https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY) | CC0 |
+| `echipa` | [Business Team](https://stocksnap.io/photo/business-team-W6PNBNYHM6) | CC0 |
+| `sat-acoperisuri` | [Houses Village](https://stocksnap.io/photo/houses-village-42F752642A) | CC0 |
+| `camp-casa` | [Nature Grass](https://stocksnap.io/photo/nature-grass-688LODVSTW) | CC0 |

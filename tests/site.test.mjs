@@ -193,10 +193,9 @@ test('nu promitem pagini pe care nu le avem: doar Lunca Cetățuii are pagină p
   for (const p of pagini) assert.doesNotMatch(html(p), /Fiecare localitate are pagina ei/, p);
 });
 
-test('poza de la „Acasă în Lunca Cetățuii” e din zonă (Mănăstirea Hlincea), cu sursa scrisă', () => {
+test('secțiunea „Acasă în Lunca Cetățuii” e scoasă de pe prima pagină; pe pagina Lunca, poza din zonă cu sursa', () => {
   const i = html(join(DIST, 'index.html'));
-  assert.match(i, /hlincea-poarta-1200\.webp/);
-  assert.match(i, /Mănăstirea Hlincea, lângă Lunca Cetățuii/);
+  assert.doesNotMatch(i, /h-local|Acasă în Lunca Cetățuii|hlincea-poarta/);
   const l = html(join(DIST, 'lunca-cetatuii/index.html'));
   assert.match(l, /hlincea-clopotnita-1200\.webp/);
   assert.match(l, /Cezar Suceveanu, CC BY 3\.0/);

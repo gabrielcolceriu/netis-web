@@ -8,7 +8,7 @@ const { lista, stil } = Astro.props;
     {a.recomandat && <span class="badge badge-new tag">Cel mai ales</span>}
     <h3>{a.nume}</h3><p class="price">{a.pret} <small>lei/lună</small></p>
     <ul>{a.caracteristici.map((c) => <li set:html={c} />)}</ul>
-    <a class={a.recomandat || lista.length === 1 ? 'btn btn-primary' : 'btn btn-ghost'} href={`/contact/?subiect=${a.subiect}`}>Vreau acest abonament</a>
+    <a class={a.recomandat || lista.length === 1 ? 'btn btn-primary' : 'btn btn-ghost'} href={`/contact/?subiect=${a.subiect}&abonament=${encodeURIComponent(a.nume)}`}>Vreau acest abonament</a>
     <p class="terms">{a.nota} TVA inclus.</p>
   </article>
 ))}</div>

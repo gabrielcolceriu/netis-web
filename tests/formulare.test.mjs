@@ -76,3 +76,12 @@ test('textul mailului are câmpurile completate și ora României', () => {
 test('câmpurile prea lungi se taie la 2000 de caractere', () => {
   assert.equal(valideaza({ ...BUN, mesaj: 'a'.repeat(5000) }, 10_000).date.mesaj.length, 2000);
 });
+
+test('contact: subiectul și abonamentul din adresă se completează în formular', async () => {
+  const { dinAdresa } = await import('../public/js/adresa.mjs').catch(() => ({}));
+  assert.equal(typeof dinAdresa, 'function');
+  assert.deepEqual(dinAdresa('?subiect=mobil'), { subiect: 'Telefonie mobilă', mesaj: '' });
+  assert.deepEqual(dinAdresa('?subiect=internet&abonament=GPON%20Internet%2080'), { subiect: 'Abonament nou', mesaj: 'Vreau abonamentul GPON Internet 80.' });
+  assert.deepEqual(dinAdresa('?subiect=portare'), { subiect: 'Portare', mesaj: '' });
+  assert.deepEqual(dinAdresa(''), null);
+});

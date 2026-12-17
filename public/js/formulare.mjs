@@ -1,4 +1,13 @@
 import { verifica, MESAJE } from './acoperire.mjs';
+import { dinAdresa } from './adresa.mjs';
+
+const cerut = dinAdresa(location.search);
+const fc = document.querySelector('[data-trimite="contact"]');
+if (cerut && fc) {
+  fc.querySelector('[name="subiect"]').value = cerut.subiect;
+  const m = fc.querySelector('[name="mesaj"]');
+  if (cerut.mesaj && !m.value) m.value = cerut.mesaj;
+}
 
 const pornit = Date.now();
 const ERORI = {

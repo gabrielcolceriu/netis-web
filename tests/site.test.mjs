@@ -15,8 +15,8 @@ const pagini = [];
 })(DIST);
 const html = (p) => readFileSync(p, 'utf8');
 
-test('există toate cele 18 pagini', () => {
-  assert.equal(pagini.length, 18);
+test('există toate cele 23 de pagini (17 + 6 articole)', () => {
+  assert.equal(pagini.length, 23);
 });
 
 test('zero linkuri interne moarte (href și src)', () => {
@@ -234,16 +234,30 @@ test('fără „Plata facturii” (Gabriel, 17.12.2026)', () => {
   for (const p of pagini) assert.doesNotMatch(html(p), /Plata facturii|#plata/, p);
 });
 
-test('fiecare articol are pagina lui: niciun titlu nu duce la alt articol', () => {
+test('fiecare articol are pagina lui: titlul din listă e titlul paginii la care duce', () => {
   for (const pg of ['blog/index.html', 'index.html']) {
     const s = html(join(DIST, pg));
-    for (const m of s.matchAll(/<a[^>]*href="(\/[a-z-]*\/)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h[34][^>]*>([^<]+)<\/h[34]>/g)) {
-      const tinta = html(join(DIST, m[1], 'index.html'));
-      if (m[1] === '/articol/') assert.match(tinta, new RegExp(m[2].slice(0, 20).replace(/[?.]/g, '\\$&')), `${pg}: „${m[2]}” → ${m[1]}`);
+    let n = 0;
+    for (const m of s.matchAll(/<a[^>]*href="(\/blog\/[a-z-]+\/)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h[34][^>]*>([^<]+)<\/h[34]>/g)) {
+      n++;
+      assert.match(html(join(DIST, m[1], 'index.html')), new RegExp(`<h1[^>]*>${m[2].replace(/[?.()]/g, '\\$&')}</h1>`), `${pg}: „${m[2]}” → ${m[1]}`);
     }
-    assert.doesNotMatch(s, /ciornă|Unde pui routerul|Ping, latență|becurile terminalului|Canalele locale din Iași/, pg);
+    assert.ok(n >= 4, `${pg}: ${n} articole`);
+    assert.doesNotMatch(s, /ciornă|href="\/articol\/"/, pg);
   }
   assert.doesNotMatch(html(join(DIST, 'blog/index.html')), /<div class="chips"/);
+});
+
+test('blog: 6 articole întregi, cu cuprins care duce la secțiuni reale', () => {
+  const art = pagini.filter((p) => /\/blog\/[a-z-]+\/index\.html$/.test(p));
+  assert.equal(art.length, 6);
+  for (const p of art) {
+    const s = html(p);
+    const cuvinte = s.match(/<article class="prose">([\s\S]*?)<\/article>/)[1].replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    assert.ok(cuvinte >= 250, `${p}: ${cuvinte} cuvinte`);
+    for (const [, id] of s.matchAll(/<nav class="box toc"[\s\S]*?<\/nav>/g)[Symbol.iterator]().next().value[0].matchAll(/href="#([a-z-]+)"/g)) assert.match(s, new RegExp(`id="${id}"`), `${p} #${id}`);
+  }
+  assert.match(readFileSync(join(DIST, '_redirects'), 'utf8'), /^\/articol\/ \/blog\/cat-internet-iti-trebuie\/ 301/m);
 });
 
 test('„Vreau acest abonament” trimite abonamentul la Contact', () => {

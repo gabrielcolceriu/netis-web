@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Foto from '../../components/Foto.astro';
+import { ARTICOLE } from '../../data/articole';
+---
+<Layout titlu={'Blog și ghiduri · NETIS'} descriere={'Ghiduri NETIS despre internet, Wi-Fi, jocuri, televiziune și telefonie mobilă: sfaturi practice pentru o casă bine conectată.'} activ={''}>
+<section class="phero on-dark solo" aria-labelledby="h1"><div class="wrap">
+  <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Blog</li></ol></nav><p class="eyebrow">Blog</p><h1 id="h1">Sfaturi pentru o casă <em>bine conectată.</em></h1><p class="lead">Ghiduri practice scrise de echipa NETIS: cum alegi viteza, cum ai Wi-Fi bun în toată casa, cum îți muți numărul și ce faci când ceva nu merge.</p></div>
+</div></section>
+<section class="sec-tight"><div class="wrap">
+  <div class="cards3">{ARTICOLE.map((a) => (
+    <a href={`/blog/${a.slug}/`}><div class="ph"><Foto nume={a.foto} alt={a.alt} sizes="(max-width:900px) 100vw, 33vw" /></div><p class="meta">{a.categorie} · {a.minute} min</p><h3>{a.titlu}</h3><p style="color:var(--muted)">{a.descriere}</p></a>
+  ))}</div>
+</div></section>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Foto from '../../components/Foto.astro';
+import { ARTICOLE, type Articol } from '../../data/articole';
+export function getStaticPaths() {
+  return ARTICOLE.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: Articol };
+const altele = ARTICOLE.filter((x) => x.slug !== a.slug).slice(0, 3);
+---
+<Layout titlu={`${a.titlu} · NETIS`} descriere={a.descriere} activ={''}>
+<section class="sec-tight"><div class="wrap">
+  <nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">{a.scurt}</li></ol></nav>
+  <div class="article-head"><p class="meta" style="font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;color:var(--green-700)">{a.categorie.toUpperCase()} · {a.minute} MIN</p>
+  <h1 style="font-size:var(--t-3xl)">{a.titlu}</h1>
+  <p class="lead">{a.descriere}</p>
+  <p style="font-size:var(--t-sm);color:var(--muted)">Echipa NETIS · {a.data}</p></div>
+  <div class="ph article-img"><Foto nume={a.foto} alt={a.alt} eager /></div>
+  <div class="side">
+    <article class="prose">{a.sectiuni.map((s, i) => (<><h2 id={s.id} style={i === 0 ? 'margin-top:0' : undefined}>{s.titlu}</h2><Fragment set:html={s.html} /></>))}</article>
+    <aside><nav class="box toc" aria-label="Cuprins"><h3>Cuprins</h3><ol>{a.sectiuni.map((s) => <li><a href={`#${s.id}`}>{s.titlu}</a></li>)}</ol></nav>
+    <div class="box dark"><h3>{a.apel.titlu}</h3><p>{a.apel.text}</p><a class="btn btn-primary" href={a.apel.href}>{a.apel.buton}</a></div></aside>
+  </div>
+</div></section>
+<section class="sec tint" aria-labelledby="h-alte"><div class="wrap">
+  <h2 id="h-alte">Mai citește</h2>
+  <div class="cards3">{altele.map((x) => (
+    <a href={`/blog/${x.slug}/`}><div class="ph"><Foto nume={x.foto} alt={x.alt} sizes="(max-width:900px) 100vw, 33vw" /></div><p class="meta">{x.categorie} · {x.minute} min</p><h3>{x.titlu}</h3></a>
+  ))}</div>
+</div></section>
+</Layout>

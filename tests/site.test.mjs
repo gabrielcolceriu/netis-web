@@ -222,3 +222,10 @@ test('cookie-uri: fără cookie-uri care cer acord; spunem ce ținem minte în b
   assert.doesNotMatch(s, /verifică dacă ești om/);
   assert.match(s, /memoria browserului/);
 });
+
+test('anunțul scoate în evidență nelimitatul și prețul', () => {
+  const s = html(join(DIST, 'index.html'));
+  const a = s.slice(s.indexOf('id="anunt"'), s.indexOf('Vezi oferta'));
+  for (const t of ['Minute <b>nelimitate</b>', 'SMS-uri <b>nelimitate</b>', 'Internet mobil <b>nelimitat</b>']) assert.ok(a.includes(t), t);
+  assert.match(a, /<div class="anunt-pret"><span class="suma">20<\/span>/);
+});

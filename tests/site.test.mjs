@@ -119,3 +119,13 @@ test('mobil: minute, SMS și date naționale nelimitate (Gabriel, 17.12.2026)', 
   assert.doesNotMatch(s, /Minute, SMS și internet mobil <span class="nv">/);
   assert.doesNotMatch(html(join(DIST, 'index.html')), /Minute, SMS și date mobile <span class="nv">/);
 });
+
+test('portare: cartela se activează automat, 3 zile lucrătoare, nimic nevalidat în pași și în prima pagină', () => {
+  const m = html(join(DIST, 'mobil/index.html'));
+  assert.match(m, /Cu număr nou, cartela se activează după semnarea contractului\. Dacă îți păstrezi numărul, se activează automat la data stabilită pentru portare\./);
+  assert.doesNotMatch(m, /abonamentul potrivit|data stabilită pentru portare <span/);
+  const i = html(join(DIST, 'index.html'));
+  assert.doesNotMatch(i, /localitățile din jur <span class="nv">/);
+  assert.match(i, /3 zile lucrătoare/);
+  assert.match(html(join(DIST, 'portare/index.html')), /3 zile lucrătoare/);
+});

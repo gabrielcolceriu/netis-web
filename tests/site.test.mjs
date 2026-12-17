@@ -309,3 +309,14 @@ test('adresele care nu există primesc o pagină 404 cu drum înapoi', () => {
   assert.match(s, /href="\/"/);
   assert.match(s, /href="\/contact\/"/);
 });
+
+test('pagina Internet (Gabriel, 17.12.2026): întâi abonamentele, toate 4 pe un rând, apoi avantajele și „Fibră, nu cupru”', () => {
+  const s = html(join(DIST, 'internet/index.html'));
+  const ab = s.indexOf('id="abonamente"');
+  assert.ok(ab > 0);
+  assert.ok(ab < s.indexOf('class="avantaje"'), 'abonamentele înaintea avantajelor');
+  assert.ok(ab < s.indexOf('Fibră, nu cupru'), 'abonamentele înaintea „Fibră, nu cupru”');
+  assert.match(s, /class="plans plans-4"/);
+  const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('');
+  assert.match(css, /\.plans-4\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+});

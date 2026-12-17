@@ -328,3 +328,11 @@ test('pagina Televiziune (Gabriel, 17.12.2026): întâi abonamentele, apoi avant
   assert.ok(ab < s.indexOf('class="avantaje"'));
   assert.ok(ab < s.indexOf('<h3>174 de canale</h3>'));
 });
+
+test('iconița NETIS (17.12.2026): favicon.ico și apple-touch-icon pe lângă SVG', () => {
+  const s = html(join(DIST, 'index.html'));
+  assert.match(s, /<link rel="icon" href="\/favicon\.ico" sizes="any">/);
+  assert.match(s, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/);
+  assert.ok(existsSync(join(DIST, 'favicon.ico')));
+  assert.ok(existsSync(join(DIST, 'apple-touch-icon.png')));
+});

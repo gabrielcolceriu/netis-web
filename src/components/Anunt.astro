@@ -7,8 +7,14 @@ import { MOBIL } from '../data/abonamente';
     <button class="anunt-x" type="button" data-anunt-inchide aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <span class="badge badge-new">Nou</span>
     <h2 id="anunt-titlu">Telefonie mobilă de la NETIS</h2>
-    <p class="anunt-pret"><b>{MOBIL.pret} lei</b> pe lună, TVA inclus</p>
-    <ul><li>Minute și SMS naționale nelimitate</li><li>Internet mobil nelimitat</li><li>5 GB în roaming în UE</li><li>Îți păstrezi numărul, portarea e gratuită</li></ul>
+    <ul class="anunt-lista">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Minute <b>nelimitate</b></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>SMS-uri <b>nelimitate</b></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Internet mobil <b>nelimitat</b></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>5 GB</b> în roaming în UE</span></li>
+    </ul>
+    <div class="anunt-pret"><span class="suma">{MOBIL.pret}</span><span class="unit"><b>lei</b>/lună</span><span class="tva">TVA inclus · factura nu trece de {MOBIL.pret} lei</span></div>
+    <p class="anunt-port">Îți păstrezi numărul. Portarea e gratuită.</p>
     <a class="btn btn-primary" href="/mobil/" data-anunt-inchide>Vezi oferta</a>
   </div>
 </div>

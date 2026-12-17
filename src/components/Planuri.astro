@@ -1,9 +1,9 @@
 ---
 import type { Abonament } from '../data/abonamente';
-interface Props { lista: Abonament[]; stil?: string }
-const { lista, stil } = Astro.props;
+interface Props { lista: Abonament[]; stil?: string; clasa?: string }
+const { lista, stil, clasa } = Astro.props;
 ---
-<div class="plans" style={stil}>{lista.map((a) => (
+<div class={clasa ? `plans ${clasa}` : 'plans'} style={stil}>{lista.map((a) => (
   <article class={a.recomandat ? 'plan featured' : 'plan'}>
     {a.recomandat && <span class="badge badge-new tag">Cel mai ales</span>}
     <h3>{a.nume}</h3><p class="price">{a.pret} <small>lei/lună</small></p>

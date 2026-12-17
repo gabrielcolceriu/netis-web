@@ -127,6 +127,11 @@ p{margin:0 0 var(--s4)}
 
 /* carduri de abonament (comune; fiecare concept le nuanțează) */
 .plans{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:stretch}
+.plans-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plans-4 .plan{padding:var(--s5)}
+.plans-4 .btn{padding-inline:var(--s3);justify-content:center}
+@media (max-width:1080px){.plans-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.plans-4{grid-template-columns:1fr}}
 .plan{position:relative;display:flex;flex-direction:column;gap:var(--s4);padding:var(--s6);border:1.5px solid var(--line);border-radius:var(--r-lg);background:#fff}
 .plan.featured{border-color:var(--navy);box-shadow:var(--shadow)}
 .plan .tag{position:absolute;top:-13px;left:var(--s6)}

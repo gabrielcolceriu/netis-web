@@ -5,7 +5,7 @@ LOCALITATI = ['Lunca Cetățuii', 'Ciurea', 'Dumbrava', 'Picioru Lupului', 'Hlin
 LOC = {
  'lunca cetatuii':'Lunca Cetățuii','lunca cetatui':'Lunca Cetățuii','lunca cet??uii':'Lunca Cetățuii','lunca let??uii':'Lunca Cetățuii',
  'lunca cetatutii':'Lunca Cetățuii','lunca cetatuii compl':'Lunca Cetățuii','lunca cetatuii (dj':'Lunca Cetățuii','lunca ceatuii':'Lunca Cetățuii',
- 'baba necula':'Lunca Cetățuii','astoria':'Lunca Cetățuii','tineretului':'Lunca Cetățuii',
+ 'baba necula':'Lunca Cetățuii','chihan':'Lunca Cetățuii','astoria':'Lunca Cetățuii','tineretului':'Lunca Cetățuii',
  'horpaz':'Horpaz','hopaz':'Horpaz','valea adanca':'Valea Adâncă','valea adanc':'Valea Adâncă','ciurbesti':'Ciurbești',
  'ciurea':'Ciurea','dumbrava':'Dumbrava','picioru lupului':'Picioru Lupului','hlincea':'Hlincea','miroslava':'Miroslava',
  'mogosesti':'Mogoșești','santa':'Șanta','sanța':'Șanta'}

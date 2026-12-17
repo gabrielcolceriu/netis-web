@@ -15,7 +15,7 @@ import Avantaje from '../components/Avantaje.astro';
 </div></section>
 <section class="sec"><div class="wrap">
   <h2>Compară pachetele</h2>
-  <div class="table-scroll"><table class="cmp"><thead><tr><th></th>{INTERNET.map((a) => <th scope="col">{a.nume}{a.curand && <> <span class="badge">În curând</span></>}</th>)}</tr></thead><tbody>
+  <div class="table-scroll"><table class="cmp"><thead><tr><th></th>{INTERNET.map((a) => <th scope="col">{a.nume}</th>)}</tr></thead><tbody>
     <tr><th scope="row">Download</th>{INTERNET.map((a) => <td>{a.download}</td>)}</tr>
     <tr><th scope="row">Upload</th>{INTERNET.map((a) => <td set:html={a.upload} />)}</tr>
     <tr><th scope="row">Canale TV</th>{INTERNET.map(() => <td>{NR_CANALE} ({NR_HD} HD)</td>)}</tr>

@@ -102,14 +102,14 @@ test('acoperirea din Lunca Cetățuii și împrejurimi nu mai e marcată „de v
   assert.doesNotMatch(html(join(DIST, 'mobil/index.html')), /aceeași echipă <span class="nv">/);
 });
 
-test('localitățile: aceleași 11 în selectoare și în listă, fără Chihan', () => {
+test('localitățile: aceleași 11 în selectoare și în listă; Chihan e cartier al Lunca Cetățuii', () => {
   const L = ['Lunca Cetățuii', 'Ciurea', 'Dumbrava', 'Picioru Lupului', 'Hlincea', 'Valea Adâncă', 'Horpaz', 'Ciurbești', 'Miroslava', 'Șanta', 'Mogoșești'];
   for (const pg of ['index.html', 'acoperire/index.html']) {
     const s = html(join(DIST, pg));
     const opt = [...s.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]).filter((o) => L.includes(o) || /Chihan|Santa/.test(o));
     assert.deepEqual(opt, L, pg);
     assert.match(s, /adăugăm localități noi/, pg);
-    assert.doesNotMatch(s, /Chihan/, pg);
+    assert.doesNotMatch(s, /<option>Chihan/, pg);
   }
 });
 
@@ -130,7 +130,7 @@ test('portare: cartela se activează automat, 3 zile lucrătoare, nimic nevalida
   assert.match(html(join(DIST, 'portare/index.html')), /3 zile lucrătoare/);
 });
 
-test('abonamente internet (Gabriel, 17.12.2026): 60/600 și 80/1000 de comandat; 100/2,5 Gbps și 150/10 Gbps „În curând”, fără buton', () => {
+test('abonamente internet (Gabriel, 17.12.2026): 60/600 și 80/1000 de comandat; 100/2,5 Gbps și 150/10 Gbps, toate de comandat, fără „În curând”', () => {
   const s = html(join(DIST, 'internet/index.html'));
   const planuri = [...s.matchAll(/<article class="plan[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   const internet = planuri.filter((p) => /Internet \d+/.test(p));
@@ -140,8 +140,9 @@ test('abonamente internet (Gabriel, 17.12.2026): 60/600 și 80/1000 de comandat;
   assert.match(internet[1], /download până la 1 Gbps/);
   assert.match(internet[2], /download până la 2,5 Gbps/);
   assert.match(internet[3], /download până la 10 Gbps/);
-  for (const p of internet.slice(0, 2)) assert.match(p, /Vreau acest abonament/);
-  for (const p of internet.slice(2)) { assert.match(p, /În curând/); assert.doesNotMatch(p, /href="\/contact/); }
+  for (const p of internet) assert.match(p, /Vreau acest abonament/);
+  for (const pg of pagini) assert.doesNotMatch(html(pg), /În curând/, pg);
+  for (const p of internet.slice(2)) assert.doesNotMatch(p, /GPON\)/);
   for (const pg of pagini) assert.doesNotMatch(html(pg), /Internet 70|70 lei/, pg);
 });
 
@@ -153,4 +154,19 @@ test('„Fără perioadă minimă de contract” apare o singură dată pe fieca
     }
   }
   assert.match(html(join(DIST, 'pachete/index.html')), /<td>2,5 Gbps<\/td>/);
+});
+
+test('portare (Gabriel, 17.12.2026): gratuită, doar act de identitate și ultima factură; nimic nevalidat', () => {
+  const s = html(join(DIST, 'portare/index.html'));
+  assert.match(s, /Portarea nu costă nimic/);
+  assert.match(s, /actul de identitate și ultima factură de la furnizorul actual de telefonie mobilă/);
+  assert.doesNotMatch(s, /class="nv"/);
+  const i = html(join(DIST, 'index.html'));
+  assert.doesNotMatch(i, /gratuit <span class="nv">|Costul <span class="nv">/);
+});
+
+test('upload la fiecare abonament (Gabriel: „rezonabile”, 17.12.2026)', () => {
+  const s = html(join(DIST, 'pachete/index.html'));
+  for (const u of ['50 Mbps', '200 Mbps', '500 Mbps', '1 Gbps']) assert.match(s, new RegExp(`upload până la ${u}`));
+  assert.doesNotMatch(s, /upload <span class="nv">/);
 });

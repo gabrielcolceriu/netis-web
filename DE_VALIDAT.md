@@ -7,11 +7,11 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 
 ## Comercial
 - telefonie mobilă: Mobil Cost Control, 20 lei cu TVA (16,53 + TVA), factura nu trece de 20 lei (Gabriel, 17.12.2026). Rețeaua NU se menționează pe site. Minute, SMS, date naționale nelimitate, roaming UE 5 GB. Lipsește: contractul (perioadă, ieșire)
-- portarea: actele necesare, eventualele costuri
+- portarea: gratuită; act de identitate + ultima factură (Gabriel, 17.12.2026) — FĂCUT
 
 ## Formulare (Contact, Deranjament, Verifică adresa)
-- adresa de mail unde vin cererile și o căsuță @netis.ro (utilizator + parolă) din care trimite site-ul; se pun în Cloudflare Pages ca SMTP_GAZDA=mail.netis.ro, SMTP_UTILIZATOR, SMTP_PAROLA (secret), MAIL_CATRE
-- cartierele din fișe care nu sunt în lista de localități: Baba Necula, Astoria, Tineretului, Dumbrava, Editurii, Liniștii (de unde țin?)
+- cererile vin la office@netis.ro și pleacă tot de acolo (Gabriel, 17.12.2026); lipsește doar parola căsuței; se pun în Cloudflare Pages ca SMTP_GAZDA=mail.netis.ro, SMTP_UTILIZATOR, SMTP_PAROLA (secret), MAIL_CATRE
+- Chihan trecut la Lunca Cetățuii (aceeași zonă de rețea, Bila, în SpeedNet); Gabriel credea Mogoșești — de confirmat
 
 ## Cifre și texte
 

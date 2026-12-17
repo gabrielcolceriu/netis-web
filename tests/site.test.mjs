@@ -229,3 +229,24 @@ test('anunțul scoate în evidență nelimitatul și prețul', () => {
   for (const t of ['Minute <b>nelimitate</b>', 'SMS-uri <b>nelimitate</b>', 'Internet mobil <b>nelimitat</b>']) assert.ok(a.includes(t), t);
   assert.match(a, /<div class="anunt-pret"><span class="suma">20<\/span>/);
 });
+
+test('fără „Plata facturii” (Gabriel, 17.12.2026)', () => {
+  for (const p of pagini) assert.doesNotMatch(html(p), /Plata facturii|#plata/, p);
+});
+
+test('fiecare articol are pagina lui: niciun titlu nu duce la alt articol', () => {
+  for (const pg of ['blog/index.html', 'index.html']) {
+    const s = html(join(DIST, pg));
+    for (const m of s.matchAll(/<a[^>]*href="(\/[a-z-]*\/)"[^>]*>(?:(?!<\/a>)[\s\S])*?<h[34][^>]*>([^<]+)<\/h[34]>/g)) {
+      const tinta = html(join(DIST, m[1], 'index.html'));
+      if (m[1] === '/articol/') assert.match(tinta, new RegExp(m[2].slice(0, 20).replace(/[?.]/g, '\\$&')), `${pg}: „${m[2]}” → ${m[1]}`);
+    }
+    assert.doesNotMatch(s, /ciornă|Unde pui routerul|Ping, latență|becurile terminalului|Canalele locale din Iași/, pg);
+  }
+  assert.doesNotMatch(html(join(DIST, 'blog/index.html')), /<div class="chips"/);
+});
+
+test('„Vreau acest abonament” trimite abonamentul la Contact', () => {
+  const s = html(join(DIST, 'internet/index.html'));
+  assert.match(s, /href="\/contact\/\?subiect=internet&amp;abonament=GPON%20Internet%2080"/);
+});

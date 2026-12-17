@@ -1,0 +1,14 @@
+---
+import { MOBIL } from '../data/abonamente';
+---
+<div class="anunt" id="anunt" role="dialog" aria-modal="true" aria-labelledby="anunt-titlu" hidden>
+  <div class="anunt-fundal" data-anunt-inchide></div>
+  <div class="anunt-cutie">
+    <button class="anunt-x" type="button" data-anunt-inchide aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="badge badge-new">Nou</span>
+    <h2 id="anunt-titlu">Telefonie mobilă de la NETIS</h2>
+    <p class="anunt-pret"><b>{MOBIL.pret} lei</b> pe lună, TVA inclus</p>
+    <ul><li>Minute și SMS naționale nelimitate</li><li>Internet mobil nelimitat</li><li>5 GB în roaming în UE</li><li>Îți păstrezi numărul, portarea e gratuită</li></ul>
+    <a class="btn btn-primary" href="/mobil/" data-anunt-inchide>Vezi oferta</a>
+  </div>
+</div>

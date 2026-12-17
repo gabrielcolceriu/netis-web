@@ -3,6 +3,7 @@ import '../styles/base.css';
 import '../styles/a.css';
 import Header from '../components/Header.astro';
 import Drawer from '../components/Drawer.astro';
+import Anunt from '../components/Anunt.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props { titlu: string; descriere: string; activ?: string }
@@ -28,8 +29,10 @@ const fonturi = ['manrope-latin', 'manrope-latin-ext', 'inter-latin', 'inter-lat
 <Header activ={activ} />
 <main id="continut"><slot /></main>
 <Drawer />
+<Anunt />
 <Footer />
 <script src="../scripts/site.js"></script>
 <script type="module" src="/js/formulare.mjs" is:inline></script>
+<script type="module" src="/js/anunt.mjs" is:inline></script>
 </body>
 </html>

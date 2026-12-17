@@ -75,13 +75,13 @@ import Avantaje from '../components/Avantaje.astro';
         <li><i style="background:#AEB7CC"></i>Nu știm încă: lasă-ne datele și revenim</li>
       </ul>
     </div>
-    <form data-demo-check novalidate>
-      <div class="field"><label for="loc">Localitate</label><select class="select" id="loc"><option>Lunca Cetățuii</option><option>Horpaz</option><option>Valea Adâncă</option><option>Ciurbești</option><option>Ciurea</option><option>Chihan</option><option>Mogoșești (inclusiv Santa)</option></select></div>
-      <div class="field"><label for="str">Strada</label><input class="input" id="str" placeholder="ex.: Strada Principală" autocomplete="address-line1"></div>
-      <div class="field"><label for="nr">Număr</label><input class="input" id="nr" inputmode="numeric" autocomplete="address-line2"></div>
-      <div class="field"><label for="tel">Telefon (opțional)</label><input class="input" id="tel" type="tel" autocomplete="tel"><span class="hint">Doar ca să te sunăm cu răspunsul.</span></div>
+    <form data-acoperire novalidate><input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <div class="field"><label for="loc">Localitate</label><select class="select" id="loc" name="localitate"><option>Lunca Cetățuii</option><option>Horpaz</option><option>Valea Adâncă</option><option>Ciurbești</option><option>Ciurea</option><option>Chihan</option><option>Mogoșești (inclusiv Santa)</option></select></div>
+      <div class="field"><label for="str">Strada</label><input class="input" id="str" name="strada" placeholder="ex.: Strada Principală" autocomplete="address-line1"></div>
+      <div class="field"><label for="nr">Număr</label><input class="input" id="nr" name="numar" inputmode="numeric" autocomplete="address-line2"></div>
+      <div class="field"><label for="tel">Telefon (opțional)</label><input class="input" id="tel" name="telefon" type="tel" autocomplete="tel"><span class="hint">Doar ca să te sunăm cu răspunsul.</span></div>
       <div class="full"><button class="btn btn-primary" type="submit" style="width:100%">Verifică adresa</button></div>
-      <div class="full" data-out hidden style="margin-top:var(--s4)"><div class="alert alert-info" role="status">Exemplu de răspuns pentru nivelul 2: strada e în rețeaua NETIS. Te sunăm ca să confirmăm adresa exactă.</div></div>
+      <div class="full" data-out hidden style="margin-top:var(--s4)"><div class="alert" role="status" aria-live="polite"></div></div>
       <p class="full hint" style="color:var(--muted-dark);font-size:var(--t-xs);margin-top:var(--s3)">Lista localităților e luată din adresele clienților actuali. Acoperirea publică <span class="nv">de validat</span></p>
     </form>
   </div>

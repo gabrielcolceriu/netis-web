@@ -12,15 +12,15 @@ import { ADRESA, ADRESA_HARTA, PROGRAM } from '../data/site';
   <div class="box"><p class="eyebrow">Sediu</p><b>Lunca Cetățuii</b><p style="color:var(--muted)">{ADRESA}</p></div>
 </div></div></section>
 <section class="sec tint"><div class="wrap grid-2" style="align-items:start">
-  <form class="box form2" novalidate>
+  <form class="box form2" data-trimite="contact" novalidate><input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <h2 class="full" style="font-size:var(--t-xl)">Trimite-ne un mesaj</h2>
-    <div class="field"><label for="c-nume">Nume</label><input class="input" id="c-nume" autocomplete="name"></div>
-    <div class="field"><label for="c-tel">Telefon</label><input class="input" id="c-tel" type="tel" autocomplete="tel"></div>
-    <div class="field full"><label for="c-sub">Despre ce e vorba</label><select class="select" id="c-sub"><option>Abonament nou</option><option>Telefonie mobilă</option><option>Portare</option><option>Firmă / business</option><option>Altceva</option></select></div>
-    <div class="field full"><label for="c-msg">Mesaj</label><textarea class="input" id="c-msg" rows="4" style="padding:12px;min-height:120px"></textarea></div>
-    <label class="check full"><input type="checkbox"> Sunt de acord să fiu contactat în legătură cu această cerere. <a href="/confidentialitate/">Informare date personale</a></label>
-    <div class="full" style="margin-top:var(--s4)"><button class="btn btn-primary" type="button">Trimite mesajul</button></div>
-    <div class="full alert alert-success" style="margin-top:var(--s4)">Exemplu de confirmare: „Am înregistrat cererea nr. W-2026-0001. Te sunăm în cel mai scurt timp.” Apare doar după ce SpeedNet confirmă salvarea.</div>
+    <div class="field"><label for="c-nume">Nume</label><input class="input" id="c-nume" name="nume" required autocomplete="name"></div>
+    <div class="field"><label for="c-tel">Telefon</label><input class="input" id="c-tel" name="telefon" type="tel" required autocomplete="tel"></div>
+    <div class="field full"><label for="c-sub">Despre ce e vorba</label><select class="select" id="c-sub" name="subiect"><option>Abonament nou</option><option>Telefonie mobilă</option><option>Portare</option><option>Altceva</option></select></div>
+    <div class="field full"><label for="c-msg">Mesaj</label><textarea class="input" id="c-msg" name="mesaj" required rows="4" style="padding:12px;min-height:120px"></textarea></div>
+    <label class="check full"><input type="checkbox" name="acord" value="da" required> Sunt de acord să fiu contactat în legătură cu această cerere. <a href="/confidentialitate/">Informare date personale</a></label>
+    <div class="full" style="margin-top:var(--s4)"><button class="btn btn-primary" type="submit">Trimite mesajul</button></div>
+    <div class="full" data-out hidden style="margin-top:var(--s4)"><div class="alert" role="status" aria-live="polite"></div></div>
   </form>
   <div class="box"><p class="eyebrow">Biroul NETIS</p><b>Unde ne găsești</b><p style="color:var(--muted)">{ADRESA}</p><p style="color:var(--muted)">{PROGRAM}</p><a class="btn btn-ghost" href={ADRESA_HARTA} rel="noopener">Deschide în hartă</a></div>
 </div></section>

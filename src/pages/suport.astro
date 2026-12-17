@@ -13,15 +13,16 @@ import { PLATA_TEXT } from '../data/site';
 </div></div></section>
 <section class="sec tint" id="deranjament"><div class="wrap grid-2" style="align-items:start">
   <div class="prose"><h2 style="margin-top:0">Înainte să anunți</h2><ol><li>Repornește terminalul de fibră (ONT) și routerul: le scoți din priză 30 de secunde.</li><li>Verifică dacă becul PON/LOS de pe terminal e roșu. Dacă e roșu, spune-ne la telefon.</li><li>Încearcă alt dispozitiv, ca să vezi dacă problema e la telefon sau la internet.</li></ol></div>
-  <form class="box form2" novalidate>
+  <form class="box form2" data-trimite="deranjament" novalidate><input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <h3 class="full">Anunță un deranjament</h3>
-    <div class="field"><label for="d-nume">Nume</label><input class="input" id="d-nume" autocomplete="name"></div>
-    <div class="field"><label for="d-tel">Telefon</label><input class="input" id="d-tel" type="tel" autocomplete="tel"></div>
-    <div class="field full"><label for="d-adr">Adresa instalării</label><input class="input" id="d-adr" autocomplete="street-address"></div>
-    <div class="field full"><label for="d-tip">Ce nu merge</label><select class="select" id="d-tip"><option>Internet</option><option>Televiziune</option><option>Internet și televiziune</option><option>Mobil</option></select></div>
-    <div class="field full"><label for="d-desc">Descriere (opțional)</label><textarea class="input" id="d-desc" rows="3" style="padding:12px;min-height:96px"></textarea></div>
-    <div class="full"><button class="btn btn-primary" type="button">Trimite</button></div>
-    <p class="full" style="font-size:var(--t-xs);color:var(--muted)">Cererea se salvează în SpeedNet și primești un număr de înregistrare.</p>
+    <div class="field"><label for="d-nume">Nume</label><input class="input" id="d-nume" name="nume" required autocomplete="name"></div>
+    <div class="field"><label for="d-tel">Telefon</label><input class="input" id="d-tel" name="telefon" type="tel" required autocomplete="tel"></div>
+    <div class="field full"><label for="d-adr">Adresa instalării</label><input class="input" id="d-adr" name="adresa" required autocomplete="street-address"></div>
+    <div class="field full"><label for="d-tip">Ce nu merge</label><select class="select" id="d-tip" name="ce"><option>Internet</option><option>Televiziune</option><option>Internet și televiziune</option><option>Mobil</option></select></div>
+    <div class="field full"><label for="d-desc">Descriere (opțional)</label><textarea class="input" id="d-desc" name="descriere" rows="3" style="padding:12px;min-height:96px"></textarea></div>
+    <div class="full"><button class="btn btn-primary" type="submit">Trimite</button></div>
+    <div class="full" data-out hidden><div class="alert" role="status" aria-live="polite"></div></div>
+    <p class="full" style="font-size:var(--t-xs);color:var(--muted)">Cererea ajunge la echipa NETIS. Te sunăm în programul de lucru.</p>
   </form>
 </div></section>
 <section class="sec" id="intrebari"><div class="wrap faq-wrap"><div><p class="eyebrow">Întrebări frecvente</p><h2>Răspunsuri rapide</h2></div>

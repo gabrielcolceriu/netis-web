@@ -40,6 +40,9 @@ jobs:
     env:
       ARE_CHEIE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
+      # Funcțiile din functions/ (formularele) se urcă odată cu dist/.
+      - uses: actions/checkout@v5
+        if: env.ARE_CHEIE == 'true'
       - uses: actions/download-artifact@v4
         if: env.ARE_CHEIE == 'true'
         with:

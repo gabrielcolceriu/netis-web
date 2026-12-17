@@ -320,3 +320,11 @@ test('pagina Internet (Gabriel, 17.12.2026): întâi abonamentele, toate 4 pe un
   const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('');
   assert.match(css, /\.plans-4\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
+
+test('pagina Televiziune (Gabriel, 17.12.2026): întâi abonamentele, apoi avantajele și „174 de canale”', () => {
+  const s = html(join(DIST, 'televiziune/index.html'));
+  const ab = s.indexOf('aria-labelledby="h-tvab"');
+  assert.ok(ab > 0);
+  assert.ok(ab < s.indexOf('class="avantaje"'));
+  assert.ok(ab < s.indexOf('<h3>174 de canale</h3>'));
+});

@@ -129,3 +129,28 @@ test('portare: cartela se activează automat, 3 zile lucrătoare, nimic nevalida
   assert.match(i, /3 zile lucrătoare/);
   assert.match(html(join(DIST, 'portare/index.html')), /3 zile lucrătoare/);
 });
+
+test('abonamente internet (Gabriel, 17.12.2026): 60/600 și 80/1000 de comandat; 100/2,5 Gbps și 150/10 Gbps „În curând”, fără buton', () => {
+  const s = html(join(DIST, 'internet/index.html'));
+  const planuri = [...s.matchAll(/<article class="plan[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  const internet = planuri.filter((p) => /Internet \d+/.test(p));
+  assert.deepEqual(internet.map((p) => p.match(/<h3>([^<]+)<\/h3>/)[1]), ['GPON Internet 60', 'GPON Internet 80', 'Internet 100', 'Internet 150']);
+  assert.deepEqual(internet.map((p) => Number(p.match(/class="price">(\d+)/)[1])), [60, 80, 100, 150]);
+  assert.match(internet[0], /download până la 600 Mbps/);
+  assert.match(internet[1], /download până la 1 Gbps/);
+  assert.match(internet[2], /download până la 2,5 Gbps/);
+  assert.match(internet[3], /download până la 10 Gbps/);
+  for (const p of internet.slice(0, 2)) assert.match(p, /Vreau acest abonament/);
+  for (const p of internet.slice(2)) { assert.match(p, /În curând/); assert.doesNotMatch(p, /href="\/contact/); }
+  for (const pg of pagini) assert.doesNotMatch(html(pg), /Internet 70|70 lei/, pg);
+});
+
+test('„Fără perioadă minimă de contract” apare o singură dată pe fiecare abonament, cu bifă', () => {
+  for (const pg of ['internet/index.html', 'pachete/index.html', 'televiziune/index.html']) {
+    for (const [, p] of html(join(DIST, pg)).matchAll(/<article class="plan[^"]*">([\s\S]*?)<\/article>/g)) {
+      assert.equal((p.match(/Fără perioadă minimă/g) || []).length, 1, pg);
+      assert.match(p, /<li>Fără perioadă minimă de contract<\/li>/, pg);
+    }
+  }
+  assert.match(html(join(DIST, 'pachete/index.html')), /<td>2,5 Gbps<\/td>/);
+});

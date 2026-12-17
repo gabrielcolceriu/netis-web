@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Planuri from '../components/Planuri.astro';
-import { INTERNET, TV } from '../data/abonamente';
+import { INTERNET, TV, NR_CANALE } from '../data/abonamente';
+import { NR_HD } from '../data/canale';
 import Avantaje from '../components/Avantaje.astro';
 ---
 <Layout titlu={'Pachete internet și televiziune · NETIS'} descriere={'Pachete NETIS: internet prin fibră și televiziune, la un singur furnizor.'} activ={'Pachete'}>
@@ -14,13 +15,12 @@ import Avantaje from '../components/Avantaje.astro';
 </div></section>
 <section class="sec"><div class="wrap">
   <h2>Compară pachetele</h2>
-  <div class="table-scroll"><table class="cmp"><thead><tr><th></th><th scope="col">GPON Internet 60</th><th scope="col">GPON Internet 70</th><th scope="col">GPON Internet 100</th></tr></thead><tbody>
-    <tr><th scope="row">Download</th><td>600 Mbps</td><td>1 Gbps</td><td>1 Gbps</td></tr>
-    <tr><th scope="row">Upload</th><td>50 Mbps</td><td>100 Mbps</td><td>500 Mbps</td></tr>
-    <tr><th scope="row">Canale TV</th><td>174 (118 HD)</td><td>174 (118 HD)</td><td>174 (118 HD)</td></tr>
-    <tr><th scope="row">Echipament</th><td colspan="3">ONT GPON sau Ethernet, după locație. Router neinclus.</td></tr>
-    <tr><th scope="row">Perioadă minimă</th><td colspan="3">Fără</td></tr>
-    <tr><th scope="row">Preț pe lună</th><td><b>60 lei</b></td><td><b>70 lei</b></td><td><b>100 lei</b></td></tr>
+  <div class="table-scroll"><table class="cmp"><thead><tr><th></th>{INTERNET.map((a) => <th scope="col">{a.nume}{a.curand && <> <span class="badge">În curând</span></>}</th>)}</tr></thead><tbody>
+    <tr><th scope="row">Download</th>{INTERNET.map((a) => <td>{a.download}</td>)}</tr>
+    <tr><th scope="row">Upload</th>{INTERNET.map((a) => <td set:html={a.upload} />)}</tr>
+    <tr><th scope="row">Canale TV</th>{INTERNET.map(() => <td>{NR_CANALE} ({NR_HD} HD)</td>)}</tr>
+    <tr><th scope="row">Perioadă minimă</th><td colspan={INTERNET.length}>Fără</td></tr>
+    <tr><th scope="row">Preț pe lună</th>{INTERNET.map((a) => <td><b>{a.pret} lei</b></td>)}</tr>
   </tbody></table></div>
   <p style="font-size:var(--t-xs);color:var(--muted);margin-top:var(--s4)">Televiziunea e inclusă în preț. Doar TV: 30 lei pe lună. TVA inclus.</p>
 </div></section>

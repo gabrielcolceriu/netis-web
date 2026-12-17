@@ -9,6 +9,10 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - oferta de telefonie mobilă: rețeaua, minute, SMS, date, roaming UE, preț, contract
 - portarea: actele necesare, eventualele costuri
 
+## Formulare (Contact, Deranjament, Verifică adresa)
+- adresa de mail unde vin cererile și o căsuță @netis.ro (utilizator + parolă) din care trimite site-ul; se pun în Cloudflare Pages ca SMTP_GAZDA=mail.netis.ro, SMTP_UTILIZATOR, SMTP_PAROLA (secret), MAIL_CATRE
+- cartierele din fișe care nu sunt în lista de localități: Baba Necula, Astoria, Tineretului, Dumbrava, Editurii, Liniștii (de unde țin?)
+
 ## Cifre și texte
 
 ## Fotografii (ședință foto proprie, cu acord scris)

@@ -182,3 +182,5 @@ p{margin:0 0 var(--s4)}
 .stack>*+*{margin-top:var(--s4)}
 .center{text-align:center}
 .mt0{margin-top:0}.mb0{margin-bottom:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.input[aria-invalid="true"],.select[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}

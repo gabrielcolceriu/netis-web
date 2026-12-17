@@ -8,8 +8,19 @@ import { valideaza, telefonValid, mail } from '../functions/_lib/cerere.js';
 const STRAZI = JSON.parse(readFileSync(new URL('../public/date/strazi.json', import.meta.url)));
 const BUN = { tip: 'contact', nume: 'Ion Pop', telefon: '0720 550 883', subiect: 'Abonament nou', mesaj: 'Vreau internet', acord: 'da', pornit: 1000 };
 
-test('lista de străzi are toate cele 7 localități de pe site', () => {
-  assert.deepEqual(Object.keys(STRAZI).sort(), ['Chihan', 'Ciurbești', 'Ciurea', 'Horpaz', 'Lunca Cetățuii', 'Mogoșești (inclusiv Santa)', 'Valea Adâncă']);
+const LOCALITATI = ['Lunca Cetățuii', 'Ciurea', 'Dumbrava', 'Picioru Lupului', 'Hlincea', 'Valea Adâncă', 'Horpaz', 'Ciurbești', 'Miroslava', 'Șanta', 'Mogoșești'];
+
+test('lista de străzi are exact cele 11 localități (Gabriel, 17.12.2026)', () => {
+  assert.deepEqual(Object.keys(STRAZI).sort(), [...LOCALITATI].sort());
+});
+
+test('cartierele Baba Necula, Astoria și Tineretului intră la Lunca Cetățuii', () => {
+  assert.equal(verifica(STRAZI, 'Lunca Cetățuii', 'Strada Trifoiului').rezultat, 'in-retea');
+  assert.equal(verifica(STRAZI, 'Lunca Cetățuii', 'Lalelelor').rezultat, 'in-retea');
+});
+
+test('o localitate fără străzi în listă cere telefonul, nu spune „necunoscut”', () => {
+  assert.equal(verifica(STRAZI, 'Miroslava', 'Principala').rezultat, 'neconfirmat');
 });
 
 test('strada se recunoaște cu diacritice, „Str.” și număr', () => {

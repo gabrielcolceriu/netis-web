@@ -33,3 +33,7 @@ export const PLATA_TEXT = 'Poți plăti factura în numerar, prin ordin de plat�
 // Biroul NETIS = biroul SpeedNet (Gabriel, 16.12.2026).
 export const ADRESA = 'Strada Gării, Bloc 77A, Scara A, parter, Lunca Cetățuii, județul Iași';
 export const ADRESA_HARTA = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Strada Gării 77A, Lunca Cetățuii, Iași');
+
+// Localitățile acoperite (Gabriel, 17.12.2026). Rețeaua se extinde: lista crește.
+export const LOCALITATI = ['Lunca Cetățuii', 'Ciurea', 'Dumbrava', 'Picioru Lupului', 'Hlincea', 'Valea Adâncă', 'Horpaz', 'Ciurbești', 'Miroslava', 'Șanta', 'Mogoșești'];
+export const EXTINDERE = 'Ne dezvoltăm rețeaua și adăugăm localități noi.';

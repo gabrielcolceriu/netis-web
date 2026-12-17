@@ -101,3 +101,14 @@ test('acoperirea din Lunca Cetățuii și împrejurimi nu mai e marcată „de v
   assert.doesNotMatch(html(join(DIST, 'index.html')), /Acoperirea publică|Publicarea lor ca/);
   assert.doesNotMatch(html(join(DIST, 'mobil/index.html')), /aceeași echipă <span class="nv">/);
 });
+
+test('localitățile: aceleași 11 în selectoare și în listă, fără Chihan', () => {
+  const L = ['Lunca Cetățuii', 'Ciurea', 'Dumbrava', 'Picioru Lupului', 'Hlincea', 'Valea Adâncă', 'Horpaz', 'Ciurbești', 'Miroslava', 'Șanta', 'Mogoșești'];
+  for (const pg of ['index.html', 'acoperire/index.html']) {
+    const s = html(join(DIST, pg));
+    const opt = [...s.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]).filter((o) => L.includes(o) || /Chihan|Santa/.test(o));
+    assert.deepEqual(opt, L, pg);
+    assert.match(s, /adăugăm localități noi/, pg);
+    assert.doesNotMatch(s, /Chihan/, pg);
+  }
+});

@@ -34,3 +34,17 @@ export const TV: Abonament = {
   ],
   nota: 'Fără perioadă minimă de contract. Nu e nevoie de decodor dacă televizorul are tuner digital.',
 };
+
+// Telefonia mobilă (Gabriel, 17.12.2026): un singur abonament, cost control, 20 lei cu TVA (16,53 lei + TVA).
+// Cost control = factura lunară nu trece de 20 lei. Rețeaua, minutele, SMS-urile, datele și roaming-ul încă nu sunt confirmate.
+export const MOBIL: Abonament = {
+  nume: 'Mobil Cost Control', pret: 20, subiect: 'mobil',
+  caracteristici: [
+    '<b>Factura lunară nu trece niciodată de 20 lei</b>',
+    'Preț: 16,53 lei + TVA',
+    'Îți poți păstra numărul (portare)',
+    'Minute, SMS și internet mobil <span class="nv">Nevalidat</span>',
+    'Roaming în UE <span class="nv">Nevalidat</span>',
+  ],
+  nota: 'Cost control: nu plătești mai mult de 20 lei pe lună.',
+};

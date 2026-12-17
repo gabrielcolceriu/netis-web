@@ -1,6 +1,0 @@
----
-// O valoare din datele firmei; lipsă = marcaj „Nevalidat”, ca să nu publicăm nimic inventat.
-interface Props { v: string | null; ce: string }
-const { v, ce } = Astro.props;
----
-{v ? <span>{v}</span> : <span class="nv">{ce} lipsă</span>}

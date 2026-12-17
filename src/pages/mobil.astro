@@ -1,4 +1,6 @@
 ---
+import Planuri from '../components/Planuri.astro';
+import { MOBIL } from '../data/abonamente';
 import Layout from '../layouts/Layout.astro';
 import Avantaje from '../components/Avantaje.astro';
 ---
@@ -13,8 +15,8 @@ import Avantaje from '../components/Avantaje.astro';
   <div><h3>Suport local</h3><p>Activarea cartelei și ajutorul vin de la NETIS, la 0720 550 883.</p></div>
 </div></div></section>
 <section class="sec tint" aria-labelledby="h-mab"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Abonamente</p><h2 id="h-mab">Abonamente mobile</h2></div><p>Minutele, SMS-urile, traficul de date, roaming-ul și prețul vin din oferta validată.</p></div>
-  <div class="nv-block">Abonamentele mobile așteaptă oferta validată: rețeaua pe care funcționează, minute, SMS, date mobile, roaming în UE, preț, perioadă contractuală. Pe pagină nu publicăm nimic din acestea până nu sunt confirmate.</div>
+  <div class="sec-head"><div><p class="eyebrow">Abonamente</p><h2 id="h-mab">Abonamente mobile</h2></div><p>Un singur abonament, cu cost control: știi dinainte cât plătești.</p></div>
+  <Planuri lista={[MOBIL]} stil="max-width:420px" />
 </div></section>
 <section class="sec" aria-labelledby="h-msteps"><div class="wrap grid-2">
   <div><p class="eyebrow">Cum funcționează</p><h2 id="h-msteps">Trei pași până la cartela nouă</h2>

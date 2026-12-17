@@ -1,11 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import Camp from '../components/Camp.astro';
-import { FIRMA, TEL, TEL_HREF, PROGRAM } from '../data/site';
+import { ADRESA, TEL, TEL_HREF, PROGRAM } from '../data/site';
 ---
 <Legal titlu="Termeni și condiții" h1="Termeni și condiții" descriere="Condițiile de folosire a site-ului netis.ro și informații despre ofertele NETIS.">
 <h2>1. Cine suntem</h2>
-<p>Site-ul netis.ro aparține firmei <Camp v={FIRMA.nume} ce="denumirea firmei" />, CUI <Camp v={FIRMA.cui} ce="CUI" />, nr. Registrul Comerțului <Camp v={FIRMA.regCom} ce="nr. Reg. Com." />, cu sediul în <Camp v={FIRMA.sediu} ce="sediul" />, furnizor de rețele și servicii de comunicații electronice autorizat ANCOM (<Camp v={FIRMA.autorizatieAncom} ce="autorizația ANCOM" />).</p>
+<p>Site-ul netis.ro aparține NETIS, furnizor local de internet, televiziune și telefonie mobilă. Biroul NETIS: {ADRESA}.</p>
 <p>Ne găsești la <a href={TEL_HREF}>{TEL}</a>, {PROGRAM}.</p>
 
 <h2>2. Ce găsești pe site</h2>

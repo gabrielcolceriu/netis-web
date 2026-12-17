@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { ADRESA, PROGRAM } from '../data/site';
 ---
 <Layout titlu={'Despre NETIS · NETIS'} descriere={'NETIS: furnizor local de internet, televiziune și telefonie mobilă din Lunca Cetățuii.'} activ={''}>
 <section class="phero on-dark" aria-labelledby="h1"><div class="wrap">
@@ -12,8 +13,8 @@ import Layout from '../layouts/Layout.astro';
     <p>De atunci, peste 5.000 de case și firme din Lunca Cetățuii și din localitățile din jur au avut servicii NETIS. Am trecut rețeaua pe fibră optică GPON și am adăugat televiziunea, inclusă în fiecare abonament de internet. Azi avem peste 1.100 de abonați activi.</p>
     <h2>Ce ne diferențiază</h2>
     <ul><li>Rețea proprie de fibră optică (GPON).</li><li>Echipă tehnică din zonă</li><li>Un singur furnizor pentru internet, televiziune și mobil.</li></ul>
-    <h2>Date de identificare</h2>
-    <div class="nv-block">Denumirea firmei (sau firmelor), CUI, nr. Registrul Comerțului, sediul, numărul autorizației ANCOM. Se completează după validarea juridică.</div>
+    <h2>Unde ne găsești</h2>
+    <p>Biroul NETIS: {ADRESA}. {PROGRAM}.</p>
   </div>
   <aside><div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Echipa NETIS"><strong>Echipa NETIS</strong><span>Fotografie reală cu echipa, cu acord scris</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div></aside>
 </div></section>

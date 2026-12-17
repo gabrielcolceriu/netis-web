@@ -264,3 +264,14 @@ test('„Vreau acest abonament” trimite abonamentul la Contact', () => {
   const s = html(join(DIST, 'internet/index.html'));
   assert.match(s, /href="\/contact\/\?subiect=internet&amp;abonament=GPON%20Internet%2080"/);
 });
+
+test('paginile principale au conținut, nu doar o propoziție (Gabriel, 17.12.2026)', () => {
+  const minim = { despre: 380, contact: 250, acoperire: 330, portare: 330, mobil: 380, televiziune: 380, suport: 450 };
+  for (const [p, n] of Object.entries(minim)) {
+    let s = html(join(DIST, p, 'index.html'));
+    s = s.replace(/<(script|style)[\s\S]*?<\/\1>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<div class="drawer"[\s\S]*?<\/nav>|<div class="anunt"[\s\S]*?Vezi oferta/g, '');
+    const m = s.match(/<main[\s\S]*?<\/main>/);
+    const cuv = (m ? m[0] : s).replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+    assert.ok(cuv >= n, `${p}: ${cuv} cuvinte, minim ${n}`);
+  }
+});

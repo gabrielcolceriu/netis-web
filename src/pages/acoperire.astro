@@ -25,6 +25,12 @@ import Layout from '../layouts/Layout.astro';
       <li><b>Localitatea e în zonă</b><span>Verificăm la fața locului dacă ajungem pe strada ta.</span></li>
       <li><b>Nu știm încă</b><span>Lasă-ne datele. Îți răspundem și notăm cererea pentru extinderea rețelei.</span></li>
     </ol>
+    <h2>Cum decurge instalarea</h2>
+    <ol><li><b>Verificăm adresa.</b> Din formularul de alături sau la telefon.</li><li><b>Stabilim ziua.</b> Te sunăm și alegem împreună o zi în care e cineva acasă.</li><li><b>Tragem fibra până în casă.</b> Tehnicianul alege cu tine traseul cablului și locul terminalului, cât mai aproape de unde vrei routerul și televizorul.</li><li><b>Montăm și verificăm.</b> Configurăm internetul și televiziunea și le probăm împreună cu tine.</li><li><b>Semnezi contractul.</b> Ai nevoie de actul de identitate.</li></ol>
+    <h2>Ce trebuie să știi înainte</h2>
+    <ul><li><b>Instalarea durează</b> de obicei câteva ore, în funcție de traseul cablului prin casă.</li><li><b>E nevoie de cineva acasă</b>, de preferat cel care semnează contractul.</li><li><b>Routerul nu e inclus.</b> Poți folosi routerul tău sau îți recomandăm noi unul potrivit vitezei alese.</li><li><b>Televiziunea e inclusă</b> în orice abonament de internet și merge pe orice televizor cu tuner DVB-C.</li></ul>
+    <h2>Dacă nu ajungem încă la tine</h2>
+    <p>Rețeaua crește în fiecare an, iar străzile noi le alegem după cererile primite. Lasă-ne adresa și telefonul: te anunțăm când fibra ajunge pe strada ta. Cu cât sunt mai mulți vecini interesați, cu atât ajungem mai repede. Dacă locuiești într-o localitate care nu e încă în listă, scrie-ne oricum: așa aflăm unde să extindem rețeaua mai departe.</p>
     <h3>Localități</h3>
     <div class="places">{LOCALITATI.map((l) => <a href={l === 'Lunca Cetățuii' ? '/lunca-cetatuii/' : '/acoperire/'}>{l}</a>)}</div>
     <p style="font-size:var(--t-xs);color:var(--muted)">{EXTINDERE} Lunca Cetățuii include cartierele Baba Necula, Chihan, Astoria și Tineretului.</p>

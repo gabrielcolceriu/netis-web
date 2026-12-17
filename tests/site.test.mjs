@@ -188,3 +188,7 @@ test('infrastructura are cifre din SpeedNet (17.12.2026)', () => {
   const s = html(join(DIST, 'index.html'));
   for (const t of ['Peste 1.000 de terminale de fibră', 'până la 13 km de centrala noastră', '42 de porturi GPON', 'peste 60 de puncte de distribuție']) assert.match(s, new RegExp(t), t);
 });
+
+test('nu promitem pagini pe care nu le avem: doar Lunca Cetățuii are pagină proprie', () => {
+  for (const p of pagini) assert.doesNotMatch(html(p), /Fiecare localitate are pagina ei/, p);
+});

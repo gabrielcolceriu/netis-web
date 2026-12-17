@@ -24,6 +24,7 @@ jobs:
       - run: npx astro check
       - run: npm run build
       - run: npm test
+      - run: PUBLIC_LANSARE=1 npm run build && PUBLIC_LANSARE=1 npm test
       - uses: actions/upload-artifact@v4
         with:
           name: dist

@@ -61,8 +61,9 @@ test('cele patru avantaje sunt la vedere pe prima pagină și pe paginile de ser
   }
 });
 
-test('până la lansare: noindex pe toate paginile', () => {
-  for (const p of pagini) assert.match(html(p), /<meta name="robots" content="noindex, nofollow">/, p);
+test('noindex pe previzualizare, nimic pe netis.ro', () => {
+  const lansat = process.env.PUBLIC_LANSARE === '1';
+  for (const p of pagini) assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(html(p)), !lansat, p);
 });
 
 test('grila are toate canalele din SpeedNet, iar prima pagină nu mai are „de completat”', () => {
@@ -273,5 +274,19 @@ test('paginile principale au conținut, nu doar o propoziție (Gabriel, 17.12.20
     const m = s.match(/<main[\s\S]*?<\/main>/);
     const cuv = (m ? m[0] : s).replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
     assert.ok(cuv >= n, `${p}: ${cuv} cuvinte, minim ${n}`);
+  }
+});
+
+test('lansare: robots.txt, harta site-ului și /mobil.html vechi', () => {
+  const r = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+  assert.match(r, /Sitemap: https:\/\/netis\.ro\/sitemap\.xml/);
+  const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  for (const u of ['https://netis.ro/', 'https://netis.ro/mobil/', 'https://netis.ro/blog/unde-pui-routerul/']) assert.ok(sm.includes(`<loc>${u}</loc>`), u);
+  assert.doesNotMatch(sm, /<loc>[^<]*(404|sitemap)/);
+  assert.match(readFileSync(join(DIST, '_redirects'), 'utf8'), /^\/mobil\.html \/mobil\/ 301/m);
+  if (process.env.PUBLIC_LANSARE === '1') {
+    const s = html(join(DIST, 'index.html'));
+    assert.doesNotMatch(s, /Previzualizare|noindex/);
+    assert.match(r, /Allow: \//);
   }
 });

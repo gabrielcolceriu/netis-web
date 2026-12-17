@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { a } = Astro.props as { a: Articol };
 const altele = ARTICOLE.filter((x) => x.slug !== a.slug).slice(0, 3);
 ---
-<Layout titlu={`${a.titlu} · NETIS`} descriere={a.descriere} activ={''}>
+<Layout titlu={`${a.titlu} · NETIS`} descriere={a.descriere} activ={''} imagine={`/assets/foto/${a.foto}-1200.webp`}>
 <section class="sec-tight"><div class="wrap">
   <nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">{a.scurt}</li></ol></nav>
   <div class="article-head"><p class="meta" style="font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;color:var(--green-700)">{a.categorie.toUpperCase()} · {a.minute} MIN</p>

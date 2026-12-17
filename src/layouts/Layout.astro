@@ -6,8 +6,10 @@ import Drawer from '../components/Drawer.astro';
 import Anunt from '../components/Anunt.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { titlu: string; descriere: string; activ?: string }
-const { titlu, descriere, activ = '' } = Astro.props;
+interface Props { titlu: string; descriere: string; activ?: string; imagine?: string }
+const { titlu, descriere, activ = '', imagine = '/assets/og-netis.jpg' } = Astro.props;
+const canonic = new URL(Astro.url.pathname, 'https://netis.ro').href;
+const imagineUrl = new URL(imagine, 'https://netis.ro').href;
 // Până la lansare: noindex și banda de prototip. La lansare se construiește cu PUBLIC_LANSARE=1.
 const lansat = import.meta.env.PUBLIC_LANSARE === '1';
 const fonturi = ['manrope-latin', 'manrope-latin-ext', 'inter-latin', 'inter-latin-ext'];
@@ -20,6 +22,15 @@ const fonturi = ['manrope-latin', 'manrope-latin-ext', 'inter-latin', 'inter-lat
 {!lansat && <meta name="robots" content="noindex, nofollow">}
 <title>{titlu}</title>
 <meta name="description" content={descriere}>
+{!Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={canonic}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NETIS">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:url" content={canonic}>
+<meta property="og:title" content={titlu}>
+<meta property="og:description" content={descriere}>
+<meta property="og:image" content={imagineUrl}>
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo-netis-semn.svg" type="image/svg+xml">
 {fonturi.map((f) => <link rel="preload" href={`/assets/fonts/${f}-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />)}
 </head>

@@ -15,8 +15,8 @@ const pagini = [];
 })(DIST);
 const html = (p) => readFileSync(p, 'utf8');
 
-test('există toate cele 23 de pagini (17 + 6 articole)', () => {
-  assert.equal(pagini.length, 23);
+test('există toate cele 24 de pagini (17 + 6 articole + 404)', () => {
+  assert.equal(pagini.length, 24);
 });
 
 test('zero linkuri interne moarte (href și src)', () => {
@@ -289,4 +289,23 @@ test('lansare: robots.txt, harta site-ului și /mobil.html vechi', () => {
     assert.doesNotMatch(s, /Previzualizare|noindex/);
     assert.match(r, /Allow: \//);
   }
+});
+
+test('fiecare pagină spune adresa ei principală pe netis.ro și are previzualizare la distribuire', () => {
+  for (const p of pagini) {
+    const cale = '/' + p.slice(DIST.length).replace(/index\.html$/, '');
+    if (p.endsWith('404.html')) continue;
+    const s = html(p);
+    assert.match(s, new RegExp(`<link rel="canonical" href="https://netis\\.ro${cale.replace(/\//g, '\\/')}">`), p);
+    assert.match(s, /<meta property="og:title" content="[^"]+">/, p);
+    assert.match(s, /<meta property="og:image" content="https:\/\/netis\.ro\/[^"]+">/, p);
+  }
+});
+
+test('adresele care nu există primesc o pagină 404 cu drum înapoi', () => {
+  const s = html(join(DIST, '404.html'));
+  assert.match(s.replace(/<\/?em>/g, ''), /<h1[^>]*>[^<]*nu (există|am găsit)/i);
+  assert.doesNotMatch(s, /rel="canonical"/);
+  assert.match(s, /href="\/"/);
+  assert.match(s, /href="\/contact\/"/);
 });

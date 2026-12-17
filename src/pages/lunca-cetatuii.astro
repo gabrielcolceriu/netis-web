@@ -1,4 +1,6 @@
 ---
+import strazi from '../../public/date/strazi.json';
+const STRAZI_LUNCA = strazi['Lunca Cetățuii'].length;
 import Layout from '../layouts/Layout.astro';
 import { ADRESA, ADRESA_HARTA } from '../data/site';
 ---
@@ -14,7 +16,7 @@ import { ADRESA, ADRESA_HARTA } from '../data/site';
     <h3>Servicii disponibile</h3>
     <ul><li><a href="/internet/">Internet prin fibră optică</a></li><li><a href="/televiziune/">Televiziune digitală, 174 de canale</a></li><li><a href="/mobil/">Telefonie mobilă</a></li></ul>
     <h3>Străzi</h3>
-    <p>Lista străzilor pe care putem instala <span class="nv">străzile acoperite se publică după validare</span></p>
+    <p>Avem deja abonați pe {STRAZI_LUNCA} de străzi din Lunca Cetățuii, inclusiv în cartierele Baba Necula, Chihan, Astoria și Tineretului. Verifică strada ta în formularul de alături.</p>
     <h3>Intervenții</h3>
     <p>Echipa tehnică NETIS e din zonă: instalarea și intervențiile le fac oamenii noștri, nu o firmă de la distanță.</p>
   </div>
@@ -22,7 +24,7 @@ import { ADRESA, ADRESA_HARTA } from '../data/site';
     <div class="field"><label for="l-str">Strada și numărul</label><input class="input" id="l-str" name="strada" autocomplete="street-address"></div>
     <button class="btn btn-primary" type="submit" style="width:100%">Verifică</button>
     <div data-out hidden style="margin-top:var(--s4)"><div class="alert" role="status" aria-live="polite"></div></div></form>
-    <div class="shoot" role="img" aria-label="Loc pentru fotografie reală: Imagine din Lunca Cetățuii"><strong>Imagine din Lunca Cetățuii</strong><span>Fotografie proprie, recognoscibilă pentru localnici</span><span class="nv" style="justify-self:center">Ședință foto necesară</span></div></aside>
+    <div class="ph" style="aspect-ratio:4/3"><img src="/assets/foto/camp-casa-1200.webp" srcset="/assets/foto/camp-casa-640.webp 640w, /assets/foto/camp-casa-1200.webp 1200w, /assets/foto/camp-casa-2400.webp 1300w" sizes="(max-width:900px) 100vw, 50vw" alt="Câmp cu o casă la marginea satului" width="1200" height="800" loading="lazy" decoding="async"></div></aside>
 </div></section>
 <section class="sec tint"><div class="wrap faq-wrap"><div><p class="eyebrow">Întrebări</p><h2>În Lunca Cetățuii</h2></div>
 <div class="faq"><details open><summary>Ajunge fibra pe strada mea?</summary><div class="ans">Verifică adresa în formular sau sună la 0720 550 883.</div></details><details><summary>Unde vă găsesc?</summary><div class="ans">{ADRESA}. <a href={ADRESA_HARTA} rel="noopener">Deschide în hartă</a></div></details></div>

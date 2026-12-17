@@ -9,7 +9,6 @@ const { titlu, descriere, h1 } = Astro.props;
   <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">{titlu}</li></ol></nav><p class="eyebrow">Legal</p><h1 id="h1">{h1}</h1><p class="lead">Actualizat: {LEGAL_ACTUALIZAT}</p></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <div class="nv-block" style="max-width:72ch;margin-bottom:var(--s6)">Ciornă generată de NETIS, de verificat juridic înainte de lansare. Datele firmei se completează după ce se stabilește firma care apare pe site.</div>
   <div class="prose"><slot /></div>
 </div></section>
 </Layout>

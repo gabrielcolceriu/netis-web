@@ -200,3 +200,25 @@ test('secțiunea „Acasă în Lunca Cetățuii” e scoasă de pe prima pagină
   assert.match(html(join(DIST, 'lunca-cetatuii/index.html')), /tehnician-1200\.webp/);
   for (const p of pagini) assert.doesNotMatch(html(p), /sat-acoperisuri|camp-casa/, p);
 });
+
+test('„Nou” la Telefonie mobilă și în meniul de pe telefon', () => {
+  const s = html(join(DIST, 'index.html'));
+  const drawer = s.match(/<nav aria-label="Meniu mobil">([\s\S]*?)<\/nav>/)[1];
+  assert.match(drawer, /Telefonie mobilă<span class="badge badge-new">Nou<\/span>/);
+});
+
+test('fereastra cu oferta de mobil: pe fiecare pagină, cu buton X și link spre /mobil/', () => {
+  for (const pg of ['index.html', 'internet/index.html', 'contact/index.html']) {
+    const s = html(join(DIST, pg));
+    assert.match(s, /<div class="anunt" id="anunt" role="dialog" aria-modal="true" aria-labelledby="anunt-titlu" hidden>/, pg);
+    assert.match(s, /<button[^>]*data-anunt-inchide[^>]*aria-label="Închide"/, pg);
+    assert.match(s, /href="\/mobil\/"[^>]*data-anunt-inchide/, pg);
+    assert.match(s, /20 lei/, pg);
+  }
+});
+
+test('cookie-uri: fără cookie-uri care cer acord; spunem ce ținem minte în browser', () => {
+  const s = html(join(DIST, 'cookie-uri/index.html'));
+  assert.doesNotMatch(s, /verifică dacă ești om/);
+  assert.match(s, /memoria browserului/);
+});

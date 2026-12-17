@@ -112,3 +112,10 @@ test('localitățile: aceleași 11 în selectoare și în listă, fără Chihan'
     assert.doesNotMatch(s, /Chihan/, pg);
   }
 });
+
+test('mobil: minute, SMS și date naționale nelimitate (Gabriel, 17.12.2026)', () => {
+  const s = html(join(DIST, 'mobil/index.html'));
+  for (const t of ['Minute naționale nelimitate', 'SMS naționale nelimitate', 'Internet mobil nelimitat', 'Roaming în UE: 5 GB']) assert.match(s, new RegExp(t), t);
+  assert.doesNotMatch(s, /Minute, SMS și internet mobil <span class="nv">/);
+  assert.doesNotMatch(html(join(DIST, 'index.html')), /Minute, SMS și date mobile <span class="nv">/);
+});

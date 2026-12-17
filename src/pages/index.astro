@@ -1,4 +1,6 @@
 ---
+import Foto from '../components/Foto.astro';
+import { ARTICOLE } from '../data/articole';
 import { LOCALITATI, EXTINDERE, PROGRAM } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 import Planuri from '../components/Planuri.astro';
@@ -133,15 +135,15 @@ import Avantaje from '../components/Avantaje.astro';
 </div></section>
 
 <section class="sec tint" aria-labelledby="h-blog"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">Ghiduri</p><h2 id="h-blog">Sfaturi pentru o casă bine conectată.</h2></div><p>Articole practice: Wi-Fi, viteze, portare, TV.</p></div>
+  <div class="sec-head"><div><p class="eyebrow">Ghiduri</p><h2 id="h-blog">Sfaturi pentru o casă bine conectată.</h2></div><p>Articole practice: Wi-Fi, viteze, jocuri, portare, televiziune. <a href="/blog/">Toate articolele</a></p></div>
   <div class="journal">
-    <a class="lead-post" href="/articol/" style="text-decoration:none;color:inherit">
-      <div class="ph"><img src="/assets/foto/cablu-galben-1200.webp" srcset="/assets/foto/cablu-galben-640.webp 640w, /assets/foto/cablu-galben-1200.webp 1200w, /assets/foto/cablu-galben-2400.webp 1300w" sizes="(max-width:900px) 100vw, 56vw" alt="Cabluri de rețea galbene cu mufe" width="1200" height="800" loading="lazy" decoding="async" class=""></div>
-      <p class="meta">Ghid · 6 min</p><h3>Cât internet îți trebuie, de fapt? Ghid pe utilizări</h3><p style="color:var(--muted)">Lucru de acasă, streaming 4K, jocuri online: cum alegi viteza fără să plătești pentru ce nu folosești.</p>
+    <a class="lead-post" href={`/blog/${ARTICOLE[0].slug}/`} style="text-decoration:none;color:inherit">
+      <div class="ph"><Foto nume={ARTICOLE[0].foto} alt={ARTICOLE[0].alt} sizes="(max-width:900px) 100vw, 56vw" /></div>
+      <p class="meta">{ARTICOLE[0].categorie} · {ARTICOLE[0].minute} min</p><h3>{ARTICOLE[0].titlu}</h3><p style="color:var(--muted)">{ARTICOLE[0].descriere}</p>
     </a>
-    <div class="post-list">
-      <a href="/portare/"><div class="ph"><img src="/assets/foto/mobil-oras-1200.webp" srcset="/assets/foto/mobil-oras-640.webp 640w, /assets/foto/mobil-oras-1200.webp 1200w, /assets/foto/mobil-oras-2400.webp 1300w" sizes="120px" alt="Telefon mobil ținut în mână, pe stradă" width="1200" height="800" loading="lazy" decoding="async" class=""></div><div><p class="meta">Mobil</p><h4>Cum îți muți numărul la NETIS</h4></div></a>
-    </div>
+    <div class="post-list">{ARTICOLE.slice(1, 4).map((a) => (
+      <a href={`/blog/${a.slug}/`}><div class="ph"><Foto nume={a.foto} alt={a.alt} sizes="120px" /></div><div><p class="meta">{a.categorie}</p><h4>{a.titlu}</h4></div></a>
+    ))}</div>
   </div>
 </div></section>
 

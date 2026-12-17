@@ -96,3 +96,8 @@ test('mobil: abonamentul cost control de 20 lei cu TVA (16,53 + TVA) e pe pagin�
 test('pe site nu apare nicio firmă, doar brandul NETIS (Gabriel, 17.12.2026)', () => {
   for (const p of pagini) assert.doesNotMatch(html(p), /[Dd]enumire(a)? firm|\bCUI\b|Reg(istrul)?\.? Com|MECFOOD|ENDEX|TELESPEED|NETON|KAPSHA/, p);
 });
+
+test('acoperirea din Lunca Cetățuii și împrejurimi nu mai e marcată „de validat” (Gabriel, 17.12.2026)', () => {
+  assert.doesNotMatch(html(join(DIST, 'index.html')), /Acoperirea publică|Publicarea lor ca/);
+  assert.doesNotMatch(html(join(DIST, 'mobil/index.html')), /aceeași echipă <span class="nv">/);
+});

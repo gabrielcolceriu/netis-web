@@ -6,7 +6,7 @@ Actualizat: 15.12.2026. Tot ce e aici apare pe previzualizare cu marcajul „Nev
 - pe site NU apare nicio firmă, doar brandul NETIS (Gabriel, 17.12.2026)
 
 ## Comercial
-- telefonie mobilă: Mobil Cost Control, 20 lei cu TVA (16,53 + TVA), factura nu trece de 20 lei (Gabriel, 17.12.2026). Lipsesc: rețeaua, minute, SMS, date, roaming UE, contract
+- telefonie mobilă: Mobil Cost Control, 20 lei cu TVA (16,53 + TVA), factura nu trece de 20 lei (Gabriel, 17.12.2026). Rețeaua NU se menționează pe site. Lipsesc: minute, SMS, date, roaming UE, contract
 - portarea: actele necesare, eventualele costuri
 
 ## Formulare (Contact, Deranjament, Verifică adresa)

@@ -1,9 +1,6 @@
-// Ferestrele de la intrarea pe site, fără cookie-uri (doar localStorage, pentru sărbători):
-// 1. zilele în care biroul e închis — cât timp mai urmează vreuna; după „Am înțeles” nu mai apare până la următoarea listă;
-// 2. oferta de mobil — la fiecare pagină deschisă, în afară de /mobil/ (Gabriel, 23.12: „de fiecare dată”).
-const citeste = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-const scrie = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-
+// Ferestrele de la fiecare pagină deschisă, fără cookie-uri și fără nimic ținut minte (Gabriel, 23.12: „de fiecare dată”, „să fie agresiv”):
+// 1. zilele în care biroul e închis — până la ultima zi din listă;
+// 2. oferta de mobil — după prima, sau direct dacă nu e perioadă de sărbători; nu pe /mobil/.
 function arata(el, selector, laInchidere) {
   const inainte = document.activeElement;
   const inchide = () => {
@@ -26,12 +23,11 @@ function mobil() {
 }
 
 function inchis() {
-  const CHEIE = 'netis-anunt-inchis';
   const el = document.getElementById('inchis');
   if (!el) return false;
   const azi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
-  if (el.dataset.ultima < azi || citeste(CHEIE) === el.dataset.ultima) return false;
-  arata(el, '[data-inchis-inchide]', () => { scrie(CHEIE, el.dataset.ultima); setTimeout(mobil, 400); });
+  if (el.dataset.ultima < azi) return false;
+  arata(el, '[data-inchis-inchide]', () => setTimeout(mobil, 400));
   return true;
 }
 

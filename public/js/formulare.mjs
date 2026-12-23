@@ -15,7 +15,7 @@ const ERORI = {
   telefon: 'Numărul de telefon nu pare corect. Scrie-l cu 10 cifre, de exemplu 0720 550 883.',
   acord: 'Bifează acordul, ca să te putem contacta.',
 };
-const NU_MERGE = 'Nu am putut trimite acum. Sună-ne la 0720 550 883 (Luni–Vineri, 08:00–17:00).';
+const NU_MERGE = 'Nu am putut trimite acum. Sună-ne la 0720 550 883 (Luni–Sâmbătă, 08:00–17:00).';
 
 function arata(f, clasa, text) {
   const o = f.querySelector('[data-out]');
@@ -76,7 +76,7 @@ document.querySelectorAll('[data-trimite]').forEach((f) => f.addEventListener('s
   ocupat(f, true);
   try {
     const r = await trimite(date(f, f.dataset.trimite));
-    if (r.ok) { marcheaza(f); f.reset(); arata(f, 'alert-success', 'Am primit cererea. Te sunăm în programul de lucru, Luni–Vineri, 08:00–17:00.'); }
+    if (r.ok) { marcheaza(f); f.reset(); arata(f, 'alert-success', 'Am primit cererea. Te sunăm în programul de lucru, Luni–Sâmbătă, 08:00–17:00.'); }
     else if (ERORI[r.eroare]) { marcheaza(f, r.campuri); arata(f, 'alert-error', ERORI[r.eroare]); }
     else arata(f, 'alert-error', NU_MERGE);
   } catch { arata(f, 'alert-error', NU_MERGE); }

@@ -84,4 +84,5 @@ test('contact: subiectul și abonamentul din adresă se completează în formula
   assert.deepEqual(dinAdresa('?subiect=internet&abonament=GPON%20Internet%2080'), { subiect: 'Abonament nou', mesaj: 'Vreau abonamentul GPON Internet 80.' });
   assert.deepEqual(dinAdresa('?subiect=portare'), { subiect: 'Portare', mesaj: '' });
   assert.deepEqual(dinAdresa(''), null);
+  assert.deepEqual(dinAdresa('?subiect=telefon&telefon=Samsung%20Galaxy%20A17'), { subiect: 'Telefonie mobilă', mesaj: 'Vreau telefonul Samsung Galaxy A17 în rate, din oferta de Sărbători.' });
 });

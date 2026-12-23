@@ -210,3 +210,12 @@ p{margin:0 0 var(--s4)}
 .inchis-imagine{display:block;width:100%;height:auto}
 .inchis-cutie .btn{display:block;width:calc(100% - 2 * var(--s4));margin:var(--s3) var(--s4) var(--s4)}
 #inchis .anunt-x{background:rgba(255,255,255,.9);z-index:2}
+.plan.tel{gap:var(--s3)}
+.plan.tel .badge{align-self:flex-start}
+.tel-detalii{margin:0;color:var(--muted);font-size:var(--t-sm)}
+.tel-luni{margin:var(--s1) 0 0;font-size:var(--t-sm);color:var(--muted)}
+.tel-total{margin:0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--bg,#F4F7FC);font-size:var(--t-sm)}
+.plan.tel .btn{margin-top:auto}
+.tel-poza{position:relative;display:grid;place-items:center;height:170px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#E6FFF3 0,#F4F7FC 70%)}
+.tel-desen{height:150px;width:auto}
+.tel-poza .badge{position:absolute;top:10px;left:10px}

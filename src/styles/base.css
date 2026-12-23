@@ -206,3 +206,7 @@ p{margin:0 0 var(--s4)}
 .anunt-cutie .btn{width:100%}
 .anunt-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg,#F4F7FC);color:var(--navy);cursor:pointer;display:grid;place-items:center}
 .anunt-x svg{width:20px;height:20px}
+.inchis-cutie{padding:0;overflow:hidden;background:#0B1736;max-width:min(420px,calc((100vh - 120px) / 1.5))}
+.inchis-imagine{display:block;width:100%;height:auto}
+.inchis-cutie .btn{display:block;width:calc(100% - 2 * var(--s4));margin:var(--s3) var(--s4) var(--s4)}
+#inchis .anunt-x{background:rgba(255,255,255,.9);z-index:2}

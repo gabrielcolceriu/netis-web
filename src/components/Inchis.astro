@@ -1,0 +1,12 @@
+---
+import { INCHIS, IMAGINE, TEXT } from '../data/inchis';
+const ultima = INCHIS.map((z) => z.zi).sort().at(-1) ?? '';
+---
+<div class="anunt" id="inchis" role="dialog" aria-modal="true" aria-label="Program de sărbători" data-ultima={ultima} hidden>
+  <div class="anunt-fundal" data-inchis-inchide></div>
+  <div class="anunt-cutie inchis-cutie">
+    <button class="anunt-x" type="button" data-inchis-inchide aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img class="inchis-imagine" src={IMAGINE} alt={TEXT} width="1024" height="1536" decoding="async">
+    <button class="btn btn-primary" type="button" data-inchis-inchide>Am înțeles</button>
+  </div>
+</div>

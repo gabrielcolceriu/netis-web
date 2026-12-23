@@ -30,11 +30,7 @@ function inchis() {
   const el = document.getElementById('inchis');
   if (!el) return false;
   const azi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
-  let ramase = 0;
-  el.querySelectorAll('[data-zi]').forEach((li) => {
-    if (li.dataset.zi < azi) li.hidden = true; else ramase++;
-  });
-  if (!ramase || citeste(CHEIE) === el.dataset.ultima) return false;
+  if (el.dataset.ultima < azi || citeste(CHEIE) === el.dataset.ultima) return false;
   arata(el, '[data-inchis-inchide]', () => { scrie(CHEIE, el.dataset.ultima); setTimeout(mobil, 400); });
   return true;
 }

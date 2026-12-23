@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { TEL, TEL_HREF } from '../data/site';
+const modele: [string,string,number][] = [
+  [
+    "TCL OneTouch 4042S",
+    "2025 Refresh · 4G · Negru",
+    240
+  ],
+  [
+    "Nokia 110",
+    "2024 · 4G · Negru",
+    240
+  ],
+  [
+    "ZTE Blade A35e",
+    "64 GB · 4G · Gri",
+    480
+  ],
+  [
+    "Xiaomi Redmi A7 Pro",
+    "128 GB · 4G · Negru",
+    840
+  ],
+  [
+    "Samsung Galaxy A17",
+    "128 GB · 5G · Negru",
+    1080
+  ],
+  [
+    "Motorola Edge 70 Pro",
+    "256 GB · 5G · Pantone Titan",
+    3600
+  ],
+  [
+    "Samsung Galaxy S26 FE",
+    "128 GB · 5G · Blueberry",
+    3840
+  ]
+];
+const lei = (bani:number) => (bani/100).toFixed(2).replace('.',',');
+---
+<Layout titlu="Oferta de Sărbători NETIS | Telefoane în 24 de rate" descriere="Alege dintre 7 telefoane cu avans zero. Vezi rata lunară și prețul total cu TVA pentru fiecare model." activ="Telefonie mobilă">
+<section class="cadouri">
+<div class="wrap">
+<p class="intro">✦ &nbsp; NETIS &nbsp; / &nbsp; IARNA 2026–2027</p>
+<h1>Oferta de Sărbători <span>NETIS</span></h1>
+<p class="sub">Un telefon pentru tine sau pentru cineva drag. Alegi modelul și îl plătești în 24 de rate lunare, cu avans zero.</p>
+<p class="nota">Prețurile includ TVA și se referă doar la telefon. <a href="/mobil/">Abonamentul mobil NETIS</a> costă 20 lei/lună și se calculează separat.</p>
+<div class="lista">
+{modele.map(([nume,detalii,rata]) => (
+<article>
+<h2>{nume}</h2><p>{detalii} · Dual SIM</p>
+<p class="pret"><strong>{lei(rata)}</strong> lei/lună</p>
+<p>Total telefon <b>{lei(rata*24)} lei</b></p>
+<a class="cere" aria-label={'Întreabă pe WhatsApp despre '+nume} href={'https://wa.me/40720550883?text='+encodeURIComponent('Bună ziua! Mă interesează '+nume+' ('+detalii+') în 24 de rate din oferta de Sărbători NETIS. Este disponibil și în ce condiții?')}>Întreabă pe WhatsApp ↗</a>
+</article>))}
+</div>
+<p class="contact">Pentru disponibilitate și condițiile de achiziție, sună la <a href={TEL_HREF}>{TEL}</a>.</p>
+</div></section>
+</Layout>
+<style>
+.cadouri{background:radial-gradient(ellipse at 92% 0%,#14504f,transparent 42%),#0d1733;color:white;padding:clamp(36px,6vw,86px) 0}
+.intro,.cadouri span,.cadouri a{color:#7ff6b4}
+.intro{letter-spacing:.14em;font-size:.8rem;font-weight:800}
+.cadouri h1{color:white;font-size:clamp(2.15rem,5vw,4.6rem);line-height:1.08;margin:18px 0}
+.sub,.nota{max-width:66ch;line-height:1.55}.sub{font-size:1.2rem}.nota{margin-top:14px;color:#dce6f7}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:32px 0}
+article{background:white;color:#101a35;border-radius:22px;padding:24px;display:flex;flex-direction:column}
+article h2{font-size:1.32rem;line-height:1.25;margin:0 0 6px;color:inherit}
+article p{margin:0;color:#43506a}.pret{padding-top:22px;margin-top:auto;color:#101a35}.pret strong{font-size:2.35rem;letter-spacing:-.04em}
+.cadouri .cere{background:#75efaa;color:#0c1a34;padding:13px 8px;text-align:center;border-radius:28px;font-weight:800;margin-top:22px;text-decoration:none}
+.cere:hover{background:#5adf97}.contact a,.nota a{text-decoration:underline}
+</style>

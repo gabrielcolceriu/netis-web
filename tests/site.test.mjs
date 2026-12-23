@@ -337,13 +337,13 @@ test('iconița NETIS (17.12.2026): favicon.ico și apple-touch-icon pe lângă S
   assert.ok(existsSync(join(DIST, 'apple-touch-icon.png')));
 });
 
-test('oferta de Sărbători: cele 7 telefoane marcate de Gabriel, rata cu 20% adaos, rotunjită în sus (23.12.2026)', () => {
+test('oferta de Sărbători: cele 7 telefoane marcate de Gabriel, rata în euro din fișier, +20%, în lei la cursul furnizorului (5,6), rotunjită în sus (23.12.2026)', () => {
   const f = join(DIST, 'oferta-sarbatori', 'index.html');
   assert.ok(existsSync(f), 'lipsește /oferta-sarbatori/');
   const s = html(f);
   const asteptat = [
-    ['Nokia 110 4G', 3], ['TCL OneTouch 4042S', 3], ['ZTE Blade A35e', 5], ['Xiaomi Redmi A7 Pro', 9],
-    ['Samsung Galaxy A17', 11], ['Motorola Edge 70 Pro', 36], ['Samsung Galaxy S26 FE', 39],
+    ['Nokia 110 4G', 14], ['TCL OneTouch 4042S', 14], ['ZTE Blade A35e', 27], ['Xiaomi Redmi A7 Pro', 48],
+    ['Samsung Galaxy A17', 61], ['Motorola Edge 70 Pro', 202], ['Samsung Galaxy S26 FE', 216],
   ];
   const carduri = [...s.matchAll(/<article class="plan tel"[\s\S]*?<\/article>/g)].map((m) => m[0]);
   assert.equal(carduri.length, 7);
@@ -355,4 +355,5 @@ test('oferta de Sărbători: cele 7 telefoane marcate de Gabriel, rata cu 20% ad
   }
   assert.match(s, /24 de rate/);
   assert.match(s, /avans 0 lei/i);
+  assert.doesNotMatch(s, /€|euro/i);
 });

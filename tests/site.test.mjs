@@ -15,8 +15,8 @@ const pagini = [];
 })(DIST);
 const html = (p) => readFileSync(p, 'utf8');
 
-test('există toate cele 24 de pagini (17 + 6 articole + 404)', () => {
-  assert.equal(pagini.length, 24);
+test('există toate cele 25 de pagini (18 + 6 articole + 404)', () => {
+  assert.equal(pagini.length, 25);
 });
 
 test('zero linkuri interne moarte (href și src)', () => {
@@ -335,4 +335,24 @@ test('iconița NETIS (17.12.2026): favicon.ico și apple-touch-icon pe lângă S
   assert.match(s, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/);
   assert.ok(existsSync(join(DIST, 'favicon.ico')));
   assert.ok(existsSync(join(DIST, 'apple-touch-icon.png')));
+});
+
+test('oferta de Sărbători: cele 7 telefoane marcate de Gabriel, rata cu 20% adaos, rotunjită în sus (23.12.2026)', () => {
+  const f = join(DIST, 'oferta-sarbatori', 'index.html');
+  assert.ok(existsSync(f), 'lipsește /oferta-sarbatori/');
+  const s = html(f);
+  const asteptat = [
+    ['Nokia 110 4G', 3], ['TCL OneTouch 4042S', 3], ['ZTE Blade A35e', 5], ['Xiaomi Redmi A7 Pro', 9],
+    ['Samsung Galaxy A17', 11], ['Motorola Edge 70 Pro', 36], ['Samsung Galaxy S26 FE', 39],
+  ];
+  const carduri = [...s.matchAll(/<article class="plan tel"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+  assert.equal(carduri.length, 7);
+  for (const [model, rata] of asteptat) {
+    const c = carduri.find((x) => x.includes(`<h3>${model}</h3>`));
+    assert.ok(c, model);
+    assert.match(c, new RegExp(`<span class="price">${rata} <small>lei/lună</small></span>`), model);
+    assert.ok(c.includes(`href="/contact/?subiect=telefon&amp;telefon=${encodeURIComponent(model)}"`), model + ' buton');
+  }
+  assert.match(s, /24 de rate/);
+  assert.match(s, /avans 0 lei/i);
 });

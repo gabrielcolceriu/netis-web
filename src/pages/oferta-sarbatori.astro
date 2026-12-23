@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { TELEFOANE, LUNI, ABONAMENT_MOBIL, rata, rataEur, CURS_EUR, DATA_CURS } from '../data/telefoane';
+import { TELEFOANE, LUNI, ABONAMENT_MOBIL, rata } from '../data/telefoane';
 import DesenTelefon from '../components/DesenTelefon.astro';
 ---
 <Layout titlu={'Oferta de Sărbători · Telefoane în rate · NETIS'} descriere={'Telefon nou în 24 de rate, cu avans 0 lei, împreună cu abonamentul Mobil NETIS de 20 lei pe lună.'} activ={'Telefonie mobilă'}>
@@ -12,14 +12,14 @@ import DesenTelefon from '../components/DesenTelefon.astro';
   <div class="ph"><img src="/assets/foto/mobil-mana-1200.webp" srcset="/assets/foto/mobil-mana-640.webp 640w, /assets/foto/mobil-mana-1200.webp 1200w" sizes="(max-width:900px) 100vw, 45vw" alt="Telefon mobil ținut în mână" width="1200" height="800" fetchpriority="high"></div>
 </div></section>
 <section class="sec" id="telefoane" aria-labelledby="h-tel"><div class="wrap">
-  <div class="sec-head"><div><p class="eyebrow">{TELEFOANE.length} telefoane</p><h2 id="h-tel">Alege-ți telefonul</h2></div><p>Rate lunare cu TVA inclus, timp de {LUNI} de luni, calculate din euro la cursul din {DATA_CURS}.</p></div>
+  <div class="sec-head"><div><p class="eyebrow">{TELEFOANE.length} telefoane</p><h2 id="h-tel">Alege-ți telefonul</h2></div><p>Rate lunare în lei, cu TVA inclus, timp de {LUNI} de luni.</p></div>
   <div class="plans plans-4">
     {TELEFOANE.map((t) => (
       <article class="plan tel">
         <div class="tel-poza"><DesenTelefon tip={t.tip} culoare={t.culoare} /><span class="badge">{t.retea}</span></div>
         <h3>{t.model}</h3>
         <p class="tel-detalii">{t.detalii}</p>
-        <div><span class="price">{rata(t)} <small>lei/lună</small></span><p class="tel-luni">× {LUNI} luni · avans 0 lei · {rataEur(t).toLocaleString('ro-RO', { minimumFractionDigits: 2 })} €/lună</p></div>
+        <div><span class="price">{rata(t)} <small>lei/lună</small></span><p class="tel-luni">× {LUNI} luni · avans 0 lei</p></div>
         <p class="tel-total">Cu abonamentul Mobil: <b>{rata(t) + ABONAMENT_MOBIL} lei/lună</b></p>
         <a class="btn btn-primary" href={`/contact/?subiect=telefon&telefon=${encodeURIComponent(t.model)}`}>Vreau telefonul</a>
       </article>
@@ -34,7 +34,6 @@ import DesenTelefon from '../components/DesenTelefon.astro';
       <li><b>O singură factură.</b> Rata telefonului vine pe factura NETIS, lângă abonamentul Mobil de {ABONAMENT_MOBIL} lei.</li>
       <li><b>Abonamentul Mobil</b> are minute, SMS-uri și internet mobil nelimitate în România, plus 5 GB în roaming în UE. <a href="/mobil/">Vezi abonamentul</a>.</li>
       <li><b>Îți păstrezi numărul.</b> Portarea e gratuită. <a href="/portare/">Cum funcționează portarea</a>.</li>
-      <li><b>Prețul telefonului e în euro.</b> Ratele în lei sunt calculate la cursul de {CURS_EUR.toLocaleString('ro-RO', { minimumFractionDigits: 3 })} lei pentru 1 euro, din {DATA_CURS}, și se pot schimba odată cu cursul.</li>
       <li>Toate prețurile includ TVA. Oferta e valabilă în limita stocului.</li>
     </ul>
   </div>

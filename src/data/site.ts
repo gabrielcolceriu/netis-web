@@ -1,7 +1,7 @@
 // Datele comune ale site-ului. În E4 vin din snapshot-ul publicat din SpeedNet (modulul Website).
 export const TEL = '0720 550 883';
 export const TEL_HREF = 'tel:+40720550883';
-export const PROGRAM = 'Luni–Vineri, 08:00–17:00';
+export const PROGRAM = 'Luni–Sâmbătă, 08:00–17:00';
 export const SLOGAN = 'Conectat la tot. Liber să alegi.';
 
 export const NAV = [

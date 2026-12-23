@@ -357,3 +357,7 @@ test('oferta de Sărbători: cele 7 telefoane marcate de Gabriel, rata în euro 
   assert.match(s, /avans 0 lei/i);
   assert.doesNotMatch(s, /€|euro/i);
 });
+
+test('pagina Telefonie mobilă trimite la oferta de Sărbători', () => {
+  assert.match(html(join(DIST, 'mobil', 'index.html')), /href="\/oferta-sarbatori\/"/);
+});

@@ -1,6 +1,8 @@
 ---
 import Planuri from '../components/Planuri.astro';
 import { MOBIL } from '../data/abonamente';
+import { TELEFOANE, rata } from '../data/telefoane';
+const minim = Math.min(...TELEFOANE.map(rata));
 import Layout from '../layouts/Layout.astro';
 import Avantaje from '../components/Avantaje.astro';
 ---
@@ -8,6 +10,10 @@ import Avantaje from '../components/Avantaje.astro';
 <section class="phero on-dark" aria-labelledby="h1"><div class="wrap">
   <div><nav class="crumbs" aria-label="Unde ești"><ol><li><a href="/">Acasă</a></li><li aria-current="page">Telefonie mobilă</li></ol></nav><p class="eyebrow">Telefonie mobilă · Nou</p><h1 id="h1">Mobilul vine acum <em>de la NETIS.</em></h1><p class="lead">Abonament mobil de la același furnizor care îți aduce internetul și televiziunea. Îți păstrezi numărul.</p><div class="ctas"><a class="btn btn-primary" href="/contact/?subiect=mobil">Vreau ofertă pentru mobil</a><a class="btn btn-ghost" href="/portare/">Cum îmi mut numărul</a></div></div><div class="ph"><img src="/assets/foto/mobil-strada-1200.webp" srcset="/assets/foto/mobil-strada-640.webp 640w, /assets/foto/mobil-strada-1200.webp 1200w, /assets/foto/mobil-strada-2400.webp 1300w" sizes="(max-width:900px) 100vw, 45vw" alt="Bărbat care folosește telefonul mobil" width="1200" height="800" fetchpriority="high" class=""></div>
 </div></section>
+<section class="sec-tight" aria-labelledby="h-oferta"><div class="wrap"><div class="box dark" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4)">
+  <div><p class="eyebrow">Oferta de Sărbători</p><h2 id="h-oferta" style="margin:0">Telefon nou în 24 de rate, avans 0 lei</h2><p style="margin:var(--s2) 0 0">De la {minim} lei pe lună, cu rata pe aceeași factură ca abonamentul Mobil.</p></div>
+  <a class="btn btn-primary" href="/oferta-sarbatori/">Vezi telefoanele</a>
+</div></div></section>
 <Avantaje />
 <section class="sec-tight"><div class="wrap"><div class="feats">
   <div><h3>Un singur furnizor</h3><p>Internet, TV și mobil la aceeași echipă.</p></div>

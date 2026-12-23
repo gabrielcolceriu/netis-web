@@ -1,0 +1,54 @@
+---
+import { INCHIS } from '../data/inchis';
+import { PROGRAM } from '../data/site';
+const ZILE = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
+const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+const eticheta = (zi: string) => {
+  const d = new Date(zi + 'T12:00:00Z');
+  return `${ZILE[d.getUTCDay()]} ${d.getUTCDate()} ${LUNI[d.getUTCMonth()]}`;
+};
+const grupuri: { motiv: string; zile: string[] }[] = [];
+for (const z of INCHIS) {
+  const g = grupuri.at(-1);
+  if (g && g.motiv === z.motiv) g.zile.push(z.zi); else grupuri.push({ motiv: z.motiv, zile: [z.zi] });
+}
+const interval = (zile: string[]) => {
+  if (zile.length === 1) return eticheta(zile[0]);
+  const [a, b] = [new Date(zile[0] + 'T12:00:00Z'), new Date(zile.at(-1) + 'T12:00:00Z')];
+  return `${ZILE[a.getUTCDay()]} ${a.getUTCDate()} și ${ZILE[b.getUTCDay()]} ${b.getUTCDate()} ${LUNI[b.getUTCMonth()]}`;
+};
+const ultima = INCHIS.map((z) => z.zi).sort().at(-1) ?? '';
+---
+<div class="anunt" id="inchis" role="dialog" aria-modal="true" aria-labelledby="inchis-titlu" data-ultima={ultima} hidden>
+  <div class="anunt-fundal" data-inchis-inchide></div>
+  <div class="anunt-cutie">
+    <button class="anunt-x" type="button" data-inchis-inchide aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="iarna" aria-hidden="true">
+      <svg class="iarna-zapada" viewBox="0 0 420 140" preserveAspectRatio="xMidYMid slice">
+        <g fill="#fff">
+          <circle cx="24" cy="22" r="2.5" opacity=".8"/><circle cx="70" cy="58" r="1.8" opacity=".6"/><circle cx="118" cy="16" r="2.2" opacity=".7"/>
+          <circle cx="160" cy="70" r="1.6" opacity=".5"/><circle cx="268" cy="26" r="2.4" opacity=".8"/><circle cx="300" cy="80" r="1.8" opacity=".6"/>
+          <circle cx="352" cy="40" r="2.6" opacity=".8"/><circle cx="396" cy="92" r="1.8" opacity=".6"/><circle cx="40" cy="96" r="2" opacity=".6"/>
+          <circle cx="214" cy="104" r="1.5" opacity=".5"/><circle cx="384" cy="14" r="1.6" opacity=".6"/><circle cx="96" cy="112" r="1.6" opacity=".5"/>
+        </g>
+        <path d="M0 128 Q105 112 210 124 T420 120 V140 H0Z" fill="#fff" opacity=".95"/>
+      </svg>
+      <svg class="iarna-brad" viewBox="0 0 80 100">
+        <path d="M40 4l3.2 6.6 7.2 1-5.2 5 1.2 7.2L40 20.4l-6.4 3.4 1.2-7.2-5.2-5 7.2-1z" fill="#FFD54A"/>
+        <path d="M40 22L22 48h9L16 70h11L8 92h64L53 70h11L49 48h9z" fill="#00EB88"/>
+        <rect x="35" y="92" width="10" height="7" rx="1.5" fill="#8a5a2b"/>
+        <g><circle cx="34" cy="44" r="2.6" fill="#fff"/><circle cx="47" cy="56" r="2.6" fill="#FFD54A"/><circle cx="30" cy="64" r="2.6" fill="#ff5d73"/>
+        <circle cx="52" cy="76" r="2.6" fill="#fff"/><circle cx="24" cy="84" r="2.6" fill="#FFD54A"/><circle cx="42" cy="82" r="2.6" fill="#ff5d73"/><circle cx="60" cy="88" r="2.6" fill="#fff"/></g>
+      </svg>
+      <img class="iarna-logo" src="/assets/logo-netis-alb.svg" alt="" width="104" height="26">
+    </div>
+    <h2 id="inchis-titlu">Program de sărbători</h2>
+    <p class="inchis-intro">Biroul NETIS este închis în zilele:</p>
+    <ul class="inchis-lista">
+      {grupuri.map((g) => <li data-zi={g.zile.at(-1)}><b>{g.motiv}</b><span>{interval(g.zile)}</span></li>)}
+    </ul>
+    <p class="anunt-port">În celelalte zile lucrăm normal: {PROGRAM.replace('Luni–Vineri', 'luni–vineri')}.</p>
+    <p class="inchis-urare">Sărbători fericite de la netis.ro!</p>
+    <button class="btn btn-primary" type="button" data-inchis-inchide>Am înțeles</button>
+  </div>
+</div>

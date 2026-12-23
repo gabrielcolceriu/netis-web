@@ -216,6 +216,6 @@ p{margin:0 0 var(--s4)}
 .tel-luni{margin:var(--s1) 0 0;font-size:var(--t-sm);color:var(--muted)}
 .tel-total{margin:0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--bg,#F4F7FC);font-size:var(--t-sm)}
 .plan.tel .btn{margin-top:auto}
-.tel-poza{position:relative;display:grid;place-items:center;height:170px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#E6FFF3 0,#F4F7FC 70%)}
-.tel-desen{height:150px;width:auto}
-.tel-poza .badge{position:absolute;top:10px;left:10px}
+.tel-poza{position:relative;display:grid;place-items:center;border-radius:14px;background:#fff;aspect-ratio:1/1;padding:30px 6px 6px}
+.tel-poza img{width:100%;height:100%;object-fit:contain}
+.tel-poza .badge{position:absolute;top:0;left:0}

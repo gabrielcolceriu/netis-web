@@ -1,6 +1,9 @@
 // Oferta de Sărbători (Gabriel, 23.12.2026): telefoanele marcate cu galben în Telefoane_Rate.xlsx.
-// `rataFurnizor` = rata lunară cu TVA din fișier, avans 0, 24 de luni. Pe site: +20%, rotunjit în sus la leu.
+// `rataFurnizor` = rata lunară cu TVA din fișier, în EURO (Cristi, 23.12), avans 0, 24 de luni.
+// Pe site, în lei: rata × (1 + 20%) × curs, rotunjit în sus la leu.
 export const ADAOS = 0.2;
+export const CURS_EUR = 5.349; // BCE, 23.12.2026
+export const DATA_CURS = '23.12.2026';
 export const LUNI = 24;
 export const ABONAMENT_MOBIL = 20;
 
@@ -16,4 +19,5 @@ export const TELEFOANE: Telefon[] = [
   { model: 'Samsung Galaxy S26 FE', detalii: '128 GB · Dual SIM · Blueberry', retea: '5G', rataFurnizor: 32, tip: 'smart', culoare: '#3d4f8f' },
 ];
 
-export const rata = (t: Telefon) => Math.ceil(t.rataFurnizor * (1 + ADAOS) - 1e-9);
+export const rataEur = (t: Telefon) => Math.round(t.rataFurnizor * (1 + ADAOS) * 100) / 100;
+export const rata = (t: Telefon) => Math.ceil(t.rataFurnizor * (1 + ADAOS) * CURS_EUR - 1e-9);
